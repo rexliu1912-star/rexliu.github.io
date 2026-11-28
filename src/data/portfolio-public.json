@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T23:14:54.571Z",
+  "generated_at": "2026-11-28T15:03:28.510Z",
   "regime": {
     "current": {
       "label": "防御期",
@@ -2354,14 +2354,14 @@
           ],
           "note_en": "Cash buffer + conservative wealth management + earmarked funds (housing, education, receivable)",
           "note_zh": "现金缓冲 + 保守理财 + 专项资金（买房/教育/应收）",
-          "expected_return_pct": 3.5,
+          "expected_return_pct": 3.6,
           "annual_volatility_pct": 3,
           "model_target_pct": 35.5,
           "raw_model_target_pct": 35.7,
-          "signal_score": 79.7,
+          "signal_score": 79.8,
           "model_action": "hold",
-          "model_rationale_en": "SOFR 3.94% supports conservative cash/fund carry.",
-          "model_rationale_zh": "SOFR 3.94%，保守现金/基金仍有持有收益。",
+          "model_rationale_en": "SOFR 3.95% supports conservative cash/fund carry.",
+          "model_rationale_zh": "SOFR 3.95%，保守现金/基金仍有持有收益。",
           "model_current_pct": 34.9,
           "model_drift_pp": -0.6,
           "gap_amount": 60275
@@ -2478,8 +2478,8 @@
           "raw_model_target_pct": 5,
           "signal_score": 20.5,
           "model_action": "hold",
-          "model_rationale_en": "Crypto composite 15.5, fear/greed 12; capped at 15%.",
-          "model_rationale_zh": "Crypto composite 15.5，恐惧贪婪 12；上限 15%。",
+          "model_rationale_en": "Crypto composite 15.5, fear/greed 11; capped at 15%.",
+          "model_rationale_zh": "Crypto composite 15.5，恐惧贪婪 11；上限 15%。",
           "model_current_pct": 5.6,
           "model_drift_pp": 0.5,
           "gap_amount": -57333
@@ -2488,24 +2488,24 @@
       "model": {
         "schema": "portfolio-allocation-model/v1",
         "version": "0.1.0",
-        "generated_at": "2026-11-27T23:14:52.432796+00:00",
+        "generated_at": "2026-11-28T15:03:24.506462+00:00",
         "regime": {
           "name": "liquidity_stress",
           "score": 23
         }
       },
-      "risk_free_rate": 3.94,
+      "risk_free_rate": 3.95,
       "weighted_return": {
-        "target": 5,
-        "current": 5.3
+        "target": 5.1,
+        "current": 5.4
       },
-      "projected_annual_yield": 573115,
+      "projected_annual_yield": 576864,
       "risk": {
         "target_vol": 7.1,
         "current_vol": 8.7,
-        "sharpe_target": 0.15,
+        "sharpe_target": 0.16,
         "sharpe_current": 0.16,
-        "risk_free_rate": 3.94,
+        "risk_free_rate": 3.95,
         "temperature": 15,
         "temperature_label_en": "Defensive",
         "temperature_label_zh": "防御型"
@@ -3434,33 +3434,37 @@
     ]
   },
   "crypto_monitor": {
-    "generated_at": "2026-11-27T07:27:02.460874+08:00",
+    "generated_at": "2026-11-28T07:25:34.070698+08:00",
     "data_freshness": {
       "market_data_available": true,
       "bottom_tracker_available": true,
       "dca_status_available": true,
-      "market_data_date": "2026-11-27"
+      "market_data_date": "2026-11-28"
     },
     "allocation": {
       "crypto": {
-        "pct": 5.7,
+        "pct": 5.6,
         "target_pct": 5.1,
-        "gap_pp": 0.6,
+        "gap_pp": 0.5,
         "status": "normal"
       },
       "stablecoin": {
-        "pct": 29.5,
+        "pct": 29.3,
         "target_pct": 39.1,
-        "gap_pp": -9.6,
+        "gap_pp": -9.8,
         "status": "underweight"
       }
     },
     "macro": {
       "fear_greed": {
-        "value": 12,
+        "value": 11,
         "label": "Extreme Fear"
       },
       "fear_greed_7d": [
+        {
+          "value": 11,
+          "label": "Extreme Fear"
+        },
         {
           "value": 12,
           "label": "Extreme Fear"
@@ -3484,10 +3488,6 @@
         {
           "value": 11,
           "label": "Extreme Fear"
-        },
-        {
-          "value": 11,
-          "label": "Extreme Fear"
         }
       ],
       "btc_change_24h": null,
@@ -3495,16 +3495,16 @@
         {
           "type": "fgi_extreme_fear",
           "severity": "P2",
-          "message": "Fear & Greed 12 (Extreme Fear) — 极端恐慌",
+          "message": "Fear & Greed 11 (Extreme Fear) — 极端恐慌",
           "data": {
-            "fgi_value": 12,
+            "fgi_value": 11,
             "fgi_label": "Extreme Fear"
           }
         }
       ]
     },
     "bottom_tracker": {
-      "score": 84.5,
+      "score": 76.2,
       "status": "强烈底部信号，建议建仓",
       "indicators": [
         {
@@ -3512,9 +3512,9 @@
           "name_en": "Fear & Greed Index",
           "status": "green",
           "score": 80,
-          "detail_en": "Current:11",
-          "detail_zh": "当前:11",
-          "delta": -2,
+          "detail_en": "Current:12",
+          "detail_zh": "当前:12",
+          "delta": 1,
           "desc_en": "Crypto market sentiment composite (0–100)",
           "desc_zh": "加密市场情绪综合指数（0–100）"
         },
@@ -3534,31 +3534,31 @@
           "name_en": "Black Swan Intensity",
           "status": "yellow",
           "score": 50,
-          "detail_en": "BSS:53.3",
-          "detail_zh": "BSS:53.3",
-          "delta": 1.8,
+          "detail_en": "BSS:53.2",
+          "detail_zh": "BSS:53.2",
+          "delta": -0.1,
           "desc_en": "Multi-factor tail-risk model (BSS)",
           "desc_zh": "多因子尾部风险模型（BSS）"
         },
         {
           "name_zh": "宏观股市熊市",
           "name_en": "Macro VIX",
-          "status": "yellow",
-          "score": 50,
-          "detail_en": "VIX:26.8",
-          "detail_zh": "VIX:26.8",
-          "delta": -1.5,
+          "status": "red",
+          "score": 20,
+          "detail_en": "VIX:23.8",
+          "detail_zh": "VIX:23.8",
+          "delta": -3,
           "desc_en": "S&P 500 implied volatility",
           "desc_zh": "标普500隐含波动率"
         },
         {
           "name_zh": "场外资金储备",
           "name_en": "OTC Reserve (SSR)",
-          "status": "green",
-          "score": 80,
-          "detail_en": "SSR:11.8%, Abundant OTC",
-          "detail_zh": "SSR:11.8%, 场外充裕",
-          "delta": 0,
+          "status": "yellow",
+          "score": 50,
+          "detail_en": "，",
+          "detail_zh": "数据获取失败，使用默认值",
+          "delta": null,
           "desc_en": "Stablecoin Supply Ratio — off-exchange liquidity",
           "desc_zh": "稳定币供应比率 — 场外流动性"
         },
@@ -3567,9 +3567,9 @@
           "name_en": "MVRV Z-Score",
           "status": "green",
           "score": 80,
-          "detail_en": "Z:-1.51, Severely Undervalued",
-          "detail_zh": "Z:-1.51, 严重低估",
-          "delta": 0.04,
+          "detail_en": "Z:-1.56, Severely Undervalued",
+          "detail_zh": "Z:-1.56, 严重低估",
+          "delta": -0.05,
           "desc_en": "Market-to-Realized Value ratio (deviation from historical mean)",
           "desc_zh": "市值/已实现价值比（偏离历史均值程度）"
         },
@@ -3580,7 +3580,7 @@
           "score": 80,
           "detail_en": "-453M, heavy institutional outflow",
           "detail_zh": "-453M, 机构大幅流出",
-          "delta": -222,
+          "delta": 0,
           "desc_en": "Daily net inflow/outflow of spot BTC ETFs (USD millions)",
           "desc_zh": "BTC 现货 ETF 每日净流入/流出（百万美元）"
         },
@@ -3589,9 +3589,9 @@
           "name_en": "Dollar Index (DXY)",
           "status": "yellow",
           "score": 50,
-          "detail_en": "DXY:103.8",
-          "detail_zh": "DXY:103.8, 美元中性",
-          "delta": 0.1,
+          "detail_en": "DXY:104.0",
+          "detail_zh": "DXY:104.0, 美元中性",
+          "delta": 0.2,
           "desc_en": "US Dollar strength — inverse correlation with BTC",
           "desc_zh": "美元强度 — 与 BTC 负相关"
         }
@@ -3651,7 +3651,7 @@
           "volume_usd_m": null
         }
       ],
-      "date": "2026-11-27"
+      "date": "2026-11-28"
     },
     "dca": {
       "status": "closed",
@@ -3697,7 +3697,7 @@
       {
         "priority": 1,
         "type": "stablecoin_underweight",
-        "detail": "Stablecoin 29.5% (target 39.1%)"
+        "detail": "Stablecoin 29.3% (target 39.1%)"
       }
     ],
     "buckets": [
@@ -9160,12 +9160,6 @@
   },
   "analytics_history": [
     {
-      "date": "2026-08-27",
-      "health": 3.2,
-      "portfolio_beta": 1.33,
-      "equity_beta": 1.2
-    },
-    {
       "date": "2026-08-28",
       "health": 3.8,
       "portfolio_beta": 1.39,
@@ -9695,6 +9689,12 @@
     },
     {
       "date": "2026-11-27",
+      "health": 3.5,
+      "portfolio_beta": 1.2,
+      "equity_beta": 1.03
+    },
+    {
+      "date": "2026-11-28",
       "health": 3.5,
       "portfolio_beta": 1.2,
       "equity_beta": 1.03
