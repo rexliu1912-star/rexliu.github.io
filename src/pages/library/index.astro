@@ -57,6 +57,7 @@ type MediaEntry = {
 	title: string;
 	titleEn?: string;
 	year?: number;
+	seasons?: string;
 	watchedDate?: string;
 	status: string;
 	type: "movie" | "series" | "variety" | "documentary";
@@ -77,6 +78,7 @@ type LibraryItem = {
 	meta: string | undefined;
 	sortDate: string | undefined;
 	year: number | undefined;
+	seasons: string | undefined;
 	cover: string | undefined;
 	coverClass: string;
 	reviewSlug: string | undefined;
@@ -320,6 +322,7 @@ const books: LibraryItem[] = (booksData as BookEntry[])
 		meta: book.type,
 		sortDate: book.endDate && book.endDate !== "-" ? book.endDate : book.weread?.lastReadDate,
 		year: undefined,
+		seasons: undefined,
 		cover: book.cover,
 		coverClass: (book.tags?.[0] ? bookTagColors[book.tags[0]] : undefined) || defaultBookColor,
 		reviewSlug: book.reviewSlug,
@@ -352,6 +355,7 @@ const media: LibraryItem[] = (mediaData as MediaEntry[])
 		meta: undefined,
 		sortDate: item.watchedDate,
 		year: item.year,
+		seasons: item.seasons,
 		cover: item.cover,
 		coverClass: mediaTypeColors[item.type] || defaultBookColor,
 		reviewSlug: undefined,
@@ -427,7 +431,7 @@ function mediaSubtitle(m: LibraryItem): string {
 				: m.format === "variety"
 					? "Variety"
 					: "Documentary";
-	return m.year ? `${label} · ${m.year}` : label;
+	return [label, m.seasons, m.year ? String(m.year) : undefined].filter(Boolean).join(" · ");
 }
 function toMasonryMedia(m: LibraryItem) {
 	return {
@@ -920,7 +924,7 @@ const masonrySeries = series.map(toMasonryMedia);
               )}
               <div class="p-3">
                 <h3 class="font-serif text-sm font-medium text-black dark:text-white line-clamp-2">{item.title}</h3>
-                <p class="mt-1 font-serif text-xs text-gray-400 dark:text-gray-500"><span class="lang-en">Series</span><span class="lang-zh">剧集</span> · {item.year || "—"}</p>
+                <p class="mt-1 font-serif text-xs text-gray-400 dark:text-gray-500"><span class="lang-en">Series</span><span class="lang-zh">剧集</span>{item.seasons ? ` · ${item.seasons}` : ""} · {item.year || "—"}</p>
               </div>
             </article>
             <div class="lib-detail hidden" data-detail={item.id}>
@@ -932,7 +936,7 @@ const masonrySeries = series.map(toMasonryMedia);
                 )}
                 <div class="flex-1 min-w-0">
                   <h3 class="font-serif text-lg font-medium text-black dark:text-white">{item.title}</h3>
-                  <p class="mt-1 font-serif text-sm text-gray-400">{item.year || "—"} · {item.tags.join(" · ")}</p>
+                  <p class="mt-1 font-serif text-sm text-gray-400">{item.year || "—"}{item.seasons ? ` · ${item.seasons}` : ""} · {item.tags.join(" · ")}</p>
                   {hasNotes(item) && item.year && <p class="mt-0.5 font-serif text-xs text-gray-400 dark:text-gray-500"><span class="lang-zh">看于 {item.year}</span><span class="lang-en">Watched {item.year}</span></p>}
                   {item.notes?.quotes && item.notes.quotes.length > 0 && (<div class="mt-4 space-y-3">{item.notes.quotes.map((q) => (<blockquote class="border-l-2 border-[var(--color-quote)] pl-4 font-serif text-sm leading-relaxed text-gray-600 dark:text-gray-300 dark:border-[var(--color-quote)]">{q}</blockquote>))}</div>)}
                   {item.notes?.core_ideas && item.notes.core_ideas.length > 0 && (<ul class="mt-4 space-y-2 font-serif text-sm leading-relaxed text-gray-600 dark:text-gray-300">{item.notes.core_ideas.map((idea) => (<li class="flex gap-2"><span class="text-[var(--color-quote)] dark:text-[var(--color-quote)]">•</span><span>{idea}</span></li>))}</ul>)}
