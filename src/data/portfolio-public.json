@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:20:49.613Z",
+  "generated_at": "2026-12-01T23:13:21.838Z",
   "regime": {
     "current": {
       "label": "防御期",
@@ -10,17 +10,17 @@
       "signals": {
         "tnx": {
           "label": "10Y UST",
-          "value": "4.93%",
+          "value": "5.05%",
           "light": "red"
         },
         "dxy": {
           "label": "DXY",
-          "value": "104.37",
+          "value": "104.73",
           "light": "yellow"
         },
         "vix": {
           "label": "VIX",
-          "value": "23.81",
+          "value": "19.26",
           "light": "yellow"
         },
         "naaim": {
@@ -36,44 +36,6 @@
       }
     },
     "history_60d": [
-      {
-        "date": "2026-10-02",
-        "regime": "防御期",
-        "green_count": 1,
-        "aggression": "低",
-        "vix": 16.39,
-        "lights": {
-          "tnx": "red",
-          "dxy": "yellow",
-          "vix": "green"
-        },
-        "signalDetails": {
-          "tnx": {
-            "value": 5.24,
-            "light": "red",
-            "status": null
-          },
-          "dxy": {
-            "value": 102.04,
-            "light": "yellow",
-            "status": null
-          },
-          "vix": {
-            "value": 16.39,
-            "light": "green",
-            "status": null
-          },
-          "naaim": {
-            "value": null,
-            "light": "gray",
-            "status": null
-          },
-          "policy": {
-            "light": "gray",
-            "status": null
-          }
-        }
-      },
       {
         "date": "2026-10-03",
         "regime": "防御期",
@@ -2296,6 +2258,44 @@
             "status": null
           }
         }
+      },
+      {
+        "date": "2026-12-02",
+        "regime": "防御期",
+        "green_count": 0,
+        "aggression": "低",
+        "vix": 19.26,
+        "lights": {
+          "tnx": "red",
+          "dxy": "yellow",
+          "vix": "yellow"
+        },
+        "signalDetails": {
+          "tnx": {
+            "value": 5.05,
+            "light": "red",
+            "status": null
+          },
+          "dxy": {
+            "value": 104.73,
+            "light": "yellow",
+            "status": null
+          },
+          "vix": {
+            "value": 19.26,
+            "light": "yellow",
+            "status": null
+          },
+          "naaim": {
+            "value": null,
+            "light": "gray",
+            "status": null
+          },
+          "policy": {
+            "light": "gray",
+            "status": null
+          }
+        }
       }
     ]
   },
@@ -2306,9 +2306,9 @@
           "id": "stablecoin",
           "label_en": "Stablecoin Yield",
           "label_zh": "稳定币生息",
-          "target_pct": 35.4,
+          "target_pct": 35.6,
           "current_pct": 29.2,
-          "drift_pp": -6.2,
+          "drift_pp": -6.4,
           "color": "#10b981",
           "sub_tags_en": [
             "USDT",
@@ -2324,23 +2324,23 @@
           "note_zh": "底座层——带息、低 beta、抗衰退",
           "expected_return_pct": 5,
           "annual_volatility_pct": 1,
-          "model_target_pct": 35.4,
-          "raw_model_target_pct": 31.2,
-          "signal_score": 80,
+          "model_target_pct": 35.6,
+          "raw_model_target_pct": 36.8,
+          "signal_score": 88,
           "model_action": "add",
-          "model_rationale_en": "APR 5.0% and regime neutral keep liquidity floor high.",
-          "model_rationale_zh": "稳定币 APR 5.0%，当前 neutral 环境下维持流动性底座。",
+          "model_rationale_en": "APR 5.0% and regime defensive keep liquidity floor high.",
+          "model_rationale_zh": "稳定币 APR 5.0%，当前 defensive 环境下维持流动性底座。",
           "model_current_pct": 29.2,
-          "model_drift_pp": -6.2,
-          "gap_amount": 663977
+          "model_drift_pp": -6.4,
+          "gap_amount": 691107
         },
         {
           "id": "funds",
           "label_en": "Funds",
           "label_zh": "基金与现金",
-          "target_pct": 33.4,
+          "target_pct": 33.6,
           "current_pct": 34.8,
-          "drift_pp": 1.4,
+          "drift_pp": 1.2,
           "color": "#3b82f6",
           "sub_tags_en": [
             "Cash & Deposits",
@@ -2356,23 +2356,23 @@
           "note_zh": "现金缓冲 + 保守理财 + 专项资金（买房/教育/应收）",
           "expected_return_pct": 3.6,
           "annual_volatility_pct": 3,
-          "model_target_pct": 33.4,
-          "raw_model_target_pct": 31.3,
-          "signal_score": 79.8,
+          "model_target_pct": 33.6,
+          "raw_model_target_pct": 34.3,
+          "signal_score": 79.9,
           "model_action": "hold",
-          "model_rationale_en": "SOFR 3.95% supports conservative cash/fund carry.",
-          "model_rationale_zh": "SOFR 3.95%，保守现金/基金仍有持有收益。",
+          "model_rationale_en": "SOFR 3.98% supports conservative cash/fund carry.",
+          "model_rationale_zh": "SOFR 3.98%，保守现金/基金仍有持有收益。",
           "model_current_pct": 34.8,
-          "model_drift_pp": 1.4,
-          "gap_amount": -155279
+          "model_drift_pp": 1.2,
+          "gap_amount": -124566
         },
         {
           "id": "gold",
           "label_en": "Gold",
           "label_zh": "黄金",
-          "target_pct": 5.2,
+          "target_pct": 4.9,
           "current_pct": 4.4,
-          "drift_pp": -0.8,
+          "drift_pp": -0.5,
           "color": "#eab308",
           "sub_tags_en": [
             "XAU ETF",
@@ -2384,25 +2384,25 @@
           ],
           "note_en": "Long-cycle liquidity hedge — not a candle chart. M2 inversion system entry.",
           "note_zh": "长周期流动性对冲——不看五分钟K线。M2 倒挂体系入场。",
-          "expected_return_pct": 4.2,
+          "expected_return_pct": 3.5,
           "annual_volatility_pct": 27,
-          "model_target_pct": 5.2,
+          "model_target_pct": 4.9,
           "raw_model_target_pct": 4.7,
-          "signal_score": 55,
+          "signal_score": 37,
           "model_action": "hold",
-          "model_rationale_en": "Gold signal yellow; fair-value premium level normal caps target.",
-          "model_rationale_zh": "黄金信号 yellow；公允价溢价 normal，限制目标仓位上行。",
+          "model_rationale_en": "Gold signal yellow; fair-value premium level extreme caps target.",
+          "model_rationale_zh": "黄金信号 yellow；公允价溢价 extreme，限制目标仓位上行。",
           "model_current_pct": 4.4,
-          "model_drift_pp": -0.8,
-          "gap_amount": 83524
+          "model_drift_pp": -0.5,
+          "gap_amount": 55402
         },
         {
           "id": "stocks",
           "label_en": "Stocks",
           "label_zh": "股票",
-          "target_pct": 19.4,
-          "current_pct": 25.9,
-          "drift_pp": 6.5,
+          "target_pct": 20.1,
+          "current_pct": 26,
+          "drift_pp": 5.9,
           "color": "#8953d1",
           "sub_tags_en": [
             "AI Power",
@@ -2416,23 +2416,23 @@
           ],
           "note_en": "Long + swing mix — AI-electricity core with opportunistic overlays",
           "note_zh": "长期 + 波段组合——AI 电力核心 + 机会主义叠加",
-          "expected_return_pct": 8.3,
+          "expected_return_pct": 7.7,
           "annual_volatility_pct": 16.5,
-          "model_target_pct": 19.4,
-          "raw_model_target_pct": 25.5,
-          "signal_score": 61.2,
+          "model_target_pct": 20.1,
+          "raw_model_target_pct": 19.2,
+          "signal_score": 56.4,
           "model_action": "trim",
-          "model_rationale_en": "Portfolio health 3.5/5.0, equity beta 1.03, regime score 45.0.",
-          "model_rationale_zh": "组合健康度 3.5/5.0，股票 beta 1.03，宏观分数 45.0。",
-          "model_current_pct": 25.9,
-          "model_drift_pp": 6.5,
-          "gap_amount": -701281,
+          "model_rationale_en": "Portfolio health 3.5/5.0, equity beta 1.03, regime score 31.0.",
+          "model_rationale_zh": "组合健康度 3.5/5.0，股票 beta 1.03，宏观分数 31.0。",
+          "model_current_pct": 26,
+          "model_drift_pp": 5.9,
+          "gap_amount": -639965,
           "sub": [
             {
               "id": "us",
               "label_en": "US",
               "label_zh": "美股",
-              "pct": 19.8
+              "pct": 19.9
             },
             {
               "id": "cn",
@@ -2458,9 +2458,9 @@
           "id": "crypto",
           "label_en": "Crypto",
           "label_zh": "加密敞口",
-          "target_pct": 6.6,
+          "target_pct": 5.8,
           "current_pct": 5.6,
-          "drift_pp": -1,
+          "drift_pp": -0.2,
           "color": "#f59e0b",
           "sub_tags_en": [
             "BTC",
@@ -2472,40 +2472,40 @@
           ],
           "note_en": "Asymmetric bet — long-duration, non-correlated, high-volatility core",
           "note_zh": "不对称下注——长久期、低相关、高波动核心",
-          "expected_return_pct": 10.9,
-          "annual_volatility_pct": 36.9,
-          "model_target_pct": 6.6,
-          "raw_model_target_pct": 7.3,
-          "signal_score": 23.4,
+          "expected_return_pct": 11.4,
+          "annual_volatility_pct": 34.4,
+          "model_target_pct": 5.8,
+          "raw_model_target_pct": 5,
+          "signal_score": 27.2,
           "model_action": "hold",
-          "model_rationale_en": "Crypto composite 18.4, fear/greed 10; capped at 15%.",
-          "model_rationale_zh": "Crypto composite 18.4，恐惧贪婪 10；上限 15%。",
+          "model_rationale_en": "Crypto composite 22.2, fear/greed 11; capped at 15%.",
+          "model_rationale_zh": "Crypto composite 22.2，恐惧贪婪 11；上限 15%。",
           "model_current_pct": 5.6,
-          "model_drift_pp": -1,
-          "gap_amount": 109059
+          "model_drift_pp": -0.2,
+          "gap_amount": 18021
         }
       ],
       "model": {
         "schema": "portfolio-allocation-model/v1",
         "version": "0.1.0",
-        "generated_at": "2026-11-30T23:20:48.487620+00:00",
+        "generated_at": "2026-12-01T23:13:20.263629+00:00",
         "regime": {
-          "name": "neutral",
-          "score": 45
+          "name": "defensive",
+          "score": 31
         }
       },
-      "risk_free_rate": 3.95,
+      "risk_free_rate": 3.98,
       "weighted_return": {
-        "target": 5.5,
-        "current": 5.7
+        "target": 5.4,
+        "current": 5.5
       },
-      "projected_annual_yield": 609664,
+      "projected_annual_yield": 594891,
       "risk": {
-        "target_vol": 8.4,
-        "current_vol": 8.9,
-        "sharpe_target": 0.19,
-        "sharpe_current": 0.19,
-        "risk_free_rate": 3.95,
+        "target_vol": 8,
+        "current_vol": 8.7,
+        "sharpe_target": 0.17,
+        "sharpe_current": 0.17,
+        "risk_free_rate": 3.98,
         "temperature": 15,
         "temperature_label_en": "Defensive",
         "temperature_label_zh": "防御型"
@@ -2722,8 +2722,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 324.3,
-      "daily_change_pct": 3.83
+      "price": 341.86,
+      "daily_change_pct": 5.41
     },
     {
       "symbol": "BE",
@@ -2767,8 +2767,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 192.42,
-      "daily_change_pct": 18.03
+      "price": 227.22,
+      "daily_change_pct": 18.09
     },
     {
       "symbol": "GOOG",
@@ -2792,8 +2792,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 291.78,
-      "daily_change_pct": 7.1
+      "price": 296.6,
+      "daily_change_pct": 1.65
     },
     {
       "symbol": "HOOD",
@@ -2817,8 +2817,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 69.31,
-      "daily_change_pct": 2.05
+      "price": 73.83,
+      "daily_change_pct": 6.52
     },
     {
       "symbol": "INTC",
@@ -2860,8 +2860,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 59.2,
-      "daily_change_pct": 3.14
+      "price": 62.54,
+      "daily_change_pct": 5.64
     },
     {
       "symbol": "LITE",
@@ -2885,8 +2885,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 550.74,
-      "daily_change_pct": 7.02
+      "price": 580.35,
+      "daily_change_pct": 5.38
     },
     {
       "symbol": "LRCX",
@@ -2910,8 +2910,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 198.08,
-      "daily_change_pct": 2.8
+      "price": 207.14,
+      "daily_change_pct": 4.57
     },
     {
       "symbol": "NOK",
@@ -2935,8 +2935,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 7.91,
-      "daily_change_pct": 4.35
+      "price": 8.14,
+      "daily_change_pct": 2.91
     },
     {
       "symbol": "NVDA",
@@ -2986,8 +2986,8 @@
           }
         ]
       },
-      "price": 152.55,
-      "daily_change_pct": 1.37
+      "price": 156.67,
+      "daily_change_pct": 2.7
     },
     {
       "symbol": "QQQ",
@@ -3041,8 +3041,8 @@
           }
         ]
       },
-      "price": 658.15,
-      "daily_change_pct": 1.1
+      "price": 670.01,
+      "daily_change_pct": 1.8
     },
     {
       "symbol": "SKHY",
@@ -3066,8 +3066,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 127.46,
-      "daily_change_pct": 6.66
+      "price": 133.98,
+      "daily_change_pct": 5.12
     },
     {
       "symbol": "SLV",
@@ -3091,8 +3091,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 38.8,
-      "daily_change_pct": -1.52
+      "price": 39.02,
+      "daily_change_pct": 0.57
     },
     {
       "symbol": "SOXX",
@@ -3116,8 +3116,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 137.91,
-      "daily_change_pct": 2.86
+      "price": 144.86,
+      "daily_change_pct": 5.04
     },
     {
       "symbol": "SPCX",
@@ -3157,8 +3157,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 137.92,
-      "daily_change_pct": 3.24
+      "price": 137.5,
+      "daily_change_pct": -0.3
     },
     {
       "symbol": "VOO",
@@ -3202,8 +3202,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 672.84,
-      "daily_change_pct": 0.46
+      "price": 679.33,
+      "daily_change_pct": 0.96
     },
     {
       "symbol": "513100",
@@ -3235,8 +3235,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 2.162,
-      "daily_change_pct": 2.56
+      "price": 2.176,
+      "daily_change_pct": 0
     },
     {
       "symbol": "513390",
@@ -3268,8 +3268,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 2.376,
-      "daily_change_pct": 1.37
+      "price": 2.366,
+      "daily_change_pct": 0
     },
     {
       "symbol": "513500",
@@ -3301,8 +3301,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 2.558,
-      "daily_change_pct": 0.59
+      "price": 2.544,
+      "daily_change_pct": 0
     },
     {
       "symbol": "518880",
@@ -3340,8 +3340,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 7.442,
-      "daily_change_pct": 0.01
+      "price": 7.411,
+      "daily_change_pct": 0
     }
   ],
   "crypto": {
@@ -3434,33 +3434,41 @@
     ]
   },
   "crypto_monitor": {
-    "generated_at": "2026-11-30T07:22:34.993536+08:00",
+    "generated_at": "2026-12-01T07:27:04.626644+08:00",
     "data_freshness": {
       "market_data_available": true,
       "bottom_tracker_available": true,
       "dca_status_available": true,
-      "market_data_date": "2026-11-30"
+      "market_data_date": "2026-12-01"
     },
     "allocation": {
       "crypto": {
         "pct": 5.6,
-        "target_pct": 5.1,
-        "gap_pp": 0.5,
+        "target_pct": 6.6,
+        "gap_pp": -1,
         "status": "normal"
       },
       "stablecoin": {
-        "pct": 29.3,
-        "target_pct": 39.1,
-        "gap_pp": -9.8,
+        "pct": 29.2,
+        "target_pct": 35.4,
+        "gap_pp": -6.2,
         "status": "underweight"
       }
     },
     "macro": {
       "fear_greed": {
-        "value": 10,
+        "value": 20,
         "label": "Extreme Fear"
       },
       "fear_greed_7d": [
+        {
+          "value": 11,
+          "label": "Extreme Fear"
+        },
+        {
+          "value": 20,
+          "label": "Extreme Fear"
+        },
         {
           "value": 10,
           "label": "Extreme Fear"
@@ -3480,14 +3488,6 @@
         {
           "value": 14,
           "label": "Extreme Fear"
-        },
-        {
-          "value": 10,
-          "label": "Extreme Fear"
-        },
-        {
-          "value": 10,
-          "label": "Extreme Fear"
         }
       ],
       "btc_change_24h": null,
@@ -3495,16 +3495,16 @@
         {
           "type": "fgi_extreme_fear",
           "severity": "P2",
-          "message": "Fear & Greed 10 (Extreme Fear) — 极端恐慌",
+          "message": "Fear & Greed 20 (Extreme Fear) — 极端恐慌",
           "data": {
-            "fgi_value": 10,
+            "fgi_value": 20,
             "fgi_label": "Extreme Fear"
           }
         }
       ]
     },
     "bottom_tracker": {
-      "score": 81.6,
+      "score": 77.8,
       "status": "强烈底部信号，建议建仓",
       "indicators": [
         {
@@ -3512,9 +3512,9 @@
           "name_en": "Fear & Greed Index",
           "status": "green",
           "score": 80,
-          "detail_en": "Current:11",
-          "detail_zh": "当前:11",
-          "delta": 1,
+          "detail_en": "Current:19",
+          "detail_zh": "当前:19",
+          "delta": 8,
           "desc_en": "Crypto market sentiment composite (0–100)",
           "desc_zh": "加密市场情绪综合指数（0–100）"
         },
@@ -3523,9 +3523,9 @@
           "name_en": "Miner Capitulation",
           "status": "yellow",
           "score": 50,
-          "detail_en": "Drawdown: -31.5%",
-          "detail_zh": "回撤: -31.5%",
-          "delta": -0.3,
+          "detail_en": "Drawdown: -31.1%",
+          "detail_zh": "回撤: -31.1%",
+          "delta": 0.2,
           "desc_en": "BTC drawdown from ATH + miner revenue stress",
           "desc_zh": "BTC 距高点回撤 + 矿工收入压力"
         },
@@ -3534,9 +3534,9 @@
           "name_en": "Black Swan Intensity",
           "status": "red",
           "score": 20,
-          "detail_en": "BSS:44.7",
-          "detail_zh": "BSS:44.7",
-          "delta": -7.7,
+          "detail_en": "BSS:32.2",
+          "detail_zh": "BSS:32.2",
+          "delta": -12.5,
           "desc_en": "Multi-factor tail-risk model (BSS)",
           "desc_zh": "多因子尾部风险模型（BSS）"
         },
@@ -3545,9 +3545,9 @@
           "name_en": "Macro VIX",
           "status": "red",
           "score": 20,
-          "detail_en": "VIX:23.8",
-          "detail_zh": "VIX:23.8",
-          "delta": 0,
+          "detail_en": "VIX:20.0",
+          "detail_zh": "VIX:20.0",
+          "delta": -3.8,
           "desc_en": "S&P 500 implied volatility",
           "desc_zh": "标普500隐含波动率"
         },
@@ -3556,9 +3556,9 @@
           "name_en": "OTC Reserve (SSR)",
           "status": "green",
           "score": 80,
-          "detail_en": "SSR:12.2%, Abundant OTC",
-          "detail_zh": "SSR:12.2%, 场外充裕",
-          "delta": null,
+          "detail_en": "SSR:11.9%, Abundant OTC",
+          "detail_zh": "SSR:11.9%, 场外充裕",
+          "delta": -0.3,
           "desc_en": "Stablecoin Supply Ratio — off-exchange liquidity",
           "desc_zh": "稳定币供应比率 — 场外流动性"
         },
@@ -3567,9 +3567,9 @@
           "name_en": "MVRV Z-Score",
           "status": "green",
           "score": 80,
-          "detail_en": "Z:-1.61, Severely Undervalued",
-          "detail_zh": "Z:-1.61, 严重低估",
-          "delta": -0.01,
+          "detail_en": "Z:-1.56, Severely Undervalued",
+          "detail_zh": "Z:-1.56, 严重低估",
+          "delta": 0.05,
           "desc_en": "Market-to-Realized Value ratio (deviation from historical mean)",
           "desc_zh": "市值/已实现价值比（偏离历史均值程度）"
         },
@@ -3651,7 +3651,7 @@
           "volume_usd_m": null
         }
       ],
-      "date": "2026-11-30"
+      "date": "2026-12-01"
     },
     "dca": {
       "status": "closed",
@@ -3697,7 +3697,7 @@
       {
         "priority": 1,
         "type": "stablecoin_underweight",
-        "detail": "Stablecoin 29.3% (target 39.1%)"
+        "detail": "Stablecoin 29.2% (target 35.4%)"
       }
     ],
     "buckets": [
@@ -3706,8 +3706,8 @@
         "label_en": "Stablecoin Yield",
         "label_zh": "稳定币生息",
         "current_pct": 29.2,
-        "target_pct": 35.4,
-        "drift_pp": -6.2,
+        "target_pct": 35.6,
+        "drift_pp": -6.4,
         "color": "#10b981",
         "sub_tags_en": [
           "USDT",
@@ -3725,8 +3725,8 @@
         "label_en": "Funds",
         "label_zh": "基金与现金",
         "current_pct": 34.8,
-        "target_pct": 33.4,
-        "drift_pp": 1.4,
+        "target_pct": 33.6,
+        "drift_pp": 1.2,
         "color": "#3b82f6",
         "sub_tags_en": [
           "Cash & Deposits",
@@ -3744,8 +3744,8 @@
         "label_en": "Gold",
         "label_zh": "黄金",
         "current_pct": 4.4,
-        "target_pct": 5.2,
-        "drift_pp": -0.8,
+        "target_pct": 4.9,
+        "drift_pp": -0.5,
         "color": "#eab308",
         "sub_tags_en": [
           "XAU ETF",
@@ -3760,9 +3760,9 @@
         "id": "stocks",
         "label_en": "Stocks",
         "label_zh": "股票",
-        "current_pct": 25.9,
-        "target_pct": 19.4,
-        "drift_pp": 6.5,
+        "current_pct": 26,
+        "target_pct": 20.1,
+        "drift_pp": 5.9,
         "color": "#8953d1",
         "sub_tags_en": [
           "AI Power",
@@ -3780,8 +3780,8 @@
         "label_en": "Crypto",
         "label_zh": "加密敞口",
         "current_pct": 5.6,
-        "target_pct": 6.6,
-        "drift_pp": -1,
+        "target_pct": 5.8,
+        "drift_pp": -0.2,
         "color": "#f59e0b",
         "sub_tags_en": [
           "BTC",
@@ -4606,40 +4606,40 @@
     }
   },
   "crypto_timeseries": {
-    "generated_at": "2026-12-01T07:20:40.149360",
+    "generated_at": "2026-12-02T07:13:12.057075",
     "latest": {
-      "date": "2026-11-30",
-      "composite": 18.4,
-      "delta_composite": -5.7,
-      "btc_close": 59195,
-      "btc_high": null,
-      "btc_low": null,
-      "fgi": 19,
+      "date": "2026-12-01",
+      "composite": 22.2,
+      "delta_composite": 3.8,
+      "btc_close": 59667.57,
+      "btc_high": 61414.05,
+      "btc_low": 59228.43,
+      "fgi": 12,
       "fgi_label": "Extreme Fear",
       "green_count": 4,
       "indicators": {
         "fear_greed": {
-          "value": 11,
+          "value": 19,
           "status": "green"
         },
         "miner_capitulation": {
-          "value": -26.4,
+          "value": -26,
           "status": "yellow"
         },
         "black_swan": {
-          "value": 44.7,
+          "value": 32.2,
           "status": "red"
         },
         "vix": {
-          "value": 23.8,
+          "value": 20,
           "status": "red"
         },
         "stablecoin_ratio": {
-          "value": 12.2,
+          "value": 11.9,
           "status": "green"
         },
         "mvrv_zscore": {
-          "value": -1.61,
+          "value": -1.56,
           "status": "green"
         },
         "etf_flow": {
@@ -4652,31 +4652,22 @@
         }
       },
       "indicator_deltas": {
-        "fear_greed": 1,
-        "miner_capitulation": -0.2,
-        "black_swan": -7.7,
-        "vix": 0,
-        "mvrv_zscore": -0.01,
+        "fear_greed": 8,
+        "miner_capitulation": 0.4,
+        "black_swan": -12.5,
+        "vix": -3.8,
+        "stablecoin_ratio": -0.3,
+        "mvrv_zscore": 0.05,
         "etf_flow": 0,
         "dxy": 0
       }
     },
     "data": [
       {
-        "date": "2026-07-04",
-        "btc_close": 62529,
-        "btc_high": null,
-        "btc_low": null,
-        "fgi": 22,
-        "fgi_label": "Extreme Fear",
-        "composite": 26.1,
-        "delta_composite": 3.5
-      },
-      {
         "date": "2026-07-05",
-        "btc_close": 63178,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63547.88,
+        "btc_high": 63935.85,
+        "btc_low": 62413.99,
         "fgi": 23,
         "fgi_label": "Extreme Fear",
         "composite": 26.9,
@@ -4684,9 +4675,9 @@
       },
       {
         "date": "2026-07-06",
-        "btc_close": 63611,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63995.02,
+        "btc_high": 64597.57,
+        "btc_low": 61275.83,
         "fgi": 24,
         "fgi_label": "Extreme Fear",
         "composite": 35.8,
@@ -4694,9 +4685,9 @@
       },
       {
         "date": "2026-07-07",
-        "btc_close": 64152,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63297.39,
+        "btc_high": 64257.63,
+        "btc_low": 62623.93,
         "fgi": 27,
         "fgi_label": "Fear",
         "composite": 30.9,
@@ -4704,9 +4695,9 @@
       },
       {
         "date": "2026-07-08",
-        "btc_close": 63471,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 62257.57,
+        "btc_high": 63706.89,
+        "btc_low": 61492.65,
         "fgi": 20,
         "fgi_label": "Extreme Fear",
         "composite": 32.3,
@@ -4714,9 +4705,9 @@
       },
       {
         "date": "2026-07-09",
-        "btc_close": 62256,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63193.15,
+        "btc_high": 63422.94,
+        "btc_low": 61645.75,
         "fgi": 22,
         "fgi_label": "Extreme Fear",
         "composite": 33.9,
@@ -4724,9 +4715,9 @@
       },
       {
         "date": "2026-07-10",
-        "btc_close": 63249,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64127.14,
+        "btc_high": 64658.97,
+        "btc_low": 62902.06,
         "fgi": 23,
         "fgi_label": "Extreme Fear",
         "composite": 27.7,
@@ -4734,9 +4725,9 @@
       },
       {
         "date": "2026-07-11",
-        "btc_close": 64096,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63802.03,
+        "btc_high": 64445.46,
+        "btc_low": 63785.62,
         "fgi": 26,
         "fgi_label": "Fear",
         "composite": 29.8,
@@ -4744,9 +4735,9 @@
       },
       {
         "date": "2026-07-12",
-        "btc_close": 64252,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63758.22,
+        "btc_high": 64243.13,
+        "btc_low": 63606.82,
         "fgi": 26,
         "fgi_label": "Fear",
         "composite": 32.7,
@@ -4754,9 +4745,9 @@
       },
       {
         "date": "2026-07-13",
-        "btc_close": 63772,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 62239.12,
+        "btc_high": 64340.88,
+        "btc_low": 61769,
         "fgi": 28,
         "fgi_label": "Fear",
         "composite": 30.9,
@@ -4764,9 +4755,9 @@
       },
       {
         "date": "2026-07-14",
-        "btc_close": 62027,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64956.11,
+        "btc_high": 65046.13,
+        "btc_low": 62207.52,
         "fgi": 22,
         "fgi_label": "Extreme Fear",
         "composite": 30.4,
@@ -4774,9 +4765,9 @@
       },
       {
         "date": "2026-07-15",
-        "btc_close": 64948,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64712.38,
+        "btc_high": 65507.59,
+        "btc_low": 64442.82,
         "fgi": 25,
         "fgi_label": "Extreme Fear",
         "composite": 35.8,
@@ -4784,9 +4775,9 @@
       },
       {
         "date": "2026-07-16",
-        "btc_close": 64868,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63789.28,
+        "btc_high": 64931.86,
+        "btc_low": 63701.8,
         "fgi": 25,
         "fgi_label": "Extreme Fear",
         "composite": 38.6,
@@ -4794,9 +4785,9 @@
       },
       {
         "date": "2026-07-17",
-        "btc_close": 64067,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63899.46,
+        "btc_high": 64332.02,
+        "btc_low": 62489.45,
         "fgi": 27,
         "fgi_label": "Fear",
         "composite": 30.1,
@@ -4804,9 +4795,9 @@
       },
       {
         "date": "2026-07-18",
-        "btc_close": 63911,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64796.6,
+        "btc_high": 64816.5,
+        "btc_low": 63845.02,
         "fgi": 25,
         "fgi_label": "Extreme Fear",
         "composite": 32.7,
@@ -4814,9 +4805,9 @@
       },
       {
         "date": "2026-07-19",
-        "btc_close": 64688,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64690.8,
+        "btc_high": 64909.89,
+        "btc_low": 64250.91,
         "fgi": 28,
         "fgi_label": "Fear",
         "composite": 32.2,
@@ -4824,9 +4815,9 @@
       },
       {
         "date": "2026-07-20",
-        "btc_close": 64707,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 65230.03,
+        "btc_high": 65735.72,
+        "btc_low": 63720.39,
         "fgi": 29,
         "fgi_label": "Fear",
         "composite": 36.3,
@@ -4834,9 +4825,9 @@
       },
       {
         "date": "2026-07-21",
-        "btc_close": 65140,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 66505.12,
+        "btc_high": 66910.06,
+        "btc_low": 65113.66,
         "fgi": 25,
         "fgi_label": "Extreme Fear",
         "composite": 36.7,
@@ -4844,9 +4835,9 @@
       },
       {
         "date": "2026-07-22",
-        "btc_close": 66269,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 66100.8,
+        "btc_high": 66694.65,
+        "btc_low": 65514.18,
         "fgi": 33,
         "fgi_label": "Fear",
         "composite": 34.2,
@@ -4854,9 +4845,9 @@
       },
       {
         "date": "2026-07-23",
-        "btc_close": 65942,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 65044.81,
+        "btc_high": 66282.38,
+        "btc_low": 64610.61,
         "fgi": 31,
         "fgi_label": "Fear",
         "composite": 40.2,
@@ -4864,9 +4855,9 @@
       },
       {
         "date": "2026-07-24",
-        "btc_close": 65142,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64098.5,
+        "btc_high": 65760.48,
+        "btc_low": 63686.04,
         "fgi": 28,
         "fgi_label": "Fear",
         "composite": 37.5,
@@ -4874,9 +4865,9 @@
       },
       {
         "date": "2026-07-25",
-        "btc_close": 64147,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64311.81,
+        "btc_high": 64386.06,
+        "btc_low": 63753.03,
         "fgi": 27,
         "fgi_label": "Fear",
         "composite": 34.6,
@@ -4884,9 +4875,9 @@
       },
       {
         "date": "2026-07-26",
-        "btc_close": 64319,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 65340.3,
+        "btc_high": 65503.77,
+        "btc_low": 64233.45,
         "fgi": 26,
         "fgi_label": "Fear",
         "composite": 33.5,
@@ -4894,9 +4885,9 @@
       },
       {
         "date": "2026-07-27",
-        "btc_close": 65334,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63724.9,
+        "btc_high": 65658.34,
+        "btc_low": 63562.48,
         "fgi": 30,
         "fgi_label": "Fear",
         "composite": 40.8,
@@ -4904,9 +4895,9 @@
       },
       {
         "date": "2026-07-28",
-        "btc_close": 64521,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63871.36,
+        "btc_high": 64026.92,
+        "btc_low": 62714.8,
         "fgi": 29,
         "fgi_label": "Fear",
         "composite": 35.9,
@@ -4914,9 +4905,9 @@
       },
       {
         "date": "2026-07-29",
-        "btc_close": 63810,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63908.17,
+        "btc_high": 64638.7,
+        "btc_low": 63206.21,
         "fgi": 29,
         "fgi_label": "Fear",
         "composite": 35.8,
@@ -4924,9 +4915,9 @@
       },
       {
         "date": "2026-07-30",
-        "btc_close": 63918,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64725.31,
+        "btc_high": 65071.45,
+        "btc_low": 63533.91,
         "fgi": 28,
         "fgi_label": "Fear",
         "composite": 36.5,
@@ -4934,9 +4925,9 @@
       },
       {
         "date": "2026-07-31",
-        "btc_close": 64884,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 62813.75,
+        "btc_high": 65328.18,
+        "btc_low": 62410.87,
         "fgi": 25,
         "fgi_label": "Extreme Fear",
         "composite": 45.8,
@@ -4944,9 +4935,9 @@
       },
       {
         "date": "2026-08-01",
-        "btc_close": 62933,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 62763.32,
+        "btc_high": 63091.6,
+        "btc_low": 62233.01,
         "fgi": 27,
         "fgi_label": "Fear",
         "composite": 43.2,
@@ -4954,9 +4945,9 @@
       },
       {
         "date": "2026-08-02",
-        "btc_close": 62801,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63482,
+        "btc_high": 63714.61,
+        "btc_low": 62745.25,
         "fgi": 27,
         "fgi_label": "Fear",
         "composite": 48.7,
@@ -4964,9 +4955,9 @@
       },
       {
         "date": "2026-08-03",
-        "btc_close": 63459,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63460.9,
+        "btc_high": 64020.32,
+        "btc_low": 62226.58,
         "fgi": 28,
         "fgi_label": "Fear",
         "composite": 49,
@@ -4974,9 +4965,9 @@
       },
       {
         "date": "2026-08-04",
-        "btc_close": 63489,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64055.95,
+        "btc_high": 64466.94,
+        "btc_low": 63277.68,
         "fgi": 25,
         "fgi_label": "Extreme Fear",
         "composite": 46.8,
@@ -4984,9 +4975,9 @@
       },
       {
         "date": "2026-08-05",
-        "btc_close": 64211,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64597.5,
+        "btc_high": 64954.35,
+        "btc_low": 63829.72,
         "fgi": 27,
         "fgi_label": "Fear",
         "composite": 39.9,
@@ -4994,9 +4985,9 @@
       },
       {
         "date": "2026-08-06",
-        "btc_close": 64691,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64262.11,
+        "btc_high": 64934.49,
+        "btc_low": 64098.48,
         "fgi": 25,
         "fgi_label": "Extreme Fear",
         "composite": 41.4,
@@ -5004,9 +4995,9 @@
       },
       {
         "date": "2026-08-07",
-        "btc_close": 64306,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64880.19,
+        "btc_high": 65330.61,
+        "btc_low": 64113.27,
         "fgi": 29,
         "fgi_label": "Fear",
         "composite": 47.3,
@@ -5014,9 +5005,9 @@
       },
       {
         "date": "2026-08-08",
-        "btc_close": 64833,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64904.69,
+        "btc_high": 65140.48,
+        "btc_low": 64797.11,
         "fgi": 30,
         "fgi_label": "Fear",
         "composite": 49.8,
@@ -5024,9 +5015,9 @@
       },
       {
         "date": "2026-08-09",
-        "btc_close": 64937,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64844.89,
+        "btc_high": 65401.69,
+        "btc_low": 64677.6,
         "fgi": 31,
         "fgi_label": "Fear",
         "composite": 51.3,
@@ -5034,9 +5025,9 @@
       },
       {
         "date": "2026-08-10",
-        "btc_close": 65041,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63910.59,
+        "btc_high": 65321.84,
+        "btc_low": 63752.57,
         "fgi": 30,
         "fgi_label": "Fear",
         "composite": 52.1,
@@ -5044,9 +5035,9 @@
       },
       {
         "date": "2026-08-11",
-        "btc_close": 63898,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63551.88,
+        "btc_high": 64433.68,
+        "btc_low": 63185.47,
         "fgi": 29,
         "fgi_label": "Fear",
         "composite": 51,
@@ -5054,9 +5045,9 @@
       },
       {
         "date": "2026-08-12",
-        "btc_close": 63672,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63402.43,
+        "btc_high": 64381.08,
+        "btc_low": 63251.11,
         "fgi": 27,
         "fgi_label": "Fear",
         "composite": 42.3,
@@ -5064,9 +5055,9 @@
       },
       {
         "date": "2026-08-13",
-        "btc_close": 63352,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63402.17,
+        "btc_high": 63926.33,
+        "btc_low": 62799.29,
         "fgi": 29,
         "fgi_label": "Fear",
         "composite": 39.5,
@@ -5074,9 +5065,9 @@
       },
       {
         "date": "2026-08-14",
-        "btc_close": 63524,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 62975.59,
+        "btc_high": 63551.56,
+        "btc_low": 62487.7,
         "fgi": 29,
         "fgi_label": "Fear",
         "composite": 41.1,
@@ -5084,9 +5075,9 @@
       },
       {
         "date": "2026-08-15",
-        "btc_close": 62802,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 63024.32,
+        "btc_high": 63119.13,
+        "btc_low": 62850.96,
         "fgi": 34,
         "fgi_label": "Fear",
         "composite": 49.6,
@@ -5094,9 +5085,9 @@
       },
       {
         "date": "2026-08-16",
-        "btc_close": 63097,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 62818.65,
+        "btc_high": 63310.78,
+        "btc_low": 62648.57,
         "fgi": 34,
         "fgi_label": "Fear",
         "composite": 45.5,
@@ -5104,9 +5095,9 @@
       },
       {
         "date": "2026-08-17",
-        "btc_close": 62752,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64506.25,
+        "btc_high": 64547.85,
+        "btc_low": 62687.1,
         "fgi": 31,
         "fgi_label": "Fear",
         "composite": 53.1,
@@ -5114,9 +5105,9 @@
       },
       {
         "date": "2026-08-18",
-        "btc_close": 64233,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64680.71,
+        "btc_high": 64987.71,
+        "btc_low": 63980.32,
         "fgi": 41,
         "fgi_label": "Fear",
         "composite": 45.3,
@@ -5124,9 +5115,9 @@
       },
       {
         "date": "2026-08-19",
-        "btc_close": 64577,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 69266.19,
+        "btc_high": 69996.95,
+        "btc_low": 64111.07,
         "fgi": 46,
         "fgi_label": "Fear",
         "composite": 56.6,
@@ -5134,9 +5125,9 @@
       },
       {
         "date": "2026-08-20",
-        "btc_close": 69023,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 73032.76,
+        "btc_high": 73369.8,
+        "btc_low": 68867.53,
         "fgi": 62,
         "fgi_label": "Greed",
         "composite": 60.2,
@@ -5144,9 +5135,9 @@
       },
       {
         "date": "2026-08-21",
-        "btc_close": 72720,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 78335.19,
+        "btc_high": 79463.71,
+        "btc_low": 73011.41,
         "fgi": 72,
         "fgi_label": "Greed",
         "composite": 64.2,
@@ -5154,9 +5145,9 @@
       },
       {
         "date": "2026-08-22",
-        "btc_close": 78314,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77083.41,
+        "btc_high": 78801.15,
+        "btc_low": 76526.71,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": 72.1,
@@ -5164,9 +5155,9 @@
       },
       {
         "date": "2026-08-23",
-        "btc_close": 77098,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77755.27,
+        "btc_high": 78036.87,
+        "btc_low": 75624.95,
         "fgi": 66,
         "fgi_label": "Greed",
         "composite": 64.2,
@@ -5174,9 +5165,9 @@
       },
       {
         "date": "2026-08-24",
-        "btc_close": 77641,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 78964.48,
+        "btc_high": 79970.11,
+        "btc_low": 76688.83,
         "fgi": 73,
         "fgi_label": "Greed",
         "composite": 64.4,
@@ -5184,9 +5175,9 @@
       },
       {
         "date": "2026-08-25",
-        "btc_close": 78864,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 78564.98,
+        "btc_high": 81235.03,
+        "btc_low": 77870.62,
         "fgi": 74,
         "fgi_label": "Greed",
         "composite": 63.9,
@@ -5194,9 +5185,9 @@
       },
       {
         "date": "2026-08-26",
-        "btc_close": 78820,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 79027.42,
+        "btc_high": 79240.5,
+        "btc_low": 77639.84,
         "fgi": 65,
         "fgi_label": "Greed",
         "composite": 69.6,
@@ -5204,9 +5195,9 @@
       },
       {
         "date": "2026-08-27",
-        "btc_close": 78752,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 80257.54,
+        "btc_high": 80806.56,
+        "btc_low": 78591.1,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": 61.7,
@@ -5214,9 +5205,9 @@
       },
       {
         "date": "2026-08-28",
-        "btc_close": 80273,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77830.29,
+        "btc_high": 81346.95,
+        "btc_low": 76909.35,
         "fgi": 73,
         "fgi_label": "Greed",
         "composite": 62.6,
@@ -5224,9 +5215,9 @@
       },
       {
         "date": "2026-08-29",
-        "btc_close": 77600,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 78245.81,
+        "btc_high": 78327.95,
+        "btc_low": 77381.9,
         "fgi": 68,
         "fgi_label": "Greed",
         "composite": 61.4,
@@ -5234,9 +5225,9 @@
       },
       {
         "date": "2026-08-30",
-        "btc_close": 78144,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77667.57,
+        "btc_high": 79373.18,
+        "btc_low": 77056.15,
         "fgi": 69,
         "fgi_label": "Greed",
         "composite": 75.6,
@@ -5244,9 +5235,9 @@
       },
       {
         "date": "2026-08-31",
-        "btc_close": 78391,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 78548.63,
+        "btc_high": 79247.34,
+        "btc_low": 77378.44,
         "fgi": 62,
         "fgi_label": "Greed",
         "composite": 75.6,
@@ -5254,9 +5245,9 @@
       },
       {
         "date": "2026-09-01",
-        "btc_close": 78701,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77403.62,
+        "btc_high": 79196.52,
+        "btc_low": 76399.06,
         "fgi": 69,
         "fgi_label": "Greed",
         "composite": 60.7,
@@ -5264,9 +5255,9 @@
       },
       {
         "date": "2026-09-02",
-        "btc_close": 77030,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77300.48,
+        "btc_high": 77737.55,
+        "btc_low": 76248.3,
         "fgi": 63,
         "fgi_label": "Greed",
         "composite": 59.6,
@@ -5274,9 +5265,9 @@
       },
       {
         "date": "2026-09-03",
-        "btc_close": 77052,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81271.74,
+        "btc_high": 82262.21,
+        "btc_low": 76940.88,
         "fgi": 65,
         "fgi_label": "Greed",
         "composite": 59.3,
@@ -5284,9 +5275,9 @@
       },
       {
         "date": "2026-09-04",
-        "btc_close": 81083,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 79671.97,
+        "btc_high": 81433.15,
+        "btc_low": 78641.62,
         "fgi": 74,
         "fgi_label": "Greed",
         "composite": 63.3,
@@ -5294,9 +5285,9 @@
       },
       {
         "date": "2026-09-05",
-        "btc_close": 79710,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 79823.87,
+        "btc_high": 80194.51,
+        "btc_low": 79465.06,
         "fgi": 73,
         "fgi_label": "Greed",
         "composite": 62.2,
@@ -5304,9 +5295,9 @@
       },
       {
         "date": "2026-09-06",
-        "btc_close": 79829,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 80350.05,
+        "btc_high": 80530.65,
+        "btc_low": 79327.5,
         "fgi": 73,
         "fgi_label": "Greed",
         "composite": 62.2,
@@ -5314,9 +5305,9 @@
       },
       {
         "date": "2026-09-07",
-        "btc_close": 79938,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 79115.85,
+        "btc_high": 80432.31,
+        "btc_low": 78684.93,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": 62.3,
@@ -5324,9 +5315,9 @@
       },
       {
         "date": "2026-09-08",
-        "btc_close": 79049,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 78438.58,
+        "btc_high": 79463.27,
+        "btc_low": 77635.69,
         "fgi": 69,
         "fgi_label": "Greed",
         "composite": 61.7,
@@ -5334,9 +5325,9 @@
       },
       {
         "date": "2026-09-09",
-        "btc_close": 78486,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 78259.52,
+        "btc_high": 79737.3,
+        "btc_low": 77768.15,
         "fgi": 66,
         "fgi_label": "Greed",
         "composite": 68,
@@ -5344,9 +5335,9 @@
       },
       {
         "date": "2026-09-10",
-        "btc_close": 77974,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 76568.12,
+        "btc_high": 78520.97,
+        "btc_low": 76470.64,
         "fgi": 69,
         "fgi_label": "Greed",
         "composite": 67.4,
@@ -5354,9 +5345,9 @@
       },
       {
         "date": "2026-09-11",
-        "btc_close": 77005,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77173.8,
+        "btc_high": 79818.34,
+        "btc_low": 76162.91,
         "fgi": 56,
         "fgi_label": "Greed",
         "composite": 59.1,
@@ -5364,9 +5355,9 @@
       },
       {
         "date": "2026-09-12",
-        "btc_close": 77129,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77270.47,
+        "btc_high": 77479.66,
+        "btc_low": 77045,
         "fgi": 63,
         "fgi_label": "Greed",
         "composite": 58.8,
@@ -5374,9 +5365,9 @@
       },
       {
         "date": "2026-09-13",
-        "btc_close": 77204,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 76838.16,
+        "btc_high": 77415.66,
+        "btc_low": 76498.38,
         "fgi": 61,
         "fgi_label": "Greed",
         "composite": 60.4,
@@ -5384,9 +5375,9 @@
       },
       {
         "date": "2026-09-14",
-        "btc_close": 76753,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 78163.38,
+        "btc_high": 79568.95,
+        "btc_low": 76367.38,
         "fgi": 57,
         "fgi_label": "Greed",
         "composite": 60.2,
@@ -5394,9 +5385,9 @@
       },
       {
         "date": "2026-09-15",
-        "btc_close": 78522,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 75612.51,
+        "btc_high": 78242.55,
+        "btc_low": 74944.59,
         "fgi": 69,
         "fgi_label": "Greed",
         "composite": 62.7,
@@ -5404,9 +5395,9 @@
       },
       {
         "date": "2026-09-16",
-        "btc_close": 75534,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 76150.32,
+        "btc_high": 76474.08,
+        "btc_low": 74995.52,
         "fgi": 51,
         "fgi_label": "Neutral",
         "composite": 60.1,
@@ -5414,9 +5405,9 @@
       },
       {
         "date": "2026-09-17",
-        "btc_close": 75674,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 76403.77,
+        "btc_high": 77079.16,
+        "btc_low": 75945.55,
         "fgi": 50,
         "fgi_label": "Neutral",
         "composite": 55,
@@ -5424,9 +5415,9 @@
       },
       {
         "date": "2026-09-18",
-        "btc_close": 76226,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 80901.46,
+        "btc_high": 81331.77,
+        "btc_low": 76228.33,
         "fgi": 56,
         "fgi_label": "Greed",
         "composite": 54.8,
@@ -5434,9 +5425,9 @@
       },
       {
         "date": "2026-09-19",
-        "btc_close": 81193,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81233.68,
+        "btc_high": 81911.14,
+        "btc_low": 80814.94,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": 63.2,
@@ -5444,9 +5435,9 @@
       },
       {
         "date": "2026-09-20",
-        "btc_close": 81072,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81142.61,
+        "btc_high": 81455.2,
+        "btc_low": 80098.77,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": 70.8,
@@ -5454,9 +5445,9 @@
       },
       {
         "date": "2026-09-21",
-        "btc_close": 81144,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 86602.91,
+        "btc_high": 87363.76,
+        "btc_low": 80867.09,
         "fgi": 70,
         "fgi_label": "Greed",
         "composite": 64.6,
@@ -5464,9 +5455,9 @@
       },
       {
         "date": "2026-09-22",
-        "btc_close": 86462,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 86172.28,
+        "btc_high": 86700,
+        "btc_low": 85098.01,
         "fgi": 78,
         "fgi_label": "Extreme Greed",
         "composite": 66.8,
@@ -5474,9 +5465,9 @@
       },
       {
         "date": "2026-09-23",
-        "btc_close": 86204,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 84383.01,
+        "btc_high": 87265.49,
+        "btc_low": 83519.73,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": 70.2,
@@ -5484,9 +5475,9 @@
       },
       {
         "date": "2026-09-24",
-        "btc_close": 84430,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 84379.06,
+        "btc_high": 84876.23,
+        "btc_low": 82906.62,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": 62.4,
@@ -5494,9 +5485,9 @@
       },
       {
         "date": "2026-09-25",
-        "btc_close": 84139,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 84034.92,
+        "btc_high": 85230.05,
+        "btc_low": 83165.53,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": 62.6,
@@ -5504,9 +5495,9 @@
       },
       {
         "date": "2026-09-26",
-        "btc_close": 83964,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 84406.45,
+        "btc_high": 84423.18,
+        "btc_low": 83781.11,
         "fgi": 74,
         "fgi_label": "Greed",
         "composite": 62.9,
@@ -5514,9 +5505,9 @@
       },
       {
         "date": "2026-09-27",
-        "btc_close": 84284,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 84458.09,
+        "btc_high": 85126.11,
+        "btc_low": 84121.33,
         "fgi": 70,
         "fgi_label": "Greed",
         "composite": 63,
@@ -5524,9 +5515,9 @@
       },
       {
         "date": "2026-09-28",
-        "btc_close": 84351,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 83502.61,
+        "btc_high": 84972.66,
+        "btc_low": 82570.72,
         "fgi": 74,
         "fgi_label": "Greed",
         "composite": 63.1,
@@ -5534,9 +5525,9 @@
       },
       {
         "date": "2026-09-29",
-        "btc_close": 83277,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 83622.43,
+        "btc_high": 84511.28,
+        "btc_low": 82739.09,
         "fgi": 73,
         "fgi_label": "Greed",
         "composite": 61.7,
@@ -5544,9 +5535,9 @@
       },
       {
         "date": "2026-09-30",
-        "btc_close": null,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 83553.85,
+        "btc_high": 85599.8,
+        "btc_low": 82927.88,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": null,
@@ -5554,9 +5545,9 @@
       },
       {
         "date": "2026-10-01",
-        "btc_close": 83796,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 84853.1,
+        "btc_high": 85224.27,
+        "btc_low": 83132.76,
         "fgi": 74,
         "fgi_label": "Greed",
         "composite": 67.7,
@@ -5564,9 +5555,9 @@
       },
       {
         "date": "2026-10-02",
-        "btc_close": 84667,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 84497.21,
+        "btc_high": 87146.35,
+        "btc_low": 83852.7,
         "fgi": 72,
         "fgi_label": "Greed",
         "composite": 62.5,
@@ -5574,9 +5565,9 @@
       },
       {
         "date": "2026-10-03",
-        "btc_close": 84528,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 84763.58,
+        "btc_high": 85019.33,
+        "btc_low": 84429.65,
         "fgi": 67,
         "fgi_label": "Greed",
         "composite": 68.9,
@@ -5584,9 +5575,9 @@
       },
       {
         "date": "2026-10-04",
-        "btc_close": 84767,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 86480.3,
+        "btc_high": 86766.15,
+        "btc_low": 84707.32,
         "fgi": 65,
         "fgi_label": "Greed",
         "composite": 59.8,
@@ -5594,9 +5585,9 @@
       },
       {
         "date": "2026-10-05",
-        "btc_close": 86379,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 85786.59,
+        "btc_high": 86971.78,
+        "btc_low": 84971.87,
         "fgi": 70,
         "fgi_label": "Greed",
         "composite": 64.8,
@@ -5604,9 +5595,9 @@
       },
       {
         "date": "2026-10-06",
-        "btc_close": 85938,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 85557.56,
+        "btc_high": 86664.54,
+        "btc_low": 85119.55,
         "fgi": 73,
         "fgi_label": "Greed",
         "composite": 60.5,
@@ -5614,9 +5605,9 @@
       },
       {
         "date": "2026-10-07",
-        "btc_close": 85516,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 83275.93,
+        "btc_high": 85594.55,
+        "btc_low": 82771.79,
         "fgi": 71,
         "fgi_label": "Greed",
         "composite": 69.2,
@@ -5624,9 +5615,9 @@
       },
       {
         "date": "2026-10-08",
-        "btc_close": 83251,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81676.34,
+        "btc_high": 83474.96,
+        "btc_low": 80336.91,
         "fgi": 64,
         "fgi_label": "Greed",
         "composite": 62.9,
@@ -5634,9 +5625,9 @@
       },
       {
         "date": "2026-10-09",
-        "btc_close": 81725,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 82546.32,
+        "btc_high": 83418.3,
+        "btc_low": 81557.7,
         "fgi": 59,
         "fgi_label": "Greed",
         "composite": 67.7,
@@ -5644,9 +5635,9 @@
       },
       {
         "date": "2026-10-10",
-        "btc_close": 82533,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 82912.23,
+        "btc_high": 83092.03,
+        "btc_low": 82473.04,
         "fgi": 64,
         "fgi_label": "Greed",
         "composite": 61,
@@ -5654,9 +5645,9 @@
       },
       {
         "date": "2026-10-11",
-        "btc_close": 82979,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 83679.47,
+        "btc_high": 84103.62,
+        "btc_low": 82722.11,
         "fgi": 61,
         "fgi_label": "Greed",
         "composite": 61.7,
@@ -5664,9 +5655,9 @@
       },
       {
         "date": "2026-10-12",
-        "btc_close": 83571,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81762.56,
+        "btc_high": 84249.22,
+        "btc_low": 81681.63,
         "fgi": 69,
         "fgi_label": "Greed",
         "composite": 62,
@@ -5674,9 +5665,9 @@
       },
       {
         "date": "2026-10-13",
-        "btc_close": 82516,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 83095.12,
+        "btc_high": 84061.09,
+        "btc_low": 80962.52,
         "fgi": 57,
         "fgi_label": "Greed",
         "composite": 66.8,
@@ -5684,9 +5675,9 @@
       },
       {
         "date": "2026-10-14",
-        "btc_close": 83434,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81562.49,
+        "btc_high": 84049.06,
+        "btc_low": 81345.88,
         "fgi": 62,
         "fgi_label": "Greed",
         "composite": 66.6,
@@ -5694,9 +5685,9 @@
       },
       {
         "date": "2026-10-15",
-        "btc_close": 81572,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 82141.46,
+        "btc_high": 82539.62,
+        "btc_low": 79735.86,
         "fgi": 53,
         "fgi_label": "Neutral",
         "composite": 56.3,
@@ -5704,9 +5695,9 @@
       },
       {
         "date": "2026-10-16",
-        "btc_close": 82391,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81500.8,
+        "btc_high": 82821.35,
+        "btc_low": 80719.44,
         "fgi": 63,
         "fgi_label": "Greed",
         "composite": 54.4,
@@ -5714,9 +5705,9 @@
       },
       {
         "date": "2026-10-17",
-        "btc_close": 81712,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81382.15,
+        "btc_high": 81649.49,
+        "btc_low": 80729.16,
         "fgi": 55,
         "fgi_label": "Greed",
         "composite": 60.3,
@@ -5724,9 +5715,9 @@
       },
       {
         "date": "2026-10-18",
-        "btc_close": 81223,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 82017.6,
+        "btc_high": 82183.2,
+        "btc_low": 80615.4,
         "fgi": 53,
         "fgi_label": "Neutral",
         "composite": 56.3,
@@ -5734,9 +5725,9 @@
       },
       {
         "date": "2026-10-19",
-        "btc_close": 81463,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81853.54,
+        "btc_high": 83072.47,
+        "btc_low": 81668.22,
         "fgi": 59,
         "fgi_label": "Greed",
         "composite": 55.7,
@@ -5744,9 +5735,9 @@
       },
       {
         "date": "2026-10-20",
-        "btc_close": 82033,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 82941,
+        "btc_high": 83287.8,
+        "btc_low": 81107.23,
         "fgi": 55,
         "fgi_label": "Greed",
         "composite": 61.1,
@@ -5754,9 +5745,9 @@
       },
       {
         "date": "2026-10-21",
-        "btc_close": 82988,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 84011.97,
+        "btc_high": 84840.05,
+        "btc_low": 82543.45,
         "fgi": 63,
         "fgi_label": "Greed",
         "composite": 68.4,
@@ -5764,9 +5755,9 @@
       },
       {
         "date": "2026-10-22",
-        "btc_close": 84592,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81311.89,
+        "btc_high": 84301.28,
+        "btc_low": 80841.27,
         "fgi": 68,
         "fgi_label": "Greed",
         "composite": 64,
@@ -5774,9 +5765,9 @@
       },
       {
         "date": "2026-10-23",
-        "btc_close": 81294,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81074.19,
+        "btc_high": 81956.34,
+        "btc_low": 80421.74,
         "fgi": 50,
         "fgi_label": "Neutral",
         "composite": 66.7,
@@ -5784,9 +5775,9 @@
       },
       {
         "date": "2026-10-24",
-        "btc_close": 81086,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 80790.84,
+        "btc_high": 81098.24,
+        "btc_low": 79145.54,
         "fgi": 51,
         "fgi_label": "Neutral",
         "composite": 54.4,
@@ -5794,9 +5785,9 @@
       },
       {
         "date": "2026-10-25",
-        "btc_close": 80440,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 80024.01,
+        "btc_high": 80928.27,
+        "btc_low": 79766.83,
         "fgi": 54,
         "fgi_label": "Neutral",
         "composite": 55.6,
@@ -5804,9 +5795,9 @@
       },
       {
         "date": "2026-10-26",
-        "btc_close": 80503,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 80006.66,
+        "btc_high": 80709.98,
+        "btc_low": 79278.71,
         "fgi": 50,
         "fgi_label": "Neutral",
         "composite": 56.4,
@@ -5814,9 +5805,9 @@
       },
       {
         "date": "2026-10-27",
-        "btc_close": 79834,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 80805.08,
+        "btc_high": 81180.92,
+        "btc_low": 79380.36,
         "fgi": 48,
         "fgi_label": "Neutral",
         "composite": 55,
@@ -5824,9 +5815,9 @@
       },
       {
         "date": "2026-10-28",
-        "btc_close": 80836,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 81267.59,
+        "btc_high": 81703.2,
+        "btc_low": 80300.3,
         "fgi": 51,
         "fgi_label": "Neutral",
         "composite": 61,
@@ -5834,9 +5825,9 @@
       },
       {
         "date": "2026-10-29",
-        "btc_close": 81311,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77775.11,
+        "btc_high": 81889.95,
+        "btc_low": 77737.19,
         "fgi": 51,
         "fgi_label": "Neutral",
         "composite": 58.7,
@@ -5844,9 +5835,9 @@
       },
       {
         "date": "2026-10-30",
-        "btc_close": 78948,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77198.21,
+        "btc_high": 78647.39,
+        "btc_low": 76189.88,
         "fgi": 30,
         "fgi_label": "Fear",
         "composite": 57.7,
@@ -5854,9 +5845,9 @@
       },
       {
         "date": "2026-10-31",
-        "btc_close": 76776,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77434.75,
+        "btc_high": 77629.73,
+        "btc_low": 77000.65,
         "fgi": 30,
         "fgi_label": "Fear",
         "composite": 40.1,
@@ -5864,9 +5855,9 @@
       },
       {
         "date": "2026-11-01",
-        "btc_close": 77540,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 78248.45,
+        "btc_high": 78313.26,
+        "btc_low": 77384.48,
         "fgi": 34,
         "fgi_label": "Fear",
         "composite": 38.2,
@@ -5874,9 +5865,9 @@
       },
       {
         "date": "2026-11-02",
-        "btc_close": 77621,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 76677.3,
+        "btc_high": 78724.39,
+        "btc_low": 76572.23,
         "fgi": 37,
         "fgi_label": "Fear",
         "composite": 47.9,
@@ -5884,9 +5875,9 @@
       },
       {
         "date": "2026-11-03",
-        "btc_close": 76740,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 77345.05,
+        "btc_high": 77964.98,
+        "btc_low": 76270,
         "fgi": 26,
         "fgi_label": "Fear",
         "composite": 49.6,
@@ -5894,9 +5885,9 @@
       },
       {
         "date": "2026-11-04",
-        "btc_close": 77796,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 80405.29,
+        "btc_high": 81079.79,
+        "btc_low": 75627.98,
         "fgi": 34,
         "fgi_label": "Fear",
         "composite": 35.5,
@@ -5904,9 +5895,9 @@
       },
       {
         "date": "2026-11-05",
-        "btc_close": 80416,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 75942.12,
+        "btc_high": 80833.62,
+        "btc_low": 75114.29,
         "fgi": 50,
         "fgi_label": "Neutral",
         "composite": 44.5,
@@ -5914,9 +5905,9 @@
       },
       {
         "date": "2026-11-06",
-        "btc_close": 75353,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 75746.93,
+        "btc_high": 76291.06,
+        "btc_low": 74795.11,
         "fgi": 28,
         "fgi_label": "Fear",
         "composite": 53.4,
@@ -5924,9 +5915,9 @@
       },
       {
         "date": "2026-11-07",
-        "btc_close": null,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 75747.58,
+        "btc_high": 76138.68,
+        "btc_low": 75485.69,
         "fgi": 25,
         "fgi_label": "Extreme Fear",
         "composite": 50.8,
@@ -5934,9 +5925,9 @@
       },
       {
         "date": "2026-11-08",
-        "btc_close": 75685,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 74584.65,
+        "btc_high": 76096.69,
+        "btc_low": 73691.77,
         "fgi": 28,
         "fgi_label": "Fear",
         "composite": 39.8,
@@ -5944,9 +5935,9 @@
       },
       {
         "date": "2026-11-09",
-        "btc_close": null,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 75223.15,
+        "btc_high": 75505.34,
+        "btc_low": 73664.54,
         "fgi": 29,
         "fgi_label": "Fear",
         "composite": 39.5,
@@ -5954,9 +5945,9 @@
       },
       {
         "date": "2026-11-10",
-        "btc_close": 75107,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 73720.12,
+        "btc_high": 75320.91,
+        "btc_low": 72689.38,
         "fgi": 32,
         "fgi_label": "Fear",
         "composite": 36.6,
@@ -5964,9 +5955,9 @@
       },
       {
         "date": "2026-11-11",
-        "btc_close": 73622,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 73964.47,
+        "btc_high": 74703.45,
+        "btc_low": 73141.53,
         "fgi": 29,
         "fgi_label": "Fear",
         "composite": 37.5,
@@ -5974,9 +5965,9 @@
       },
       {
         "date": "2026-11-12",
-        "btc_close": 73456,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 71342.97,
+        "btc_high": 74115.22,
+        "btc_low": 71084.05,
         "fgi": 28,
         "fgi_label": "Fear",
         "composite": 43.3,
@@ -5984,9 +5975,9 @@
       },
       {
         "date": "2026-11-13",
-        "btc_close": 71403,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 68249.27,
+        "btc_high": 71428.53,
+        "btc_low": 67653.07,
         "fgi": 20,
         "fgi_label": "Extreme Fear",
         "composite": 40.6,
@@ -5994,9 +5985,9 @@
       },
       {
         "date": "2026-11-14",
-        "btc_close": null,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64128.05,
+        "btc_high": 68377.54,
+        "btc_low": 63329.43,
         "fgi": 13,
         "fgi_label": "Extreme Fear",
         "composite": 48.5,
@@ -6004,9 +5995,9 @@
       },
       {
         "date": "2026-11-15",
-        "btc_close": 63595,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 65305.06,
+        "btc_high": 66055.1,
+        "btc_low": 62017.88,
         "fgi": 10,
         "fgi_label": "Extreme Fear",
         "composite": 19.5,
@@ -6014,9 +6005,9 @@
       },
       {
         "date": "2026-11-16",
-        "btc_close": 65023,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64855.84,
+        "btc_high": 65604.6,
+        "btc_low": 63834.67,
         "fgi": 10,
         "fgi_label": "Extreme Fear",
         "composite": 26.2,
@@ -6024,9 +6015,9 @@
       },
       {
         "date": "2026-11-17",
-        "btc_close": 65248,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 64893.95,
+        "btc_high": 65365.13,
+        "btc_low": 63284.46,
         "fgi": 12,
         "fgi_label": "Extreme Fear",
         "composite": 18.7,
@@ -6034,9 +6025,9 @@
       },
       {
         "date": "2026-11-18",
-        "btc_close": 64998,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 62987.27,
+        "btc_high": 64928.8,
+        "btc_low": 62017.38,
         "fgi": 11,
         "fgi_label": "Extreme Fear",
         "composite": 18.2,
@@ -6044,9 +6035,9 @@
       },
       {
         "date": "2026-11-19",
-        "btc_close": 62522,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 61901.82,
+        "btc_high": 64017.27,
+        "btc_low": 61380.88,
         "fgi": 10,
         "fgi_label": "Extreme Fear",
         "composite": 16.7,
@@ -6054,9 +6045,9 @@
       },
       {
         "date": "2026-11-20",
-        "btc_close": 61980,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 58798.98,
+        "btc_high": 62540.21,
+        "btc_low": 57708.7,
         "fgi": 12,
         "fgi_label": "Extreme Fear",
         "composite": 13.8,
@@ -6064,9 +6055,9 @@
       },
       {
         "date": "2026-11-21",
-        "btc_close": 58938,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 60094.09,
+        "btc_high": 60843.76,
+        "btc_low": 55149.57,
         "fgi": 12,
         "fgi_label": "Extreme Fear",
         "composite": 8.9,
@@ -6074,9 +6065,9 @@
       },
       {
         "date": "2026-11-22",
-        "btc_close": 60216,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 61161.91,
+        "btc_high": 61561.59,
+        "btc_low": 58660.47,
         "fgi": 11,
         "fgi_label": "Extreme Fear",
         "composite": 10.7,
@@ -6084,9 +6075,9 @@
       },
       {
         "date": "2026-11-23",
-        "btc_close": 60968,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 61210.98,
+        "btc_high": 64478.36,
+        "btc_low": 60297.5,
         "fgi": 11,
         "fgi_label": "Extreme Fear",
         "composite": 11.8,
@@ -6094,9 +6085,9 @@
       },
       {
         "date": "2026-11-24",
-        "btc_close": 61412,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 59747.77,
+        "btc_high": 61582.09,
+        "btc_low": 59212.99,
         "fgi": 11,
         "fgi_label": "Extreme Fear",
         "composite": 16.1,
@@ -6104,9 +6095,9 @@
       },
       {
         "date": "2026-11-25",
-        "btc_close": 59968,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 60378.2,
+        "btc_high": 60479.33,
+        "btc_low": 57241.84,
         "fgi": 13,
         "fgi_label": "Extreme Fear",
         "composite": 22.8,
@@ -6114,9 +6105,9 @@
       },
       {
         "date": "2026-11-26",
-        "btc_close": 60137,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 60494.71,
+        "btc_high": 61532.55,
+        "btc_low": 59879.45,
         "fgi": 11,
         "fgi_label": "Extreme Fear",
         "composite": 15.4,
@@ -6124,9 +6115,9 @@
       },
       {
         "date": "2026-11-27",
-        "btc_close": 60426,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 59866.37,
+        "btc_high": 62104.9,
+        "btc_low": 58759.47,
         "fgi": 12,
         "fgi_label": "Extreme Fear",
         "composite": 15.5,
@@ -6134,9 +6125,9 @@
       },
       {
         "date": "2026-11-28",
-        "btc_close": 59786,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 59321.42,
+        "btc_high": 60198.09,
+        "btc_low": 58896.08,
         "fgi": 10,
         "fgi_label": "Extreme Fear",
         "composite": 23.8,
@@ -6144,9 +6135,9 @@
       },
       {
         "date": "2026-11-29",
-        "btc_close": 59400,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 59959.48,
+        "btc_high": 60892.55,
+        "btc_low": 58270.12,
         "fgi": 11,
         "fgi_label": "Extreme Fear",
         "composite": 24.1,
@@ -6154,54 +6145,69 @@
       },
       {
         "date": "2026-11-30",
-        "btc_close": 59195,
-        "btc_high": null,
-        "btc_low": null,
+        "btc_close": 59535.66,
+        "btc_high": 60558.73,
+        "btc_low": 57809.56,
         "fgi": 19,
         "fgi_label": "Extreme Fear",
         "composite": 18.4,
         "delta_composite": -5.7
+      },
+      {
+        "date": "2026-12-01",
+        "btc_close": 59667.57,
+        "btc_high": 61414.05,
+        "btc_low": 59228.43,
+        "fgi": 12,
+        "fgi_label": "Extreme Fear",
+        "composite": 22.2,
+        "delta_composite": 3.8
       }
     ]
   },
   "gold_tracker": {
-    "generated_at": "2026-11-29T23:00:54.503462+00:00",
+    "generated_at": "2026-12-01T23:00:31.353074+00:00",
     "price": {
-      "xau_usd": 3668.5,
-      "day_change_pct": 4.36,
+      "xau_usd": 3608.72,
+      "day_change_pct": 0.03,
       "week_52_high": 5586.2,
       "week_52_low": 3425.2,
-      "drawdown_from_peak_pct": -33.3,
-      "peak_price": 5500
+      "drawdown_from_peak_pct": -34.39,
+      "peak_price": 5500,
+      "price_source": "sina hf_XAU (spot)",
+      "price_as_of": "2026-12-02T07:00:00+08:00",
+      "day_change_basis": "vs previous snapshot (spot, not futures close)"
     },
     "technical": {
       "bollinger_mid_weekly": 4174.36,
       "above_bollinger_mid": false,
-      "bollinger_mid_pct_diff": -12.12
+      "bollinger_mid_pct_diff": -13.55,
+      "stale": true,
+      "note": "weekly bands from the last Yahoo snapshot"
     },
     "monetary": {
       "m2_trillion": 23.49,
       "m2_date": "2026-11-02",
       "m2_trigger_line": 24,
       "m2_to_trigger_pct": 97.9,
-      "gold_m2_ratio": 156.17284,
-      "ratio_display": 156.2,
+      "gold_m2_ratio": 153.627927,
+      "ratio_display": 153.6,
       "inversion_status": "normal",
       "inversion_label_en": "Normal Range",
       "inversion_label_zh": "正常区间"
     },
     "cost_floor": {
       "aisc_usd": 1750,
-      "price_above_aisc_pct": 109.6
+      "price_above_aisc_pct": 106.2
     },
     "premium": {
-      "shfe_cny_per_gram": 773,
-      "lbma_usd_per_oz": 3652.99,
-      "usd_cny": 6.6541,
-      "international_cny_per_gram": 781.5,
-      "premium_pct": -1.09,
+      "shfe_cny_per_gram": 770,
+      "lbma_usd_per_oz": 3608.72,
+      "usd_cny": 6.6633,
+      "international_cny_per_gram": 773.1,
+      "premium_pct": -0.4,
       "source": "sge:Au99.99 + sina:hf_XAU + sina:fx_susdcny",
-      "updated_at": "2026年11月30日 02:29:57"
+      "updated_at": "2026年12月02日 02:29:53"
     },
     "signal": {
       "status": "yellow",
@@ -6210,7 +6216,7 @@
     }
   },
   "gold_timeseries": {
-    "generated_at": "2026-11-29T23:00:54.507615+00:00",
+    "generated_at": "2026-12-01T23:00:31.357058+00:00",
     "data": [
       {
         "date": "2025-05-02",
@@ -9172,16 +9178,28 @@
         "bollinger_mid_pct_diff": -12.12,
         "premium_pct": -1.09,
         "signal_status": "yellow"
+      },
+      {
+        "date": "2026-12-01",
+        "xau_usd": 3607.53,
+        "m2_trillion": 23.49,
+        "gold_m2_ratio": 153.577267,
+        "bollinger_mid_pct_diff": -13.58,
+        "premium_pct": -0.07,
+        "signal_status": "yellow"
+      },
+      {
+        "date": "2026-12-02",
+        "xau_usd": 3608.72,
+        "m2_trillion": 23.49,
+        "gold_m2_ratio": 153.627927,
+        "bollinger_mid_pct_diff": -13.55,
+        "premium_pct": -0.4,
+        "signal_status": "yellow"
       }
     ]
   },
   "analytics_history": [
-    {
-      "date": "2026-08-30",
-      "health": 3.3,
-      "portfolio_beta": 1.4,
-      "equity_beta": 1.31
-    },
     {
       "date": "2026-08-31",
       "health": 3.8,
@@ -9712,6 +9730,12 @@
     },
     {
       "date": "2026-11-30",
+      "health": 3.5,
+      "portfolio_beta": 1.2,
+      "equity_beta": 1.03
+    },
+    {
+      "date": "2026-12-01",
       "health": 3.5,
       "portfolio_beta": 1.2,
       "equity_beta": 1.03
