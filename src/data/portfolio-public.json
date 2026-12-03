@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:02:22.621Z",
+  "generated_at": "2026-12-03T23:12:41.535Z",
   "regime": {
     "current": {
       "label": "防御期",
@@ -10,12 +10,12 @@
       "signals": {
         "dxy": {
           "label": "DXY",
-          "value": "104.8",
+          "value": "104.92",
           "light": "yellow"
         },
         "vix": {
           "label": "VIX",
-          "value": "19.26",
+          "value": "18.38",
           "light": "yellow"
         },
         "naaim": {
@@ -31,44 +31,6 @@
       }
     },
     "history_60d": [
-      {
-        "date": "2026-10-04",
-        "regime": "防御期",
-        "green_count": 1,
-        "aggression": "低",
-        "vix": 15.31,
-        "lights": {
-          "tnx": "red",
-          "dxy": "yellow",
-          "vix": "green"
-        },
-        "signalDetails": {
-          "tnx": {
-            "value": 5.28,
-            "light": "red",
-            "status": null
-          },
-          "dxy": {
-            "value": 101.93,
-            "light": "yellow",
-            "status": null
-          },
-          "vix": {
-            "value": 15.31,
-            "light": "green",
-            "status": null
-          },
-          "naaim": {
-            "value": null,
-            "light": "gray",
-            "status": null
-          },
-          "policy": {
-            "light": "gray",
-            "status": null
-          }
-        }
-      },
       {
         "date": "2026-10-05",
         "regime": "防御期",
@@ -2285,6 +2247,38 @@
             "status": null
           }
         }
+      },
+      {
+        "date": "2026-12-04",
+        "regime": "防御期",
+        "green_count": 0,
+        "aggression": "低",
+        "vix": 18.38,
+        "lights": {
+          "dxy": "yellow",
+          "vix": "yellow"
+        },
+        "signalDetails": {
+          "dxy": {
+            "value": 104.92,
+            "light": "yellow",
+            "status": null
+          },
+          "vix": {
+            "value": 18.38,
+            "light": "yellow",
+            "status": null
+          },
+          "naaim": {
+            "value": null,
+            "light": "gray",
+            "status": null
+          },
+          "policy": {
+            "light": "gray",
+            "status": null
+          }
+        }
       }
     ]
   },
@@ -2295,9 +2289,9 @@
           "id": "stablecoin",
           "label_en": "Stablecoin Yield",
           "label_zh": "稳定币生息",
-          "target_pct": 34.5,
-          "current_pct": 31.2,
-          "drift_pp": -3.3,
+          "target_pct": 35.9,
+          "current_pct": 36.5,
+          "drift_pp": 0.6,
           "color": "#10b981",
           "sub_tags_en": [
             "USDT",
@@ -2313,23 +2307,23 @@
           "note_zh": "底座层——带息、低 beta、抗衰退",
           "expected_return_pct": 5,
           "annual_volatility_pct": 1,
-          "model_target_pct": 34.5,
-          "raw_model_target_pct": 36.5,
+          "model_target_pct": 35.9,
+          "raw_model_target_pct": 36.4,
           "signal_score": 88,
-          "model_action": "add",
+          "model_action": "hold",
           "model_rationale_en": "APR 5.0% and regime defensive keep liquidity floor high.",
           "model_rationale_zh": "稳定币 APR 5.0%，当前 defensive 环境下维持流动性底座。",
-          "model_current_pct": 31.2,
-          "model_drift_pp": -3.3,
-          "gap_amount": 344095
+          "model_current_pct": 36.5,
+          "model_drift_pp": 0.6,
+          "gap_amount": -58954
         },
         {
           "id": "funds",
           "label_en": "Funds",
           "label_zh": "基金与现金",
-          "target_pct": 33,
-          "current_pct": 33.8,
-          "drift_pp": 0.8,
+          "target_pct": 33.6,
+          "current_pct": 33.9,
+          "drift_pp": 0.3,
           "color": "#3b82f6",
           "sub_tags_en": [
             "Cash & Deposits",
@@ -2345,23 +2339,23 @@
           "note_zh": "现金缓冲 + 保守理财 + 专项资金（买房/教育/应收）",
           "expected_return_pct": 3.6,
           "annual_volatility_pct": 3,
-          "model_target_pct": 33,
+          "model_target_pct": 33.6,
           "raw_model_target_pct": 33.9,
           "signal_score": 80.1,
           "model_action": "hold",
           "model_rationale_en": "SOFR 4.02% supports conservative cash/fund carry.",
           "model_rationale_zh": "SOFR 4.02%，保守现金/基金仍有持有收益。",
-          "model_current_pct": 33.8,
-          "model_drift_pp": 0.8,
-          "gap_amount": -80801
+          "model_current_pct": 33.9,
+          "model_drift_pp": 0.3,
+          "gap_amount": -35237
         },
         {
           "id": "gold",
           "label_en": "Gold",
           "label_zh": "黄金",
-          "target_pct": 5,
-          "current_pct": 4.5,
-          "drift_pp": -0.5,
+          "target_pct": 5.3,
+          "current_pct": 4.6,
+          "drift_pp": -0.7,
           "color": "#eab308",
           "sub_tags_en": [
             "XAU ETF",
@@ -2375,23 +2369,23 @@
           "note_zh": "长周期流动性对冲——不看五分钟K线。M2 倒挂体系入场。",
           "expected_return_pct": 4.2,
           "annual_volatility_pct": 27,
-          "model_target_pct": 5,
-          "raw_model_target_pct": 5.5,
+          "model_target_pct": 5.3,
+          "raw_model_target_pct": 5.4,
           "signal_score": 55,
           "model_action": "hold",
           "model_rationale_en": "Gold signal yellow; fair-value premium level normal caps target.",
           "model_rationale_zh": "黄金信号 yellow；公允价溢价 normal，限制目标仓位上行。",
-          "model_current_pct": 4.5,
-          "model_drift_pp": -0.5,
-          "gap_amount": 55554
+          "model_current_pct": 4.6,
+          "model_drift_pp": -0.7,
+          "gap_amount": 77107
         },
         {
           "id": "stocks",
           "label_en": "Stocks",
           "label_zh": "股票",
-          "target_pct": 21.5,
-          "current_pct": 24.8,
-          "drift_pp": 3.3,
+          "target_pct": 19.7,
+          "current_pct": 19.8,
+          "drift_pp": 0.1,
           "color": "#8953d1",
           "sub_tags_en": [
             "AI Power",
@@ -2407,21 +2401,21 @@
           "note_zh": "长期 + 波段组合——AI 电力核心 + 机会主义叠加",
           "expected_return_pct": 8,
           "annual_volatility_pct": 16.5,
-          "model_target_pct": 21.5,
-          "raw_model_target_pct": 19.1,
+          "model_target_pct": 19.7,
+          "raw_model_target_pct": 19,
           "signal_score": 58.8,
-          "model_action": "trim",
+          "model_action": "hold",
           "model_rationale_en": "Portfolio health 3.5/5.0, equity beta 1.03, regime score 38.0.",
           "model_rationale_zh": "组合健康度 3.5/5.0，股票 beta 1.03，宏观分数 38.0。",
-          "model_current_pct": 24.8,
-          "model_drift_pp": 3.3,
-          "gap_amount": -347696,
+          "model_current_pct": 19.8,
+          "model_drift_pp": 0.1,
+          "gap_amount": -5270,
           "sub": [
             {
               "id": "us",
               "label_en": "US",
               "label_zh": "美股",
-              "pct": 19
+              "pct": 14
             },
             {
               "id": "cn",
@@ -2447,9 +2441,9 @@
           "id": "crypto",
           "label_en": "Crypto",
           "label_zh": "加密敞口",
-          "target_pct": 6,
-          "current_pct": 5.7,
-          "drift_pp": -0.3,
+          "target_pct": 5.5,
+          "current_pct": 5.3,
+          "drift_pp": -0.2,
           "color": "#f59e0b",
           "sub_tags_en": [
             "BTC",
@@ -2461,23 +2455,23 @@
           ],
           "note_en": "Asymmetric bet — long-duration, non-correlated, high-volatility core",
           "note_zh": "不对称下注——长久期、低相关、高波动核心",
-          "expected_return_pct": 11.2,
-          "annual_volatility_pct": 36.8,
-          "model_target_pct": 6,
-          "raw_model_target_pct": 5,
-          "signal_score": 26,
+          "expected_return_pct": 13,
+          "annual_volatility_pct": 36.6,
+          "model_target_pct": 5.5,
+          "raw_model_target_pct": 5.3,
+          "signal_score": 40.1,
           "model_action": "hold",
-          "model_rationale_en": "Crypto composite 21.0, fear/greed 11; capped at 15%.",
-          "model_rationale_zh": "Crypto composite 21.0，恐惧贪婪 11；上限 15%。",
-          "model_current_pct": 5.7,
-          "model_drift_pp": -0.3,
-          "gap_amount": 28847
+          "model_rationale_en": "Crypto composite 35.1, fear/greed 11; capped at 15%.",
+          "model_rationale_zh": "Crypto composite 35.1，恐惧贪婪 11；上限 15%。",
+          "model_current_pct": 5.3,
+          "model_drift_pp": -0.2,
+          "gap_amount": 22354
         }
       ],
       "model": {
         "schema": "portfolio-allocation-model/v1",
         "version": "0.1.0",
-        "generated_at": "2026-12-03T15:02:21.339369+00:00",
+        "generated_at": "2026-12-03T23:12:40.533679+00:00",
         "regime": {
           "name": "defensive",
           "score": 38
@@ -2486,16 +2480,16 @@
       "risk_free_rate": 4.02,
       "weighted_return": {
         "target": 5.5,
-        "current": 5.6
+        "current": 5.5
       },
-      "projected_annual_yield": 587523,
+      "projected_annual_yield": 577237,
       "risk": {
-        "target_vol": 8.4,
-        "current_vol": 8.7,
-        "sharpe_target": 0.18,
-        "sharpe_current": 0.18,
+        "target_vol": 8.1,
+        "current_vol": 7.8,
+        "sharpe_target": 0.19,
+        "sharpe_current": 0.19,
         "risk_free_rate": 4.02,
-        "temperature": 15,
+        "temperature": 13,
         "temperature_label_en": "Defensive",
         "temperature_label_zh": "防御型"
       },
@@ -2711,8 +2705,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 340.36,
-      "daily_change_pct": -0.44
+      "price": 344.08,
+      "daily_change_pct": 1.09
     },
     {
       "symbol": "BE",
@@ -2756,8 +2750,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 225.79,
-      "daily_change_pct": -0.63
+      "price": 227.18,
+      "daily_change_pct": 0.62
     },
     {
       "symbol": "GOOG",
@@ -2781,8 +2775,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 288.49,
-      "daily_change_pct": -2.73
+      "price": 287.74,
+      "daily_change_pct": -0.26
     },
     {
       "symbol": "HOOD",
@@ -2806,8 +2800,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 75.42,
-      "daily_change_pct": 2.15
+      "price": 73.2,
+      "daily_change_pct": -2.94
     },
     {
       "symbol": "INTC",
@@ -2849,8 +2843,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 60.5,
-      "daily_change_pct": -3.26
+      "price": 63.06,
+      "daily_change_pct": 4.23
     },
     {
       "symbol": "LITE",
@@ -2874,8 +2868,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 587.32,
-      "daily_change_pct": 1.2
+      "price": 612.64,
+      "daily_change_pct": 4.31
     },
     {
       "symbol": "LRCX",
@@ -2899,8 +2893,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 199.11,
-      "daily_change_pct": -3.88
+      "price": 210.94,
+      "daily_change_pct": 5.94
     },
     {
       "symbol": "NOK",
@@ -2924,8 +2918,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 7.98,
-      "daily_change_pct": -1.97
+      "price": 8.24,
+      "daily_change_pct": 3.26
     },
     {
       "symbol": "NVDA",
@@ -2975,8 +2969,8 @@
           }
         ]
       },
-      "price": 151.72,
-      "daily_change_pct": -3.16
+      "price": 150.57,
+      "daily_change_pct": -0.76
     },
     {
       "symbol": "QQQ",
@@ -3030,8 +3024,8 @@
           }
         ]
       },
-      "price": 666.26,
-      "daily_change_pct": -0.56
+      "price": 672.16,
+      "daily_change_pct": 0.89
     },
     {
       "symbol": "SKHY",
@@ -3055,8 +3049,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 131.38,
-      "daily_change_pct": -1.94
+      "price": 140.42,
+      "daily_change_pct": 6.88
     },
     {
       "symbol": "SLV",
@@ -3080,8 +3074,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 40.25,
-      "daily_change_pct": 3.15
+      "price": 41.53,
+      "daily_change_pct": 3.18
     },
     {
       "symbol": "SOXX",
@@ -3105,8 +3099,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 141.16,
-      "daily_change_pct": -2.55
+      "price": 147.3,
+      "daily_change_pct": 4.35
     },
     {
       "symbol": "SPCX",
@@ -3146,8 +3140,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 139.87,
-      "daily_change_pct": 1.72
+      "price": 138.74,
+      "daily_change_pct": -0.81
     },
     {
       "symbol": "VOO",
@@ -3191,8 +3185,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 679.17,
-      "daily_change_pct": -0.02
+      "price": 679.48,
+      "daily_change_pct": 0.05
     },
     {
       "symbol": "513100",
@@ -3224,8 +3218,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 2.163,
-      "daily_change_pct": -0.6
+      "price": 2.174,
+      "daily_change_pct": 0.51
     },
     {
       "symbol": "513390",
@@ -3257,8 +3251,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 2.375,
-      "daily_change_pct": 0.38
+      "price": 2.394,
+      "daily_change_pct": 0.8
     },
     {
       "symbol": "513500",
@@ -3290,8 +3284,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 2.566,
-      "daily_change_pct": 0.86
+      "price": 2.589,
+      "daily_change_pct": 0.9
     },
     {
       "symbol": "518880",
@@ -3329,8 +3323,8 @@
       "stop": null,
       "target": null,
       "next_event": null,
-      "price": 7.348,
-      "daily_change_pct": -0.85
+      "price": 7.499,
+      "daily_change_pct": 2.05
     }
   ],
   "crypto": {
@@ -3512,9 +3506,9 @@
           "name_en": "Miner Capitulation",
           "status": "yellow",
           "score": 50,
-          "detail_en": "Drawdown: -30.9%",
-          "detail_zh": "回撤: -30.9%",
-          "delta": 0.3,
+          "detail_en": "Drawdown: -31.8%",
+          "detail_zh": "回撤: -31.8%",
+          "delta": -1.3,
           "desc_en": "BTC drawdown from ATH + miner revenue stress",
           "desc_zh": "BTC 距高点回撤 + 矿工收入压力"
         },
@@ -3688,9 +3682,9 @@
         "id": "stablecoin",
         "label_en": "Stablecoin Yield",
         "label_zh": "稳定币生息",
-        "current_pct": 31.2,
-        "target_pct": 34.5,
-        "drift_pp": -3.3,
+        "current_pct": 36.5,
+        "target_pct": 35.9,
+        "drift_pp": 0.6,
         "color": "#10b981",
         "sub_tags_en": [
           "USDT",
@@ -3707,9 +3701,9 @@
         "id": "funds",
         "label_en": "Funds",
         "label_zh": "基金与现金",
-        "current_pct": 33.8,
-        "target_pct": 33,
-        "drift_pp": 0.8,
+        "current_pct": 33.9,
+        "target_pct": 33.6,
+        "drift_pp": 0.3,
         "color": "#3b82f6",
         "sub_tags_en": [
           "Cash & Deposits",
@@ -3726,9 +3720,9 @@
         "id": "gold",
         "label_en": "Gold",
         "label_zh": "黄金",
-        "current_pct": 4.5,
-        "target_pct": 5,
-        "drift_pp": -0.5,
+        "current_pct": 4.6,
+        "target_pct": 5.3,
+        "drift_pp": -0.7,
         "color": "#eab308",
         "sub_tags_en": [
           "XAU ETF",
@@ -3743,9 +3737,9 @@
         "id": "stocks",
         "label_en": "Stocks",
         "label_zh": "股票",
-        "current_pct": 24.8,
-        "target_pct": 21.5,
-        "drift_pp": 3.3,
+        "current_pct": 19.8,
+        "target_pct": 19.7,
+        "drift_pp": 0.1,
         "color": "#8953d1",
         "sub_tags_en": [
           "AI Power",
@@ -3762,9 +3756,9 @@
         "id": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密敞口",
-        "current_pct": 5.7,
-        "target_pct": 6,
-        "drift_pp": -0.3,
+        "current_pct": 5.3,
+        "target_pct": 5.5,
+        "drift_pp": -0.2,
         "color": "#f59e0b",
         "sub_tags_en": [
           "BTC",
@@ -4600,73 +4594,53 @@
     }
   },
   "crypto_timeseries": {
-    "generated_at": "2026-12-03T07:15:58.632321",
+    "generated_at": "2026-12-04T07:12:32.190255",
     "latest": {
-      "date": "2026-12-02",
-      "composite": 21,
-      "delta_composite": -1.2,
-      "btc_close": 59725,
+      "date": "2026-12-03",
+      "composite": 35.1,
+      "delta_composite": 14.1,
+      "btc_close": 58955,
       "btc_high": null,
       "btc_low": null,
-      "fgi": 12,
+      "fgi": 13,
       "fgi_label": "Extreme Fear",
-      "green_count": 4,
+      "green_count": 2,
       "indicators": {
         "fear_greed": {
           "value": 12,
           "status": "green"
         },
         "miner_capitulation": {
-          "value": -25.8,
+          "value": -26.7,
           "status": "yellow"
         },
         "black_swan": {
-          "value": 37.8,
+          "value": 33.8,
           "status": "red"
         },
         "vix": {
-          "value": 19.3,
+          "value": 20,
           "status": "red"
         },
-        "stablecoin_ratio": {
-          "value": 11.9,
-          "status": "green"
-        },
-        "mvrv_zscore": {
-          "value": -1.54,
-          "status": "green"
-        },
         "etf_flow": {
-          "value": -424,
+          "value": -314,
           "status": "green"
         },
         "dxy": {
-          "value": 104.7,
+          "value": 104,
           "status": "yellow"
         }
       },
       "indicator_deltas": {
-        "fear_greed": -7,
-        "miner_capitulation": 0.2,
-        "black_swan": 5.6,
-        "vix": -0.7,
-        "stablecoin_ratio": 0,
-        "mvrv_zscore": 0.02,
-        "etf_flow": -35,
-        "dxy": 0.7
+        "fear_greed": 0,
+        "miner_capitulation": -0.9,
+        "black_swan": -4,
+        "vix": 0.7,
+        "etf_flow": 110,
+        "dxy": -0.7
       }
     },
     "data": [
-      {
-        "date": "2026-07-06",
-        "btc_close": 63611,
-        "btc_high": null,
-        "btc_low": null,
-        "fgi": 24,
-        "fgi_label": "Extreme Fear",
-        "composite": 35.8,
-        "delta_composite": 8.9
-      },
       {
         "date": "2026-07-07",
         "btc_close": 64152,
@@ -6156,28 +6130,38 @@
         "fgi_label": "Extreme Fear",
         "composite": 21,
         "delta_composite": -1.2
+      },
+      {
+        "date": "2026-12-03",
+        "btc_close": 58955,
+        "btc_high": null,
+        "btc_low": null,
+        "fgi": 13,
+        "fgi_label": "Extreme Fear",
+        "composite": 35.1,
+        "delta_composite": 14.1
       }
     ]
   },
   "gold_tracker": {
-    "generated_at": "2026-12-02T23:00:13.593956+00:00",
+    "generated_at": "2026-12-03T23:00:15.526314+00:00",
     "price": {
-      "xau_usd": 3660.58,
-      "day_change_pct": 0.84,
+      "xau_usd": 3733.27,
+      "day_change_pct": 1.99,
       "week_52_high": 5626.8,
       "week_52_low": 3453.8,
-      "drawdown_from_peak_pct": -33.44,
+      "drawdown_from_peak_pct": -32.12,
       "peak_price": 5500,
       "price_source": "sina hf_XAU (spot)",
-      "price_as_of": "2026-12-03T05:58:00+08:00",
+      "price_as_of": "2026-12-04T05:58:00+08:00",
       "day_change_basis": "vs previous snapshot (spot, not futures close)"
     },
     "technical": {
-      "bollinger_mid_weekly": 4154.96,
+      "bollinger_mid_weekly": 4158.58,
       "above_bollinger_mid": false,
-      "bollinger_mid_pct_diff": -11.9,
+      "bollinger_mid_pct_diff": -10.23,
       "source": "sina GC daily -> weekly (last 52w)",
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "stale": false
     },
     "monetary": {
@@ -6185,24 +6169,24 @@
       "m2_date": "2026-11-02",
       "m2_trigger_line": 24,
       "m2_to_trigger_pct": 97.9,
-      "gold_m2_ratio": 155.835675,
-      "ratio_display": 155.8,
+      "gold_m2_ratio": 158.930183,
+      "ratio_display": 158.9,
       "inversion_status": "normal",
       "inversion_label_en": "Normal Range",
       "inversion_label_zh": "正常区间"
     },
     "cost_floor": {
       "aisc_usd": 1750,
-      "price_above_aisc_pct": 109.2
+      "price_above_aisc_pct": 113.3
     },
     "premium": {
-      "shfe_cny_per_gram": 771.8,
-      "lbma_usd_per_oz": 3660.58,
-      "usd_cny": 6.6607,
-      "international_cny_per_gram": 783.9,
-      "premium_pct": -1.54,
+      "shfe_cny_per_gram": 796,
+      "lbma_usd_per_oz": 3733.27,
+      "usd_cny": 6.6601,
+      "international_cny_per_gram": 799.39,
+      "premium_pct": -0.42,
       "source": "sge:Au99.99 + sina:hf_XAU + sina:fx_susdcny",
-      "updated_at": "2026年12月03日 02:29:53"
+      "updated_at": "2026年12月04日 02:29:53"
     },
     "signal": {
       "status": "yellow",
@@ -6211,7 +6195,7 @@
     }
   },
   "gold_timeseries": {
-    "generated_at": "2026-12-02T23:00:13.597669+00:00",
+    "generated_at": "2026-12-03T23:00:15.530074+00:00",
     "data": [
       {
         "date": "2025-05-02",
@@ -9199,6 +9183,15 @@
         "gold_m2_ratio": 155.835675,
         "bollinger_mid_pct_diff": -11.9,
         "premium_pct": -1.54,
+        "signal_status": "yellow"
+      },
+      {
+        "date": "2026-12-04",
+        "xau_usd": 3733.27,
+        "m2_trillion": 23.49,
+        "gold_m2_ratio": 158.930183,
+        "bollinger_mid_pct_diff": -10.23,
+        "premium_pct": -0.42,
         "signal_status": "yellow"
       }
     ]
