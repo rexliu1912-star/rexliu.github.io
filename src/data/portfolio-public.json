@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T04:40:38.166Z",
+  "generated_at": "2026-12-04T04:54:51.874Z",
   "regime": {
     "current": {
       "label": "防御期",
@@ -2289,9 +2289,9 @@
           "id": "stablecoin",
           "label_en": "Stablecoin Yield",
           "label_zh": "稳定币生息",
-          "target_pct": 36.1,
+          "target_pct": 36.2,
           "current_pct": 36.5,
-          "drift_pp": 0.4,
+          "drift_pp": 0.3,
           "color": "#10b981",
           "sub_tags_en": [
             "USDT",
@@ -2307,23 +2307,23 @@
           "note_zh": "底座层——带息、低 beta、抗衰退",
           "expected_return_pct": 5,
           "annual_volatility_pct": 1,
-          "model_target_pct": 36.1,
+          "model_target_pct": 36.2,
           "raw_model_target_pct": 36.4,
           "signal_score": 88,
           "model_action": "hold",
           "model_rationale_en": "APR 5.0% and regime defensive keep liquidity floor high.",
           "model_rationale_zh": "稳定币 APR 5.0%，当前 defensive 环境下维持流动性底座。",
           "model_current_pct": 36.5,
-          "model_drift_pp": 0.4,
-          "gap_amount": -38008
+          "model_drift_pp": 0.3,
+          "gap_amount": -27535
         },
         {
           "id": "funds",
           "label_en": "Funds",
           "label_zh": "基金与现金",
-          "target_pct": 33.7,
+          "target_pct": 33.8,
           "current_pct": 33.9,
-          "drift_pp": 0.2,
+          "drift_pp": 0.1,
           "color": "#3b82f6",
           "sub_tags_en": [
             "Cash & Deposits",
@@ -2339,15 +2339,15 @@
           "note_zh": "现金缓冲 + 保守理财 + 专项资金（买房/教育/应收）",
           "expected_return_pct": 3.6,
           "annual_volatility_pct": 3,
-          "model_target_pct": 33.7,
+          "model_target_pct": 33.8,
           "raw_model_target_pct": 33.9,
           "signal_score": 80,
           "model_action": "hold",
           "model_rationale_en": "SOFR 3.99% supports conservative cash/fund carry.",
           "model_rationale_zh": "SOFR 3.99%，保守现金/基金仍有持有收益。",
           "model_current_pct": 33.9,
-          "model_drift_pp": 0.2,
-          "gap_amount": -24764
+          "model_drift_pp": 0.1,
+          "gap_amount": -14290
         },
         {
           "id": "gold",
@@ -2383,9 +2383,9 @@
           "id": "stocks",
           "label_en": "Stocks",
           "label_zh": "股票",
-          "target_pct": 19.5,
+          "target_pct": 19.3,
           "current_pct": 19.8,
-          "drift_pp": 0.3,
+          "drift_pp": 0.5,
           "color": "#8953d1",
           "sub_tags_en": [
             "AI Power",
@@ -2401,15 +2401,15 @@
           "note_zh": "长期 + 波段组合——AI 电力核心 + 机会主义叠加",
           "expected_return_pct": 8,
           "annual_volatility_pct": 16.5,
-          "model_target_pct": 19.5,
+          "model_target_pct": 19.3,
           "raw_model_target_pct": 19,
           "signal_score": 58.8,
           "model_action": "hold",
           "model_rationale_en": "Portfolio health 3.5/5.0, equity beta 1.03, regime score 38.0.",
           "model_rationale_zh": "组合健康度 3.5/5.0，股票 beta 1.03，宏观分数 38.0。",
           "model_current_pct": 19.8,
-          "model_drift_pp": 0.3,
-          "gap_amount": -26217,
+          "model_drift_pp": 0.5,
+          "gap_amount": -47163,
           "sub": [
             {
               "id": "us",
@@ -2471,7 +2471,7 @@
       "model": {
         "schema": "portfolio-allocation-model/v1",
         "version": "0.1.0",
-        "generated_at": "2026-12-04T04:40:37.132346+00:00",
+        "generated_at": "2026-12-04T04:54:50.183002+00:00",
         "regime": {
           "name": "defensive",
           "score": 38
@@ -2754,6 +2754,96 @@
       "daily_change_pct": 0.62
     },
     {
+      "symbol": "GOOG",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "Internet",
+        "Search & Ads",
+        "AI Models",
+        "Cloud"
+      ],
+      "sector_tags_zh": [
+        "互联网",
+        "搜索广告",
+        "AI 大模型",
+        "云服务"
+      ],
+      "driver_factors_en": [
+        "Gemini Adoption",
+        "Cloud Backlog",
+        "TPU Cost Advantage",
+        "Search Monetization"
+      ],
+      "driver_factors_zh": [
+        "Gemini 渗透率",
+        "云业务订单",
+        "TPU 成本优势",
+        "搜索变现"
+      ],
+      "thesis_en": "Alphabet sits at the demand end of the AI chain: Search and YouTube ad cash flow funds Gemini models, TPU silicon and Google Cloud capacity. The bet is that owning the model, the chip and the distribution together beats renting compute. Near-term the cost is real — Q3 2026 revenue missed and free cash flow went negative on a $195-205B capex year — so the thesis needs Cloud and AI monetization to compound faster than depreciation.",
+      "thesis_zh": "Alphabet 站在 AI 链条的需求端：搜索与 YouTube 的广告现金流，养 Gemini 模型、TPU 自研芯片和 Google Cloud 算力。押的是「模型＋芯片＋分发」一体化的公司，比租算力的公司更划算。短期代价是真实的：2026 Q3 收入不及预期，全年资本开支 1950–2050 亿美元把自由现金流打成负值，所以逻辑成立的前提是云与 AI 变现的增速跑赢折旧。",
+      "stage": 7,
+      "status_en": "Active",
+      "status_zh": "持有中",
+      "conviction": "medium",
+      "horizon": "long",
+      "entry_year": null,
+      "layer": null,
+      "layer_label_en": null,
+      "layer_label_zh": null,
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "price": 287.74,
+      "daily_change_pct": -0.26
+    },
+    {
+      "symbol": "HOOD",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "Fintech",
+        "Retail Brokerage",
+        "Crypto",
+        "Prediction Markets"
+      ],
+      "sector_tags_zh": [
+        "金融科技",
+        "零售券商",
+        "加密",
+        "预测市场"
+      ],
+      "driver_factors_en": [
+        "Retail Volume",
+        "Prediction Market Growth",
+        "Crypto Cycle",
+        "Net Deposits"
+      ],
+      "driver_factors_zh": [
+        "散户成交额",
+        "预测市场增长",
+        "加密周期",
+        "净入金"
+      ],
+      "thesis_en": "Robinhood is a retail-flow aggregator: commission-free equities, options, crypto and now event contracts, monetized through payment for order flow and subscriptions. Q3 2026 revenue hit $1.42B with prediction markets up 6x, but crypto revenue fell 55% — the business is a high-beta proxy on retail risk appetite, so position size should reflect that volatility rather than the product story.",
+      "thesis_zh": "Robinhood 是散户流量的聚合器：免佣股票、期权、加密，加上事件合约，靠订单流付费和订阅变现。2026 Q3 收入 14.2 亿美元，预测市场同比 6 倍，但加密收入跌了 55%——本质是散户风险偏好的高 Beta 代理，仓位应该按波动率来定，而不是被产品故事带着走。",
+      "stage": 5,
+      "status_en": "Active",
+      "status_zh": "持有中",
+      "conviction": "medium",
+      "horizon": "medium",
+      "entry_year": null,
+      "layer": null,
+      "layer_label_en": null,
+      "layer_label_zh": null,
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "price": 73.2,
+      "daily_change_pct": -2.94
+    },
+    {
       "symbol": "INTC",
       "market": "us",
       "flag": "🇺🇸",
@@ -2795,6 +2885,141 @@
       "next_event": null,
       "price": 63.06,
       "daily_change_pct": 4.23
+    },
+    {
+      "symbol": "LITE",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "Optical Networking",
+        "AI Infrastructure",
+        "Transceivers",
+        "Semiconductors"
+      ],
+      "sector_tags_zh": [
+        "光通信",
+        "AI 基础设施",
+        "光模块",
+        "半导体"
+      ],
+      "driver_factors_en": [
+        "1.6T Transceiver Ramp",
+        "Hyperscaler Capex",
+        "Optical Pricing",
+        "Yield Improvement"
+      ],
+      "driver_factors_zh": [
+        "1.6T 光模块放量",
+        "云厂商资本开支",
+        "光器件价格",
+        "良率改善"
+      ],
+      "thesis_en": "Lumentum makes the optical transceivers and lasers that connect GPU clusters — the part of AI infrastructure that gets squeezed once compute is bought and the network becomes the bottleneck. Systems revenue hit $356.9M in Q4 FY2026, up 29.7% QoQ and 122.6% YoY, on 1.6T transceiver ramp. It is a picks-and-shovels position with cyclical optics pricing and customer concentration risk.",
+      "thesis_zh": "Lumentum 做的是连接 GPU 集群的光模块和激光器——算力买完之后，网络成为瓶颈，这一层就会被挤压出需求。2026 财年 Q4 系统业务收入 3.569 亿美元，环比 +29.7%、同比 +122.6%，靠 1.6T 光模块上量。属于「卖铲子」的位置，风险是光器件价格周期和客户集中度。",
+      "stage": 6,
+      "status_en": "Active",
+      "status_zh": "持有中",
+      "conviction": "medium",
+      "horizon": "medium",
+      "entry_year": null,
+      "layer": null,
+      "layer_label_en": null,
+      "layer_label_zh": null,
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "price": 612.64,
+      "daily_change_pct": 4.31
+    },
+    {
+      "symbol": "LRCX",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "Semiconductor Equipment",
+        "WFE",
+        "Etch & Deposition",
+        "Memory"
+      ],
+      "sector_tags_zh": [
+        "半导体设备",
+        "晶圆厂设备",
+        "刻蚀与沉积",
+        "存储"
+      ],
+      "driver_factors_en": [
+        "Memory Capex",
+        "NAND Layer Count",
+        "Advanced Packaging",
+        "China Export Rules"
+      ],
+      "driver_factors_zh": [
+        "存储资本开支",
+        "NAND 堆层数",
+        "先进封装",
+        "对华出口管制"
+      ],
+      "thesis_en": "Lam is one of the three gatekeepers of wafer fab equipment, strongest in etch and deposition — the steps that get harder as chips go 3D (NAND layer stacking, HBM, advanced packaging). It is levered to memory capex as much as logic, so the cycle turns on NAND and DRAM spending rather than AI headlines alone; China export rules remain the structural overhang.",
+      "thesis_zh": "泛林是晶圆厂设备的三家守门人之一，强在刻蚀和沉积——芯片越往 3D 走（NAND 堆层、HBM、先进封装），这两步越难。它的弹性同时来自存储和逻辑，所以周期看的是 NAND/DRAM 资本开支，而不只是 AI 新闻；对华出口管制是长期压制项。",
+      "stage": 6,
+      "status_en": "Active",
+      "status_zh": "持有中",
+      "conviction": "medium",
+      "horizon": "long",
+      "entry_year": null,
+      "layer": null,
+      "layer_label_en": null,
+      "layer_label_zh": null,
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "price": 210.94,
+      "daily_change_pct": 5.94
+    },
+    {
+      "symbol": "NOK",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "Telecom Equipment",
+        "Optical Networks",
+        "AI Data Centers",
+        "5G"
+      ],
+      "sector_tags_zh": [
+        "通信设备",
+        "光网络",
+        "AI 数据中心",
+        "5G"
+      ],
+      "driver_factors_en": [
+        "Data Center Orders",
+        "Optical Networking Share",
+        "Telecom Capex",
+        "Cost Program"
+      ],
+      "driver_factors_zh": [
+        "数据中心订单",
+        "光网络份额",
+        "运营商资本开支",
+        "降本计划"
+      ],
+      "thesis_en": "Nokia's old story was 5G radio; the new one is selling optical and IP networking into AI data centers — network infrastructure sales rose 17% in Q3 2026 on that demand. It is a cheaper, lower-beta way to own AI networking than the optics names, but costs are mounting and telecom capex is a slow-moving buyer, so this is a value optionality position, not a growth engine.",
+      "thesis_zh": "诺基亚的旧故事是 5G 无线，新故事是把光网络和 IP 路由卖进 AI 数据中心——2026 Q3 网络基础设施收入因此增长 17%。它是比光模块股更便宜、Beta 更低的 AI 网络敞口，但成本在上升，运营商资本开支又是慢变量，所以定位是价值型期权，不是增长引擎。",
+      "stage": 4,
+      "status_en": "Active",
+      "status_zh": "持有中",
+      "conviction": "low",
+      "horizon": "medium",
+      "entry_year": null,
+      "layer": null,
+      "layer_label_en": null,
+      "layer_label_zh": null,
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "price": 8.24,
+      "daily_change_pct": 3.26
     },
     {
       "symbol": "NVDA",
@@ -2901,6 +3126,141 @@
       },
       "price": 672.16,
       "daily_change_pct": 0.89
+    },
+    {
+      "symbol": "SKHY",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "Memory",
+        "HBM",
+        "Semiconductors",
+        "AI Infrastructure"
+      ],
+      "sector_tags_zh": [
+        "存储",
+        "HBM 高带宽内存",
+        "半导体",
+        "AI 基础设施"
+      ],
+      "driver_factors_en": [
+        "HBM4 Qualification",
+        "Nvidia Roadmap",
+        "Memory Pricing",
+        "Competitor Capex"
+      ],
+      "driver_factors_zh": [
+        "HBM4 认证",
+        "英伟达路线图",
+        "存储价格",
+        "竞争对手扩产"
+      ],
+      "thesis_en": "SK hynix is the HBM supplier that sits directly under Nvidia's accelerator roadmap — every GPU generation ships with more high-bandwidth memory, and qualification lead time keeps the moat real. Newly listed ADRs make it accessible outside Korea. The risk is memory cyclicality: HBM pricing power lasts only as long as supply stays tight, and capex from Samsung and Micron is the thing to watch.",
+      "thesis_zh": "SK 海力士是英伟达加速卡路线图正下方的 HBM 供应商——每一代 GPU 都配更多高带宽内存，认证周期长，护城河是真的。新上的 ADR 让韩国以外的账户也能买。风险是存储的周期性：HBM 的定价权只在供给紧张时成立，要盯的是三星和美光的扩产节奏。",
+      "stage": 6,
+      "status_en": "Active",
+      "status_zh": "持有中",
+      "conviction": "medium",
+      "horizon": "medium",
+      "entry_year": null,
+      "layer": null,
+      "layer_label_en": null,
+      "layer_label_zh": null,
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "price": 140.42,
+      "daily_change_pct": 6.88
+    },
+    {
+      "symbol": "SLV",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "Commodities",
+        "Silver",
+        "Monetary Hedge",
+        "Industrial Metals"
+      ],
+      "sector_tags_zh": [
+        "商品",
+        "白银",
+        "货币对冲",
+        "工业金属"
+      ],
+      "driver_factors_en": [
+        "Supply Deficit",
+        "Gold/Silver Ratio",
+        "Solar & Electronics Demand",
+        "Real Rates"
+      ],
+      "driver_factors_zh": [
+        "供给缺口",
+        "金银比",
+        "光伏与电子需求",
+        "实际利率"
+      ],
+      "thesis_en": "SLV holds physical silver, which is half monetary hedge and half industrial metal — solar, electronics and now data-center hardware all consume it. The Silver Institute expects a sixth consecutive supply deficit in 2026, which is the structural case; the trading case is that silver follows gold with higher beta in both directions, so it belongs as a small hedge sleeve, not a core position.",
+      "thesis_zh": "SLV 持有实物白银，一半是货币对冲，一半是工业金属——光伏、电子，现在连数据中心硬件都在消耗它。白银协会预计 2026 年是连续第六年供给缺口，这是结构性逻辑；交易层面白银跟着黄金走、两个方向都放大，所以它是小比例对冲仓，不是核心仓。",
+      "stage": 3,
+      "status_en": "Active",
+      "status_zh": "持有中",
+      "conviction": "low",
+      "horizon": "long",
+      "entry_year": null,
+      "layer": null,
+      "layer_label_en": null,
+      "layer_label_zh": null,
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "price": 41.53,
+      "daily_change_pct": 3.18
+    },
+    {
+      "symbol": "SOXX",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "ETF",
+        "Semiconductors",
+        "US Tech",
+        "Diversification"
+      ],
+      "sector_tags_zh": [
+        "ETF",
+        "半导体",
+        "美国科技",
+        "分散配置"
+      ],
+      "driver_factors_en": [
+        "AI Capex Cycle",
+        "Memory Pricing",
+        "Foundry Utilization",
+        "Top-10 Concentration"
+      ],
+      "driver_factors_zh": [
+        "AI 资本开支周期",
+        "存储价格",
+        "代工产能利用率",
+        "前十权重集中度"
+      ],
+      "thesis_en": "SOXX is a ~30-name basket spanning design, foundry, equipment and memory — the whole chip chain in one line. It is the deliberate counterpart to single-name AI bets: if the theme is right but the winner rotates from GPU to optics to memory, the ETF still captures it. Concentration in the top holdings and full-cycle valuation are the reasons to size it as core exposure rather than a trade.",
+      "thesis_zh": "SOXX 是约 30 只的成分篮，覆盖设计、代工、设备、存储——一条线买下整条芯片链。它是单票 AI 押注的对冲：主题对了但赢家从 GPU 轮到光模块再到存储时，ETF 仍然吃得到。前十大权重集中和全周期估值，是它该作为核心敞口而不是交易品种的理由。",
+      "stage": 7,
+      "status_en": "Active",
+      "status_zh": "持有中",
+      "conviction": "medium",
+      "horizon": "long",
+      "entry_year": null,
+      "layer": null,
+      "layer_label_en": null,
+      "layer_label_zh": null,
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "price": 147.3,
+      "daily_change_pct": 4.35
     },
     {
       "symbol": "SPCX",
@@ -3483,8 +3843,8 @@
         "label_en": "Stablecoin Yield",
         "label_zh": "稳定币生息",
         "current_pct": 36.5,
-        "target_pct": 36.1,
-        "drift_pp": 0.4,
+        "target_pct": 36.2,
+        "drift_pp": 0.3,
         "color": "#10b981",
         "sub_tags_en": [
           "USDT",
@@ -3502,8 +3862,8 @@
         "label_en": "Funds",
         "label_zh": "基金与现金",
         "current_pct": 33.9,
-        "target_pct": 33.7,
-        "drift_pp": 0.2,
+        "target_pct": 33.8,
+        "drift_pp": 0.1,
         "color": "#3b82f6",
         "sub_tags_en": [
           "Cash & Deposits",
@@ -3538,8 +3898,8 @@
         "label_en": "Stocks",
         "label_zh": "股票",
         "current_pct": 19.8,
-        "target_pct": 19.5,
-        "drift_pp": 0.3,
+        "target_pct": 19.3,
+        "drift_pp": 0.5,
         "color": "#8953d1",
         "sub_tags_en": [
           "AI Power",
@@ -3777,7 +4137,7 @@
     }
   ],
   "stats": {
-    "active_positions": 11,
+    "active_positions": 19,
     "markets": 3,
     "tracked_rules": 4,
     "upcoming_events": 0,
