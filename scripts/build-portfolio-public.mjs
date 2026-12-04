@@ -1182,7 +1182,22 @@ async function main() {
   const publicPositions = buildPositions(activePositions, rules, events, overrides);
 
   // BTC/SNEK live in crypto.positions — remove duplicates from tradfi positions
-  const filteredPublicPositions = publicPositions.filter(p => !['BTC', 'SNEK'].includes(p.symbol));
+  // 空壳卡片（无板块标签、无一句逻辑）不对外展示：Rex 2026-12-04「有些是空的不要显示了」
+  const droppedEmpty = [];
+  const filteredPublicPositions = publicPositions
+    .filter((p) => !["BTC", "SNEK"].includes(p.symbol))
+    .filter((p) => {
+      const hasTags = (p.sector_tags_en?.length || 0) > 0 || (p.sector_tags_zh?.length || 0) > 0;
+      const hasThesis = Boolean((p.thesis_en || "").trim() || (p.thesis_zh || "").trim());
+      if (!hasTags && !hasThesis) {
+        droppedEmpty.push(p.symbol);
+        return false;
+      }
+      return true;
+    });
+  if (droppedEmpty.length) {
+    console.log(`🧹 Hidden empty position cards: ${droppedEmpty.join(", ")}`);
+  }
 
   // 5b. Merge news digest into positions
   const newsDigest = await readJson(NEWS_DIGEST_PATH);
