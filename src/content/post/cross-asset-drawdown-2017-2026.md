@@ -1,5 +1,5 @@
 ---
-title: "Drawdowns Are Unavoidable. Structure Keeps You in the Game."
+title: "Stay Invested in the Game: 10 Years of Data, 3 Mistakes in 2026"
 description: "Ten years of weekly cross-asset drawdown data (Jan 2017 – Dec 4, 2026) and three real 2026 execution mistakes that proved why structure outlasts conviction."
 publishDate: "2026-12-08"
 tags: ["Asset Allocation", "Crypto", "Macro"]
@@ -44,6 +44,8 @@ Three structural mechanics drive that scorecard:
 ## How I Tested (and Broke) Those Three Laws in 2026
 
 On [January 5, 2026](https://x.com/rexliu/status/2008092149070651874), months before this year's drawdown, I publicly committed to rebuilding around cross-asset sleeves and real liquidity. Putting that plan online was easy; eleven months of real markets broke each law in turn and forced three lasting fixes.
+
+![Three 2026 Mistakes. Three Rules That Stay. — E1 Swiss execution audit comparing June 17 sizing, September single-stock overtrading, and December yield-on-cash fixes](/images/posts/2026-three-laws-e1.png)
 
 **1. Survivable Sizing — Heavy Day-One Entry (June 17).** I built an initial base in volatile China tech and AI index ETFs far too heavily on day one. Later adds barely moved my average cost, rapid swings took over my headspace, and even while green I dumped the whole position ahead of FOMC just to protect principal. I reset my rule to cap first entries near `20%` of planned size so ordinary volatility leaves room to scale.
 
