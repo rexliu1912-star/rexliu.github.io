@@ -10,6 +10,7 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,7 +21,19 @@ const WEREAD_DIR = path.join(ROOT, "src/data/weread");
 const RAW_DIR = path.join(WEREAD_DIR, "raw");
 const PUBLIC_STATS_JSON = path.join(WEREAD_DIR, "reading-stats.json");
 const API_URL = "https://i.weread.qq.com/api/agent/gateway";
-export const SKILL_VERSION = "1.0.6";
+// The installed skill under ~/.hermes/skills/weread-skills is the source of truth:
+// scripts/update-weread-skill.mjs refreshes it before every sync, and the gateway
+// rejects requests whose skill_version is behind the published skill.
+export function installedSkillVersion(home = os.homedir()) {
+	const file = path.join(home, ".hermes/skills/weread-skills/SKILL.md");
+	try {
+		const match = readFileSync(file, "utf8").match(/^(?:\s+)?version:\s*([0-9][0-9A-Za-z._-]*)/m);
+		return match ? match[1] : null;
+	} catch {
+		return null;
+	}
+}
+export const SKILL_VERSION = installedSkillVersion() || "1.0.7";
 
 function formatJson(value) {
 	return `${JSON.stringify(value, null, "\t")}\n`;
