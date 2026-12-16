@@ -21,6 +21,8 @@ const post = defineCollection({
 				.object({
 					alt: z.string(),
 					src: z.string(), // supports CDN URLs (cdn.rexliu.io) and local paths
+					caption: z.string().optional(),
+					creditUrl: z.string().url().optional(),
 				})
 				.optional(),
 			draft: z.boolean().default(false),
