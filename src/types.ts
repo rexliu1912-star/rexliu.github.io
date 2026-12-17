@@ -29,6 +29,7 @@ export interface SiteMeta {
 	articleDate?: string | undefined;
 	description?: string;
 	ogImage?: string | undefined;
+	ogImageAlt?: string | undefined;
 	title: string;
 	/** When set, BaseHead emits FAQPage JSON-LD for this page only. */
 	faq?: FaqItem[] | undefined;

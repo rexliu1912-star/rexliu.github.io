@@ -27,6 +27,7 @@ const post = defineCollection({
 				.optional(),
 			draft: z.boolean().default(false),
 			ogImage: z.string().optional(),
+			ogImageFit: z.enum(["auto", "cover", "contain"]).optional(),
 			originalUrl: z.string().url().optional(),
 			tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),
 			publishDate: z
