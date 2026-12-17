@@ -7,6 +7,7 @@ import MagazineView from "@/components/blog/MagazineView";
 import ReadingProgress from "@/components/blog/ReadingProgress.astro";
 import RelatedPosts from "@/components/blog/RelatedPosts.astro";
 import TagAnimation from "@/components/blog/TagAnimation.astro";
+import { getPostOgImageUrl } from "@/utils/og-image";
 import { getRelatedPosts } from "@/utils/post";
 import BaseLayout from "./Base.astro";
 
@@ -22,6 +23,8 @@ const {
 	data: { title, description, publishDate, originalUrl, tags, coverImage, citableSummary, faq },
 } = post;
 
+const ogImage = getPostOgImageUrl(post.id, post.data);
+const ogImageAlt = coverImage?.alt || title;
 const articleDate = publishDate.toISOString();
 
 const formatCustomDate = (date: Date) => {
@@ -41,7 +44,7 @@ const formatCustomDate = (date: Date) => {
 const displayDate = formatCustomDate(publishDate);
 ---
 
-<BaseLayout meta={{ title, description, articleDate, faq }}>
+<BaseLayout meta={{ title, description, articleDate, faq, ogImage, ogImageAlt }}>
 	<ReadingProgress />
 	<div class="mb-16 sm:mt-8">
 		<div class="mb-8">
