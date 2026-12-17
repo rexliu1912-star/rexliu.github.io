@@ -6,7 +6,7 @@ import "@/styles/global.css";
 
 type Props = SiteMeta;
 
-const { articleDate, description, faq, ogImage, title } = Astro.props;
+const { articleDate, description, faq, ogImage, ogImageAlt, title } = Astro.props;
 
 // 1. 品牌色彩配置
 const BRAND_PURPLE = "#8953d1";
@@ -23,8 +23,10 @@ const siteTitle = title === "Home" ? siteConfig.title : `${title} - ${siteConfig
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // 5. 社交媒体图片绝对路径处理
-const imagePath = ogImage ? ogImage : `/social-card-v2.png?v=${cacheBuster}`;
+const normalizedOgImage = ogImage?.trim();
+const imagePath = normalizedOgImage || `/social-card-v2.png?v=${cacheBuster}`;
 const socialImageURL = new URL(imagePath, Astro.site).href;
+const socialImageAlt = ogImageAlt?.trim() || siteTitle;
 
 const person = {
 	"@type": "Person",
@@ -120,6 +122,7 @@ const faqLd =
 <meta content={siteConfig.title} property="og:site_name" />
 <meta content={siteConfig.ogLocale} property="og:locale" />
 <meta content={socialImageURL} property="og:image" />
+<meta content={socialImageAlt} property="og:image:alt" />
 <meta content="1200" property="og:image:width" />
 <meta content="630" property="og:image:height" />
 {
@@ -137,6 +140,7 @@ const faqLd =
 <meta name="twitter:title" content={siteTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImageURL} />
+<meta name="twitter:image:alt" content={socialImageAlt} />
 {siteConfig.twitterHandle && <meta name="twitter:site" content={siteConfig.twitterHandle} />}
 {siteConfig.twitterHandle && <meta name="twitter:creator" content={siteConfig.twitterHandle} />}
 

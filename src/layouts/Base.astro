@@ -14,7 +14,7 @@ interface Props {
 }
 
 const {
-	meta: { articleDate, description = siteConfig.description, ogImage, title, faq },
+	meta: { articleDate, description = siteConfig.description, ogImage, ogImageAlt, title, faq },
 } = Astro.props;
 
 const GA_ID = "G-1EC76EZ517";
@@ -30,6 +30,7 @@ const GA_ID = "G-1EC76EZ517";
 			description={description}
 			faq={faq}
 			ogImage={ogImage}
+			ogImageAlt={ogImageAlt}
 			title={title}
 		/>
 		<link rel="icon" href="/avatar.png" type="image/png" />
