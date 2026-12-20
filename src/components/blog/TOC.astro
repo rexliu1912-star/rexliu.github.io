@@ -8,15 +8,133 @@ interface Props {
 }
 
 const { headings } = Astro.props;
-
 const toc = generateToc(headings);
+const sectionCount = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length;
 ---
 
-<details open class="lg:sticky lg:top-12 lg:order-2 lg:-me-32 lg:basis-64">
-	<summary class="title hover:marker:text-accent cursor-pointer text-lg">Table of Contents</summary>
-	<nav class="ms-4 lg:w-full">
-		<ol class="mt-4">
-			{toc.map((heading) => <TOCHeading heading={heading} />)}
-		</ol>
-	</nav>
-</details>
+{
+	toc.length > 0 && (
+		<details
+			class="toc-details mb-6 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-4 py-3 xl:fixed xl:top-28 xl:left-[calc(50%+27.5rem)] xl:z-20 xl:mb-0 xl:max-h-[calc(100vh-9rem)] xl:w-44 xl:overflow-y-auto xl:border-0 xl:bg-transparent xl:p-0 2xl:left-[calc(50%+28.5rem)] 2xl:w-52"
+			data-toc-details
+		>
+			<summary class="toc-summary cursor-pointer font-serif text-xs font-semibold tracking-wider text-[var(--color-muted)] uppercase select-none hover:text-[var(--color-brand)] xl:cursor-default xl:list-none">
+				<span class="lang-en">Contents · {sectionCount} sections</span>
+				<span class="lang-zh">目录 · {sectionCount} 节</span>
+			</summary>
+			<nav aria-label="Table of contents" class="mt-3">
+				<ol class="space-y-1">
+					{toc.map((heading) => <TOCHeading heading={heading} />)}
+				</ol>
+			</nav>
+		</details>
+	)
+}
+
+<style>
+	@media (min-width: 1280px) {
+		.toc-summary::-webkit-details-marker {
+			display: none;
+		}
+		.toc-summary::marker {
+			content: "";
+		}
+	}
+
+	/* Hide TOC cleanly when Magazine mode is active */
+	:global([data-view-root][data-view="magazine"]) .toc-details {
+		display: none !important;
+	}
+</style>
+
+<script>
+	let tocObserver: IntersectionObserver | null = null;
+	let tocController: AbortController | null = null;
+
+	function teardownToc() {
+		if (tocObserver) {
+			tocObserver.disconnect();
+			tocObserver = null;
+		}
+		if (tocController) {
+			tocController.abort();
+			tocController = null;
+		}
+	}
+
+	function initToc() {
+		teardownToc();
+
+		const details = document.querySelector<HTMLDetailsElement>("[data-toc-details]");
+		if (!details) return;
+
+		tocController = new AbortController();
+		const { signal } = tocController;
+
+		// Expanded in right margin on >=1280px, collapsed by default below xl
+		const desktopMq = window.matchMedia("(min-width: 1280px)");
+		const syncOpenState = () => {
+			if (desktopMq.matches) {
+				details.setAttribute("open", "");
+			} else {
+				details.removeAttribute("open");
+			}
+		};
+		syncOpenState();
+		desktopMq.addEventListener("change", syncOpenState, { signal });
+
+		const links = Array.from(details.querySelectorAll<HTMLAnchorElement>("a[href^='#']"));
+		if (links.length === 0 || !("IntersectionObserver" in window)) return;
+
+		const linkMap = new Map<string, HTMLAnchorElement>();
+		const headings: HTMLElement[] = [];
+
+		for (const link of links) {
+			const id = decodeURIComponent(link.getAttribute("href")?.slice(1) ?? "");
+			const heading = id ? document.getElementById(id) : null;
+			if (!heading) continue;
+			linkMap.set(id, link);
+			headings.push(heading);
+
+			// Auto-collapse drawer on mobile after tapping a section link
+			link.addEventListener(
+				"click",
+				() => {
+					if (!desktopMq.matches) details.removeAttribute("open");
+				},
+				{ signal },
+			);
+		}
+		if (headings.length === 0) return;
+
+		const setActive = (id: string) => {
+			for (const [key, el] of linkMap) {
+				const active = key === id;
+				el.classList.toggle("is-active", active);
+				if (active) el.setAttribute("aria-current", "location");
+				else el.removeAttribute("aria-current");
+			}
+		};
+
+		tocObserver = new IntersectionObserver(
+			(entries) => {
+				const visible = entries
+					.filter((entry) => entry.isIntersecting)
+					.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+				const first = visible[0];
+				if (first?.target.id) {
+					setActive(first.target.id);
+				}
+			},
+			{ rootMargin: "-88px 0px -65% 0px", threshold: 0 },
+		);
+
+		for (const heading of headings) {
+			tocObserver.observe(heading);
+		}
+	}
+
+	initToc();
+	document.addEventListener("astro:before-preparation", teardownToc);
+	document.addEventListener("astro:page-load", initToc);
+</script>

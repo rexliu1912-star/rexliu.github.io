@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import FormattedDate from "@/components/FormattedDate.astro";
 
 interface Props {
 	posts: CollectionEntry<"post">[];
@@ -8,25 +7,40 @@ interface Props {
 
 const { posts } = Astro.props;
 
-// Don't render if no related posts
 if (!posts || posts.length === 0) {
 	return null;
 }
+
+const formatEnDate = (date: Date) =>
+	date.toLocaleDateString("en-US", {
+		month: "short",
+		day: "numeric",
+		year: "numeric",
+	});
+
+const formatZhDate = (date: Date) =>
+	`${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
 ---
 
-<section class="related-posts">
-	<h2 class="related-posts-title">Related Articles</h2>
+<section class="related-posts" aria-labelledby="related-posts-heading">
+	<h2 id="related-posts-heading" class="related-posts-title">
+		<span class="lang-en">Keep Reading</span>
+		<span class="lang-zh">继续阅读</span>
+	</h2>
 	<div class="related-posts-grid">
 		{
 			posts.map((post) => (
-				<article class="related-post-card">
+				<article class="related-post-card group">
 					<a href={`/posts/${post.id}/`} class="related-post-link">
 						<h3 class="related-post-title">{post.data.title}</h3>
 						{post.data.description && (
 							<p class="related-post-description">{post.data.description}</p>
 						)}
 						<div class="related-post-meta">
-							<FormattedDate date={post.data.publishDate} />
+							<time datetime={post.data.publishDate.toISOString()}>
+								<span class="lang-en">{formatEnDate(post.data.publishDate)}</span>
+								<span class="lang-zh">{formatZhDate(post.data.publishDate)}</span>
+							</time>
 							{post.data.tags && post.data.tags.length > 0 && (
 								<span class="related-post-tags">
 									{post.data.tags.slice(0, 2).map((tag: string) => (
@@ -40,13 +54,47 @@ if (!posts || posts.length === 0) {
 			))
 		}
 	</div>
+
+	<div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-serif text-xs text-[var(--color-muted,#666)]">
+		<span class="uppercase tracking-wider opacity-80">
+			<span class="lang-en">Explore</span>
+			<span class="lang-zh">更多栏目</span>
+		</span>
+		<a
+			href="/posts/"
+			class="underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
+		>
+			<span class="lang-en">All essays →</span>
+			<span class="lang-zh">全部文章 →</span>
+		</a>
+		<a
+			href="/lab/"
+			class="underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
+		>
+			Lab
+		</a>
+		<a
+			href="/portfolio/"
+			class="underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
+		>
+			Portfolio
+		</a>
+		<a
+			href="/tags/"
+			class="underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
+		>
+			<span class="lang-en">Topics</span>
+			<span class="lang-zh">标签</span>
+		</a>
+	</div>
 </section>
 
 <style>
 	@reference "../../styles/global.css";
 
 	.related-posts {
-		@apply mt-16 pt-8 border-t border-dashed border-gray-200 dark:border-gray-700;
+		@apply mt-16 border-t border-dashed pt-8;
+		border-color: var(--color-border-subtle, #e5e7eb);
 	}
 
 	.related-posts-title {
@@ -58,22 +106,23 @@ if (!posts || posts.length === 0) {
 	}
 
 	.related-post-card {
-		@apply rounded-lg p-5 transition-all;
-		background: #fffaef;
+		@apply rounded-lg border border-transparent p-5 transition-[border-color,box-shadow] duration-200;
+		background: var(--color-surface, #fffaef);
 		box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
 	}
 
 	.related-post-card:hover {
-		box-shadow: 0 4px 12px rgba(137, 83, 209, 0.15);
+		border-color: color-mix(in srgb, var(--color-brand, #8953d1) 30%, transparent);
+		box-shadow: 0 4px 12px rgba(137, 83, 209, 0.14);
 	}
 
 	:global([data-theme="dark"]) .related-post-card {
-		background: #181818;
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+		background: var(--color-surface, #181818);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
 	}
 
 	:global([data-mood="rainy"]) .related-post-card {
-		background: #d8dfe8;
+		background: var(--color-surface, #d8dfe8);
 		border-color: rgba(100, 120, 155, 0.22);
 		box-shadow: 0 2px 8px rgba(45, 55, 72, 0.08);
 	}
@@ -87,22 +136,29 @@ if (!posts || posts.length === 0) {
 	}
 
 	.related-post-title {
-		@apply mb-2 font-serif text-lg font-semibold leading-snug text-black transition-colors hover:text-[#8953d1] dark:text-white dark:hover:text-[#a175e8];
+		@apply mb-2 font-serif text-lg leading-snug font-semibold text-black transition-colors dark:text-white;
+	}
+
+	.related-post-card:hover .related-post-title {
+		color: var(--color-brand, #8953d1);
 	}
 
 	.related-post-description {
-		@apply mb-3 line-clamp-2 font-serif text-sm leading-relaxed text-gray-600 dark:text-gray-400;
+		@apply mb-3 line-clamp-2 font-serif text-sm leading-relaxed;
+		color: var(--color-muted, #555);
 	}
 
 	.related-post-meta {
-		@apply flex flex-wrap items-center gap-2 font-serif text-xs text-gray-400;
+		@apply flex flex-wrap items-center gap-2 font-serif text-xs;
+		color: var(--color-muted, #666);
 	}
 
 	.related-post-tags {
-		@apply flex gap-2;
+		@apply flex flex-wrap gap-1.5;
 	}
 
 	.tag {
-		@apply rounded bg-gray-100 px-2 py-0.5 text-gray-600 dark:bg-gray-700 dark:text-gray-300;
+		@apply rounded bg-black/[0.04] px-2 py-0.5 dark:bg-white/[0.08];
+		color: var(--color-muted, #555);
 	}
 </style>

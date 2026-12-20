@@ -54,19 +54,7 @@ const post = defineCollection({
 		}),
 });
 
-// 2. 定义 Note 集合（之前报错就是因为这里可能被漏掉了）
-const note = defineCollection({
-	loader: glob({ base: "./src/content/note", pattern: "**/*.{md,mdx}" }),
-	schema: baseSchema.extend({
-		description: z.string().optional(),
-		publishDate: z
-			.string()
-			.datetime({ offset: true })
-			.transform((val) => new Date(val)),
-	}),
-});
-
-// 3. 定义 Tag 集合
+// 2. 定义 Tag 集合
 const tag = defineCollection({
 	loader: glob({ base: "./src/content/tag", pattern: "**/*.{md,mdx}" }),
 	schema: z.object({
@@ -75,7 +63,7 @@ const tag = defineCollection({
 	}),
 });
 
-// 5. Lab Projects 集合
+// 3. Lab Projects 集合
 const projects = defineCollection({
 	loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
 	schema: z.object({
@@ -90,7 +78,7 @@ const projects = defineCollection({
 	}),
 });
 
-// 6. Builder's Log 集合
+// 4. Builder's Log 集合
 const builderLog = defineCollection({
 	loader: glob({ base: "./src/content/builder-log", pattern: "**/*.{md,mdx}" }),
 	schema: z.object({
@@ -104,5 +92,5 @@ const builderLog = defineCollection({
 	}),
 });
 
-// 9. 统一导出
-export const collections = { post, note, tag, projects, "builder-log": builderLog };
+// 5. 统一导出
+export const collections = { post, tag, projects, "builder-log": builderLog };

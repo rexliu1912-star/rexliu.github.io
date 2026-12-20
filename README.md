@@ -5,36 +5,28 @@
 <h1 align="center">rexliu.io</h1>
 
 <div align="center">
-  <p><strong>A digital home for a Crypto OG, builder, and digital nomad.</strong></p>
-  <p>Stay Invested in the Game 🐍</p>
+  <p><strong>Stay Invested in the Game · Investing · Wealth · Life OS</strong></p>
+  <p>Investing across cycles since 2017. Data charts &amp; frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold &amp; cash. Also tracking @snek.</p>
 </div>
 
 ---
 
 ## What This Is
 
-This is the personal website of **Rex Liu** — a 2017 crypto survivor, vibe coder, and father of one, living a nomadic life across Asia with his family.
+This is the personal website of **Rex Liu** (`@rexliu`) — an ex-PM and 2017 cycle survivor writing in English and Chinese on wealth, asset allocation, research monographs, and living freely on the road.
 
-It's not just a blog. It's a working record of how I think, what I build, and what I'm learning — in public, in real time.
-
-> "I don't post to perform. I post to think out loud, document the journey, and stay accountable."
+It's a compounding record of how I think, what I build, and what holds up across cycles.
 
 ---
 
-## Why It Exists
+## Four Evergreen Pillars
 
-Most personal sites are either portfolios (look how good I am) or blog graveyards (abandoned after 3 posts).
-
-This one is different — it's designed to **compound over time**.
-
-Every article, digest, signal, and builder log adds a layer. The goal is that six months from now, a reader can trace exactly how my thinking evolved: on crypto cycles, on AI tools, on what it means to be a sovereign individual in 2025+.
-
-**For the reader, this site offers:**
-
-- **Unfiltered takes** on crypto markets, AI agents, and investment philosophy — not summaries, not hype, but how a real practitioner actually thinks
-- **Builder transparency** — what I'm building, what broke, what worked, in the rare format of someone who actually ships
-- **Cross-cultural bridge** — EN/中文 bilingual throughout, because the best insights often live in one language and get lost in translation
-- **Weekly digests** that surface the most signal-rich content from the internet, filtered through a specific lens (long-term investing, AI × crypto, sovereign living)
+| Pillar | Focus | Home on Site |
+|--------|-------|--------------|
+| **A · Wealth Ladder** | How asset allocation shifts across net-worth rungs | `/posts/` |
+| **B · Cross-Asset Chartbook** | Historical data across equities, BTC, gold &amp; cash | `/portfolio/` &amp; `/posts/` |
+| **C · Authority Distilled** | Research memos, master interviews &amp; classic books | `/library/` &amp; `/posts/` |
+| **D · Balance Sheet &amp; Life Choices** | Freedom, cycle discipline &amp; lived annual reviews | `/posts/` &amp; `/travel/` |
 
 ---
 
@@ -42,23 +34,24 @@ Every article, digest, signal, and builder log adds a layer. The goal is that si
 
 | Section | What It Is |
 |---------|-----------|
-| **Posts** (`/posts/`) | Long-form essays — crypto analysis, investment philosophy, life decisions, AI experiments |
-| **Lab** (`/lab/`) | A content lab: Daily Digest, Builder's Log, Projects, Visual Thinking experiments |
-| **Travel** (`/travel/`) | Interactive map of our digital nomad journey since Oct 2025 |
-| **OS** (`/os/`) | Library (books, films, shows I've consumed), X Growth data |
-| **Visual Thinking** (`/lab/visual/`) | 4 interactive math experiments — crypto cycles, neural graphs, compound growth, Bezier paths — each connected to a philosophy |
+| **Archive** (`/posts/`) | Bilingual essays &amp; research monographs (`All / EN / 中文` filter, year grouping, pagination) |
+| **Tags** (`/tags/`) | Full topic index across essays |
+| **Lab** (`/lab/`) | Interactive tools, Player Stats, Visual Thinking experiments, and daily Builder's Log |
+| **OS** (`/os/`) | Investment frameworks, 4 Evergreen Pillars, writing rules, Life OS &amp; current public stack |
+| **Library** (`/library/`) | Books, films &amp; shows synced from WeRead (thoughts &amp; progress, no raw highlights) |
+| **Portfolio** (`/portfolio/`) | Asset buckets, regime model &amp; conviction theses — no amounts, no trade history |
+| **Travel** (`/travel/`) | Interactive digital nomad atlas |
+| **X Growth** (`/x-growth/`) | Public weekly X metrics dashboard |
 
 ---
 
-## Design Philosophy
+## Design & Reading Experience
 
-**Less is more.** The site uses a serif font, generous whitespace, and a single brand color (purple `#8953d1`). No distractions.
-
-**Bilingual is a feature, not a translation.** EN content is written in English; Chinese content is rewritten in Chinese — not translated. They're different voices for different contexts.
-
-**Magazine mode.** Articles can be switched to a two-column magazine layout powered by [@chenglou/pretext](https://github.com/chenglou/pretext) — a pure-TypeScript text measurement engine. Because reading long-form content should feel like reading, not scrolling.
-
-**Every article has a soul.** Posts are decorated with tag-based SVG animations: a sine wave for crypto, a neural pulse for AI, a rising chart for investment, a compass for travel. They fade out after 8 seconds.
+- **Warm-paper editorial system**: Serif typography, generous whitespace, semantic CSS tokens across light / dark / rainy moods, and brand purple (`#8953d1` / `#a175e8`).
+- **Bilingual EN / 中文**: Persistent `localStorage("rex-lang")` + `html[data-lang]` switching with instant `rex-lang-change` updates across nav, search, comments, and archive filters.
+- **Magazine mode**: Two-column layout powered by [@chenglou/pretext](https://github.com/chenglou/pretext).
+- **Quick Search**: `Cmd/Ctrl + K` or `/` opens Pagefind search with empty-query Quick Jump links.
+- **AEO / GEO ready**: Unified JSON-LD `@graph`, bespoke `1200×630` OG title cards for English text-only posts, clean RSS excerpts, `/llms.txt`, and build-time `/llms-full.txt`.
 
 ---
 
@@ -66,82 +59,60 @@ Every article, digest, signal, and builder log adds a layer. The goal is that si
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | [Astro v5](https://astro.build) |
+| Framework | [Astro 7](https://astro.build) (`7.4.2`) |
 | Styling | Tailwind CSS v4 |
 | Content | MDX + Astro Content Collections |
 | Search | [Pagefind](https://pagefind.app) (static, zero backend) |
-| Comments | Giscus (GitHub Discussions) |
-| CDN | Cloudflare Pages + R2 (`cdn.rexliu.io`) |
-| Backend | Convex (nudge counter, library reactions) |
-| Magazine mode | [@chenglou/pretext](https://github.com/chenglou/pretext) |
+| Comments | Waline |
+| Hosting & CDN | Cloudflare Pages + R2 (`cdn.rexliu.io`) |
+| Live State | Convex (nudge counter, public portfolio sync) |
+| Reading Mode | [@chenglou/pretext](https://github.com/chenglou/pretext) |
+| Agent Workflow | Hermes domain-specialized agents, 19 tracked authority sources, Rex Ink voice kernel |
 
 ---
 
 ## Architecture
 
-```
+```text
 rexliu.io (Cloudflare Pages)
     └── GitHub: rexliu1912-star/rexliu.github.io
-    
+
 cdn.rexliu.io (Cloudflare R2)
     └── Bucket: rexliu-cdn (APAC)
     └── Content: /images/posts/, /images/travel/, /music/
-    
-samantha.rexliu.io (Cloudflare Pages)
-    └── Samantha's journal (separate repo)
 ```
 
 ### Project Structure
 
-```
+```text
 src/
-├── pages/          # Routes (posts, lab, travel, os, ...)
-├── content/        # MDX content collections
-│   ├── post/       # Long-form articles
-│   ├── digest/     # Weekly digests
-│   ├── builder-log/# Builder's log entries
-├── components/     # UI components
-│   ├── blog/       # MagazineView, TagAnimation, ReadingProgress
-│   └── lab/        # VisualExperiments (interactive math)
-├── layouts/        # Base, BlogPost, ...
-└── styles/         # Global CSS, Tailwind config
-public/             # Static assets (avatar, covers, ...)
+├── pages/          # Routes (posts, tags, lab, os, library, portfolio, travel, x-growth)
+├── content/        # Content collections
+│   ├── post/       # Essays & research monographs
+│   ├── builder-log/# Daily build dispatches
+│   ├── projects/   # Lab project cards
+│   └── tag/        # Tag metadata
+├── components/     # UI components (Header, Footer, Search, LanguageToggle, blog/, lab/)
+├── layouts/        # Base, BlogPost
+├── i18n/           # Bilingual UI dictionary & language detection helpers
+├── styles/         # Global CSS tokens & component styles
+└── utils/          # Animations, OG image generation, post scoring, dates
+public/             # Static assets (avatar, covers, downloads, llms.txt)
 ```
 
 ---
 
 ## Quick Start
 
+Requires Node `>=22.23.4` (verified with Node `v24.11.1`) and `pnpm`.
+
 ```bash
-# Clone
-git clone https://github.com/rexliu1912-star/rexliu.github.io.git
-cd rexliu.github.io
-
-# Install (pnpm recommended)
 pnpm install
-
-# Dev server
-pnpm dev
-# → http://localhost:4321
-
-# Build
-pnpm build
-
-# Type check
-pnpm astro check
+pnpm dev        # → http://localhost:4321
+pnpm check      # astro check && biome check
+pnpm build      # prebuild model/privacy check → astro build → pagefind
+pnpm preview    # preview ./dist locally
 ```
-
----
-
-## Commands
-
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Start local dev server at `localhost:4321` |
-| `pnpm build` | Build to `./dist/` |
-| `pnpm preview` | Preview production build locally |
-| `pnpm astro check` | Run type checking |
-| `pnpm sync` | Sync content collection types |
 
 ---
 
@@ -150,36 +121,26 @@ pnpm astro check
 Article cover images and travel photos are served from Cloudflare R2:
 
 ```bash
-# Upload a cover image (recommended: the wrapper resolves Cloudflare creds itself)
 ~/clawd/scripts/cdn-upload.sh ./your-image.png \
   --prefix images/posts --key images/posts/your-image.png --verify
 
-# Travel photos: sequential naming
 ~/clawd/scripts/cdn-upload.sh ~/clawd/inbox/dalian/*.jpg --name dalian --verify
 # → https://cdn.rexliu.io/images/travel/dalian-1.jpg …
 
-# Sanity check credentials / bucket
 ~/clawd/scripts/cdn-upload.sh --check
 ```
 
-Credentials never live in this repo: `cdn-upload.sh` resolves them from env →
-`~/clawd/scripts/1password-env.sh` (1Password service account) → `~/.hermes/.env`.
-See `~/clawd/scripts/cdn-upload.README.md` for all modes (`--list`, `--delete`,
-`--dry-run`, `--json`).
-
-Then reference as `https://cdn.rexliu.io/images/posts/your-image.png` in frontmatter.
+Credentials resolve at runtime outside this repository. Reference uploaded assets as `https://cdn.rexliu.io/images/posts/your-image.png`.
 
 ---
 
 ## About Rex
 
-- **@rexliu** on X — 6.4k followers, crypto and AI builder content
-- In crypto since 2017, survived the 2018 bear market (-80%), still here
-- Ex-PM (10+ years), turned free agent in 2025
-- Digital nomad since Oct 2025 with wife and 4-year-old daughter
-- Based wherever the WiFi is good
+- **@rexliu** on X — Investing across cycles since 2017; equities, BTC, gold &amp; cash; also tracking `@snek`
+- Ex-PM (10+ years), sovereign individual, building and writing in public
+- Digital nomad with family
 
-→ [rexliu.io](https://rexliu.io) · [X / @rexliu](https://x.com/rexliu)
+→ [rexliu.io](https://rexliu.io) · [X / @rexliu](https://x.com/rexliu) · [RSS](https://rexliu.io/rss.xml)
 
 ---
 

@@ -6,92 +6,159 @@ import "@/styles/global.css";
 
 type Props = SiteMeta;
 
-const { articleDate, description, faq, ogImage, ogImageAlt, title } = Astro.props;
+const {
+	articleDate,
+	articleSection,
+	breadcrumbs,
+	description,
+	faq,
+	inLanguage,
+	keywords,
+	noindex,
+	ogImage,
+	ogImageAlt,
+	timeRequired,
+	title,
+	updatedDate,
+	wordCount,
+} = Astro.props;
 
-// 1. 品牌色彩配置
+// 1. Brand colors
 const BRAND_PURPLE = "#8953d1";
-const WARM_BG = "#FFF8EB";
 
-// 2. 定义缓存刷新版本号
-// 使用 slice(0, 10) 替代 split，更加健壮且能避开 TS undefined 警告
+// 2. Daily cache-buster for fallback site card
 const cacheBuster = new Date().toISOString().slice(0, 10).replace(/-/g, "");
 
-// 3. 标题逻辑
+// 3. Title & canonical URL
 const siteTitle = title === "Home" ? siteConfig.title : `${title} - ${siteConfig.title}`;
-
-// 4. URL 处理
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-// 5. 社交媒体图片绝对路径处理
+// 4. Language & locale signals
+const resolvedLang = inLanguage || siteConfig.lang;
+const isZh = resolvedLang.toLowerCase().startsWith("zh");
+const ogLocale = isZh ? "zh_CN" : siteConfig.ogLocale;
+const ogLocaleAlternate = isZh ? "en_US" : "zh_CN";
+
+// 5. Absolute social image URL
 const normalizedOgImage = ogImage?.trim();
 const imagePath = normalizedOgImage || `/social-card-v2.png?v=${cacheBuster}`;
 const socialImageURL = new URL(imagePath, Astro.site).href;
 const socialImageAlt = ogImageAlt?.trim() || siteTitle;
+const ogImageType = socialImageURL.toLowerCase().split("?")[0]?.endsWith(".png")
+	? "image/png"
+	: "image/jpeg";
 
-const person = {
+// 6. Structured Data (@graph)
+const siteRoot = new URL("/", Astro.site).href;
+const personId = `${siteRoot}#person`;
+const websiteId = `${siteRoot}#website`;
+
+const personNode = {
 	"@type": "Person",
+	"@id": personId,
 	name: siteConfig.author,
+	description:
+		"Investing across cycles since 2017. Data charts & frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold & cash.",
+	knowsAbout: [
+		"Investing",
+		"Asset Allocation",
+		"Wealth Ladder",
+		"Cross-Asset Research",
+		"Bitcoin",
+		"Equities",
+		"Gold",
+		"AI Systems",
+		"Sovereign Living",
+	],
 	url: siteConfig.url,
+	image: new URL("/avatar.png", Astro.site).href,
 	sameAs: siteConfig.sameAs,
 };
 
-const jsonLd = articleDate
-	? {
-			"@context": "https://schema.org",
-			"@type": "BlogPosting",
-			headline: title,
-			description,
-			image: socialImageURL,
-			datePublished: articleDate,
-			author: person,
-			publisher: person,
-			mainEntityOfPage: {
-				"@type": "WebPage",
-				"@id": canonicalURL,
-			},
-		}
-	: {
-			"@context": "https://schema.org",
-			"@type": "WebSite",
-			name: siteConfig.title,
-			description: siteConfig.description,
-			url: siteConfig.url,
-			sameAs: siteConfig.sameAs,
-			author: person,
-		};
+const websiteNode = {
+	"@type": "WebSite",
+	"@id": websiteId,
+	name: siteConfig.title,
+	description: siteConfig.description,
+	url: siteConfig.url,
+	inLanguage: ["en", "zh-CN"],
+	publisher: { "@id": personId },
+};
 
-const faqLd =
-	faq && faq.length > 0
-		? {
-				"@context": "https://schema.org",
-				"@type": "FAQPage",
-				mainEntity: faq.map((item) => ({
-					"@type": "Question",
-					name: item.question,
-					acceptedAnswer: {
-						"@type": "Answer",
-						text: item.answer,
-					},
-				})),
-			}
-		: null;
+const graph: Record<string, unknown>[] = [personNode, websiteNode];
+
+if (articleDate) {
+	const blogPosting: Record<string, unknown> = {
+		"@type": "BlogPosting",
+		"@id": `${canonicalURL.href}#article`,
+		headline: title,
+		description,
+		url: canonicalURL.href,
+		image: socialImageURL,
+		datePublished: articleDate,
+		dateModified: updatedDate || articleDate,
+		inLanguage: resolvedLang,
+		isAccessibleForFree: true,
+		author: { "@id": personId },
+		publisher: { "@id": personId },
+		isPartOf: { "@id": websiteId },
+		mainEntityOfPage: {
+			"@type": "WebPage",
+			"@id": canonicalURL.href,
+		},
+	};
+	if (keywords && keywords.length > 0) blogPosting.keywords = keywords.join(", ");
+	if (articleSection) blogPosting.articleSection = articleSection;
+	if (typeof wordCount === "number" && wordCount > 0) blogPosting.wordCount = wordCount;
+	if (timeRequired) blogPosting.timeRequired = timeRequired;
+	graph.push(blogPosting);
+}
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+	graph.push({
+		"@type": "BreadcrumbList",
+		itemListElement: breadcrumbs.map((item, idx) => ({
+			"@type": "ListItem",
+			position: idx + 1,
+			name: item.name,
+			item: new URL(item.url, Astro.site).href,
+		})),
+	});
+}
+
+if (faq && faq.length > 0) {
+	graph.push({
+		"@type": "FAQPage",
+		mainEntity: faq.map((item) => ({
+			"@type": "Question",
+			name: item.question,
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: item.answer,
+			},
+		})),
+	});
+}
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": graph,
+};
 ---
 
 <meta charset="utf-8" />
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
 <title>{siteTitle}</title>
 
-{/* 品牌主题色 */}
-<meta name="theme-color" content={BRAND_PURPLE} />
+{/* Brand theme colors (adaptive light/dark) */}
+<meta name="theme-color" content="#fff8eb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
+<meta name="msapplication-TileColor" content={BRAND_PURPLE} />
 
-{/* CSS 变量注入 */}
-<style define:vars={{ brandPurple: BRAND_PURPLE, warmBg: WARM_BG }}>
-	:root {
-		--theme-accent: var(--brandPurple);
-		--theme-bg: var(--warmBg);
-	}
+{/* Keep html background tied to theme token to avoid cream flash in dark mode */}
+<style>
 	html {
-		background-color: var(--warmBg);
+		background-color: var(--color-global-bg, #fff8eb);
 	}
 </style>
 
@@ -113,6 +180,10 @@ const faqLd =
 <meta content={siteTitle} name="title" />
 <meta content={description} name="description" />
 <meta content={siteConfig.author} name="author" />
+<meta
+	name="robots"
+	content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1"}
+/>
 
 {/* Open Graph / Facebook */}
 <meta content={articleDate ? "article" : "website"} property="og:type" />
@@ -120,8 +191,10 @@ const faqLd =
 <meta content={description} property="og:description" />
 <meta content={canonicalURL} property="og:url" />
 <meta content={siteConfig.title} property="og:site_name" />
-<meta content={siteConfig.ogLocale} property="og:locale" />
+<meta content={ogLocale} property="og:locale" />
+<meta content={ogLocaleAlternate} property="og:locale:alternate" />
 <meta content={socialImageURL} property="og:image" />
+<meta content={ogImageType} property="og:image:type" />
 <meta content={socialImageAlt} property="og:image:alt" />
 <meta content="1200" property="og:image:width" />
 <meta content="630" property="og:image:height" />
@@ -130,6 +203,11 @@ const faqLd =
 		<>
 			<meta content={siteConfig.author} property="article:author" />
 			<meta content={articleDate} property="article:published_time" />
+			{updatedDate && <meta content={updatedDate} property="article:modified_time" />}
+			{articleSection && <meta content={articleSection} property="article:section" />}
+			{keywords?.map((tag) => (
+				<meta content={tag} property="article:tag" />
+			))}
 		</>
 	)
 }
@@ -144,12 +222,15 @@ const faqLd =
 {siteConfig.twitterHandle && <meta name="twitter:site" content={siteConfig.twitterHandle} />}
 {siteConfig.twitterHandle && <meta name="twitter:creator" content={siteConfig.twitterHandle} />}
 
-{/* Sitemap */}
+{/* Discovery: Sitemap, RSS, LLMs */}
 <link href="/sitemap-index.xml" rel="sitemap" />
-
-{/* RSS auto-discovery */}
-<link href="/rss.xml" title="Blog" rel="alternate" type="application/rss+xml" />
-
+<link
+	href="/rss.xml"
+	title="Rex Liu — Essays & Notes"
+	rel="alternate"
+	type="application/rss+xml"
+/>
+<link href="/llms.txt" title="LLMs.txt" rel="alternate" type="text/plain" />
 
 {/* Webmentions */}
 {
@@ -165,8 +246,3 @@ const faqLd =
 
 {/* JSON-LD Structured Data */}
 <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-{
-	faqLd && (
-		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-	)
-}

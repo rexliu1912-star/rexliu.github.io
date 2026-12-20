@@ -8,7 +8,9 @@ interface Props {
 
 const { tags, limit = 3 } = Astro.props;
 
-const allPosts = await getCollection("post");
+const allPosts = await getCollection("post", ({ data }) =>
+	import.meta.env.PROD ? !data.draft : true,
+);
 const sortedPosts = allPosts.sort(
   (a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf(),
 );
@@ -20,15 +22,23 @@ const TAG_MAP: Record<string, string[]> = {
   btc: ["Crypto"],
   stablecoin: ["Crypto", "Wealth"],
   defi: ["Crypto"],
-  macro: ["Macro", "Investment"],
+  macro: ["Macro", "Investment", "Asset Allocation"],
   onchain: ["Crypto", "Investment"],
   "market-structure": ["Crypto", "Investment"],
-  ai: ["AI"],
-  life: ["Life"],
-  investment: ["Investment"],
-  wealth: ["Wealth"],
-  product: ["Product"],
-  tools: ["Tools"],
+  ai: ["AI", "Stay Human", "Build in Public"],
+  life: ["Life", "Stay Human"],
+  investment: ["Investment", "Investing", "Asset Allocation"],
+  investing: ["Investment", "Investing", "Asset Allocation"],
+  "asset allocation": ["Asset Allocation", "Investment", "Macro"],
+  "risk management": ["Risk Management", "Investment", "Trading"],
+  "s&p 500": ["S&P 500", "Investing", "Macro"],
+  trading: ["Trading", "Investment"],
+  wealth: ["Wealth", "Asset Allocation"],
+  product: ["Product", "Build in Public"],
+  tools: ["Tools", "Productivity", "AI"],
+  productivity: ["Productivity", "Tools", "AI"],
+  "build in public": ["Build in Public", "AI", "Product"],
+  "stay human": ["Stay Human", "AI", "Life"],
   evergreen: ["Evergreen"],
 };
 

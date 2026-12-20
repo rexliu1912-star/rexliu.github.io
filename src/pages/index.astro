@@ -1,10 +1,10 @@
 ---
-import { getCollection } from "astro:content";
-import PageLayout from "@/layouts/Base.astro";
 import ActivityGraph from "@/components/ActivityGraph.astro";
+import { getAllPosts } from "@/data/post";
+import { detectPostLang } from "@/i18n/utils";
+import PageLayout from "@/layouts/Base.astro";
 
-
-const allPosts = await getCollection("post");
+const allPosts = await getAllPosts();
 const sortedPosts = allPosts.sort(
 	(a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf(),
 );
@@ -19,8 +19,47 @@ const otherPosts = sortedPosts
 
 const postsToDisplay = [...pinnedPosts, ...otherPosts];
 
+const exploreLinks = [
+	{
+		href: "/portfolio/",
+		titleEn: "Chartbook",
+		titleZh: "配置框架",
+		descEn: "Equities, BTC, gold & cash",
+		descZh: "美股、BTC、黄金与现金",
+	},
+	{
+		href: "/posts/",
+		titleEn: "Wealth Ladder",
+		titleZh: "财富阶梯",
+		descEn: "Essays & research memos",
+		descZh: "长文、研报与复盘",
+	},
+	{
+		href: "/library/",
+		titleEn: "Library",
+		titleZh: "书影音",
+		descEn: "Books & thinkers studied",
+		descZh: "经典书目与笔记",
+	},
+	{
+		href: "/os/",
+		titleEn: "Life OS",
+		titleZh: "操作系统",
+		descEn: "Frameworks & stack",
+		descZh: "决策规则与工具栈",
+	},
+	{
+		href: "/lab/",
+		titleEn: "Lab",
+		titleZh: "Lab",
+		descEn: "Tools & build log",
+		descZh: "小工具与造物日志",
+	},
+];
+
 const meta = {
-	description: "Sovereign Individual - Crypto, AI and Life Insights",
+	description:
+		"Investing across cycles since 2017. Data charts & frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold & cash.",
 	title: "Home",
 };
 
@@ -36,159 +75,123 @@ function formatHomeDate(date: Date) {
 ---
 
 <PageLayout meta={meta}>
-	<section class="mb-6" style="position:relative">
-		<canvas id="hero-particles" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.6;"></canvas>
-		<h1 class="hero-reveal-text mb-4 font-serif text-4xl font-bold dark:text-white">
+	<section class="mb-8">
+		<p class="mb-3 font-serif text-xs font-bold tracking-[0.2em] text-[var(--color-brand,#8953d1)] uppercase dark:text-[#a175e8]">
+			<span class="lang-en">Investing · Wealth · Life OS</span>
+			<span class="lang-zh">投资 · 财富 · 人生操作系统</span>
+		</p>
+		<h1 class="hero-reveal-text mb-4 font-serif text-4xl font-bold tracking-tight dark:text-white">
 			Rex Liu
 		</h1>
-		<p
-			class="hero-reveal-subtitle max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300"
-		>
-			Writer and Builder in Crypto, AI, and Life.
+		<p class="hero-reveal-subtitle lang-en max-w-2xl font-serif text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+			Investing across cycles since 2017. Data charts and frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold &amp; cash. Also tracking @snek.
 		</p>
-		<p
-			class="hero-reveal-subtitle max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300"
-		>
-			在加密、人工智能和人生浪潮里，一边折腾一边记录的人。
+		<p class="hero-reveal-subtitle lang-zh max-w-2xl font-serif text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+			2017 年起穿越周期的投资者。用历史数据图表与框架，记录财富阶梯、资产配置与留在牌桌上的方法——美股、BTC、黄金与现金。也持续跟踪 @snek。
 		</p>
 	</section>
 
-	<ActivityGraph />
-
-
-	<section aria-label="Blog post list" class="fade-in-up" style="--delay: 100ms">
-		<h2
-			class="fade-in-up mb-8 font-serif text-xs font-bold tracking-widest text-gray-400 uppercase dark:text-gray-500"
-			style="--delay: 200ms"
-		>
-			Essays
-		</h2>
-
-		<div class="space-y-12">
+	<nav
+		aria-label="Explore sections"
+		class="fade-in-up mb-10 border-y border-[var(--color-border-subtle,rgba(0,0,0,0.08))] py-4 dark:border-white/10"
+		style="--delay: 80ms"
+	>
+		<div class="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-5">
 			{
-				postsToDisplay.map((p, index) => (
-					<article
-						class="glow-card fade-in-up flex flex-col"
-						style={`--delay: ${Math.min(300 + index * 80, 800)}ms`}
+				exploreLinks.map((item) => (
+					<a
+						href={item.href}
+						class="group flex flex-col font-serif transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)]"
 					>
-						<div class="mb-3 flex items-baseline justify-between"
-						>
-							{/* 标题链接：设为 group/title 以便带动 [Pinned] 变色 */}
-							<a
-								href={`/posts/${p.id}/`}
-								class="group/title font-serif text-xl font-medium text-black transition-colors hover:text-[#8953d1] dark:text-white dark:hover:text-[#a175e8]"
-							>
-								{p.data.pinned && (
-									<span class="mr-2 text-base font-normal text-gray-400 transition-colors group-hover/title:text-[#8953d1] dark:text-gray-500 dark:group-hover/title:text-[#a175e8]">
-										[Pinned]
-									</span>
-								)}
-								{p.data.title}
-								<!-- Underline effect via CSS ::after -->
-							</a>
-							<time
-								datetime={p.data.publishDate.toISOString()}
-								class="ml-4 shrink-0 font-serif text-sm text-gray-400/80"
-							>
-								{formatHomeDate(p.data.publishDate)}
-							</time>
-						</div>
-
-						{p.data.description && (
-							<p class="mb-2 line-clamp-2 max-w-3xl overflow-hidden font-serif text-base leading-relaxed text-gray-600 dark:text-gray-400"
-							>
-								{p.data.description}
-							</p>
-						)}
-
-						{/* More 链接：移除了 group-hover，仅在自身 hover 时变色 */}
-						<a
-							href={`/posts/${p.id}/`}
-							class="animated-link w-fit font-serif text-xs font-medium text-gray-400 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
-						>
-							More
-						</a>
-					</article>
+						<span class="text-sm font-medium text-black group-hover:text-[var(--color-brand,#8953d1)] dark:text-white dark:group-hover:text-[#a175e8]">
+							<span class="lang-en">{item.titleEn}</span>
+							<span class="lang-zh">{item.titleZh}</span>
+							<span class="ml-1 text-xs opacity-40 transition-transform group-hover:translate-x-0.5 group-hover:opacity-90">
+								→
+							</span>
+						</span>
+						<span class="text-xs text-[var(--color-muted,#5f5a52)] dark:text-[var(--color-muted,#a3a3a3)]">
+							<span class="lang-en">{item.descEn}</span>
+							<span class="lang-zh">{item.descZh}</span>
+						</span>
+					</a>
 				))
 			}
 		</div>
+	</nav>
+
+	<ActivityGraph />
+
+	<section aria-label="Blog post list" class="fade-in-up mt-12" style="--delay: 120ms">
+		<div class="mb-8 flex items-baseline justify-between gap-4">
+			<h2 class="font-serif text-xs font-bold tracking-widest text-[var(--color-muted,#5f5a52)] uppercase dark:text-[var(--color-muted,#a3a3a3)]">
+				<span class="lang-en">Essays</span>
+				<span class="lang-zh">最新文章</span>
+			</h2>
+			<a
+				href="/posts/"
+				class="font-serif text-xs text-[var(--color-muted,#5f5a52)] transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:text-[var(--color-muted,#a3a3a3)] dark:hover:text-[#a175e8]"
+			>
+				<span class="lang-en">All {allPosts.length} →</span>
+				<span class="lang-zh">全部 {allPosts.length} 篇 →</span>
+			</a>
+		</div>
+
+		<div class="space-y-10">
+			{
+				postsToDisplay.map((p, index) => {
+					const postLang = detectPostLang(p.data.title, p.body);
+					return (
+						<article
+							class="glow-card fade-in-up flex flex-col"
+							style={`--delay: ${Math.min(180 + index * 60, 660)}ms`}
+						>
+							<div class="mb-2 flex items-baseline justify-between gap-4">
+								<a
+									href={`/posts/${p.id}/`}
+									class="group/title font-serif text-xl font-medium text-black transition-colors hover:text-[var(--color-brand,#8953d1)] dark:text-white dark:hover:text-[#a175e8]"
+								>
+									{p.data.pinned && (
+										<span class="mr-2 text-sm font-normal text-[var(--color-muted,#5f5a52)] transition-colors group-hover/title:text-[var(--color-brand,#8953d1)] dark:group-hover/title:text-[#a175e8]">
+											[Pinned]
+										</span>
+									)}
+									{p.data.title}
+								</a>
+								<div class="flex shrink-0 items-baseline gap-2">
+									{postLang === "zh" && (
+										<span class="font-sans text-[10px] tracking-wide text-[var(--color-muted,#5f5a52)] uppercase opacity-75">
+											中
+										</span>
+									)}
+									<time
+										datetime={p.data.publishDate.toISOString()}
+										class="font-serif text-xs text-[var(--color-muted,#5f5a52)] dark:text-[var(--color-muted,#a3a3a3)]"
+									>
+										{formatHomeDate(p.data.publishDate)}
+									</time>
+								</div>
+							</div>
+
+							{p.data.description && (
+								<p class="line-clamp-2 max-w-3xl overflow-hidden font-serif text-base leading-relaxed text-gray-600 dark:text-gray-400">
+									{p.data.description}
+								</p>
+							)}
+						</article>
+					);
+				})
+			}
+		</div>
+
+		<div class="mt-12 border-t border-[var(--color-border-subtle,rgba(0,0,0,0.08))] pt-6 dark:border-white/10">
+			<a
+				href="/posts/"
+				class="inline-flex items-center gap-1.5 font-serif text-sm font-medium text-black transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:text-white dark:hover:text-[#a175e8]"
+			>
+				<span class="lang-en">Browse all {allPosts.length} essays →</span>
+				<span class="lang-zh">浏览全部 {allPosts.length} 篇文章 →</span>
+			</a>
+		</div>
 	</section>
-	<script>
-	(function () {
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		const canvas = document.getElementById("hero-particles") as HTMLCanvasElement | null;
-		if (!canvas) return;
-		const ctx = canvas.getContext("2d");
-		if (!ctx) return;
-		const COUNT = 22;
-		const MAX_V = 0.18;
-		const REPULSE_RADIUS = 90;
-		const REPULSE_FORCE = 0.6;
-		let particles: { x: number; y: number; vx: number; vy: number; r: number; a: number }[] = [];
-		let mouseX = -999;
-		let mouseY = -999;
-
-		const section = canvas.parentElement;
-		if (section) {
-			section.addEventListener("mousemove", (e: MouseEvent) => {
-				const rect = canvas!.getBoundingClientRect();
-				mouseX = e.clientX - rect.left;
-				mouseY = e.clientY - rect.top;
-			});
-			section.addEventListener("mouseleave", () => { mouseX = -999; mouseY = -999; });
-		}
-
-		function init() {
-			canvas!.width = canvas!.offsetWidth;
-			canvas!.height = canvas!.offsetHeight;
-			particles = [];
-			for (let i = 0; i < COUNT; i++) {
-				particles.push({
-					x: Math.random() * canvas!.width,
-					y: Math.random() * canvas!.height,
-					vx: (Math.random() - 0.5) * MAX_V * 2,
-					vy: (Math.random() - 0.5) * MAX_V * 2,
-					r: 0.6 + Math.random() * 1.2,
-					a: 0.08 + Math.random() * 0.5,
-				});
-			}
-		}
-
-		function frame() {
-			if (!ctx || !canvas) return;
-			ctx.clearRect(0, 0, canvas.width, canvas.height);
-			for (const p of particles) {
-				// Mouse repulsion
-				if (mouseX > 0) {
-					const dx = p.x - mouseX;
-					const dy = p.y - mouseY;
-					const dist = Math.sqrt(dx * dx + dy * dy);
-					if (dist < REPULSE_RADIUS && dist > 0) {
-						const force = (1 - dist / REPULSE_RADIUS) * REPULSE_FORCE;
-						p.vx += (dx / dist) * force;
-						p.vy += (dy / dist) * force;
-					}
-				}
-				// Dampen velocity back toward drift speed
-				p.vx *= 0.98;
-				p.vy *= 0.98;
-				p.x += p.vx;
-				p.y += p.vy;
-				if (p.x < 0) p.x = canvas.width;
-				if (p.x > canvas.width) p.x = 0;
-				if (p.y < 0) p.y = canvas.height;
-				if (p.y > canvas.height) p.y = 0;
-				ctx.beginPath();
-				ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-				ctx.fillStyle = `rgba(137,83,209,${p.a})`;
-				ctx.fill();
-			}
-			requestAnimationFrame(frame);
-		}
-
-		init();
-		frame();
-		window.addEventListener("resize", init);
-	})();
-	</script>
 </PageLayout>

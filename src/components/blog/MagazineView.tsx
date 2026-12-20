@@ -24,7 +24,6 @@ type Props = {
 
 const MAGAZINE_GAP = 32;
 const LINE_HEIGHT_UNIT = 1.75;
-const BRAND = "#8953d1";
 const TYPE_SCALE: Record<BlockType, { size: number; weight?: number; extraSpacing: number }> = {
 	paragraph: { size: 20, extraSpacing: 20 },
 	"heading-2": { size: 28, weight: 700, extraSpacing: 28 },
@@ -249,14 +248,14 @@ export default function MagazineView({ sourceId }: Props) {
 
 	useRevealAnimation(sections.length);
 
-	// Notify reading progress bar that layout changed
+	// Notify reading progress bar that layout changed (avoid synthetic window resize loop)
 	useEffect(() => {
-		window.dispatchEvent(new Event("resize"));
+		window.dispatchEvent(new Event("reading-progress:refresh"));
 	}, [sections]);
 
 	return (
 		<>
-			<div id="magazine-view-root" className="magazine-view-root text-[rgba(17,24,39,0.94)] dark:text-[rgba(243,244,246,0.92)]">
+			<div id="magazine-view-root" className="magazine-view-root text-[var(--color-global-text)]">
 				{sections.map((section) => {
 					if (section.kind === "full-width") {
 						const block = section.block;
@@ -265,7 +264,7 @@ export default function MagazineView({ sourceId }: Props) {
 								<h2
 									key={block.id}
 									data-magazine-reveal
-									className="magazine-reveal mb-7 mt-10 border-t border-[#8953d1]/20 pt-7 font-serif text-[28px] leading-[1.25] font-bold text-black dark:border-[#a175e8]/25 dark:text-white"
+									className="magazine-reveal mb-7 mt-10 border-t border-[var(--color-border-subtle)] pt-7 font-serif text-[28px] leading-[1.25] font-bold text-[var(--color-accent-2)]"
 								>
 									{block.text}
 								</h2>
@@ -276,7 +275,7 @@ export default function MagazineView({ sourceId }: Props) {
 							<blockquote
 								key={block.id}
 								data-magazine-reveal
-								className="magazine-reveal mb-8 border-l-4 border-[#8953d1] bg-[rgba(137,83,209,0.05)] px-5 py-4 font-serif text-[21px] leading-[1.8] italic text-gray-700 dark:bg-[rgba(137,83,209,0.12)] dark:text-gray-200"
+								className="magazine-reveal mb-8 border-l-4 border-[var(--color-brand)] bg-[color-mix(in_srgb,var(--color-brand)_6%,var(--color-surface))] px-5 py-4 font-serif text-[21px] leading-[1.8] italic text-[var(--color-global-text)]"
 							>
 								{block.text}
 							</blockquote>
@@ -296,7 +295,10 @@ export default function MagazineView({ sourceId }: Props) {
 									style={{
 										paddingLeft: columnIndex === 0 ? 0 : MAGAZINE_GAP / 2,
 										paddingRight: columnIndex === columns - 1 ? 0 : MAGAZINE_GAP / 2,
-										borderLeft: columnIndex === 0 || columns === 1 ? "none" : "1px solid rgba(137, 83, 209, 0.24)",
+										borderLeft:
+											columnIndex === 0 || columns === 1
+												? "none"
+												: "1px solid var(--color-border-subtle)",
 									}}
 								>
 									{column.map((block) => {
@@ -304,7 +306,7 @@ export default function MagazineView({ sourceId }: Props) {
 										const commonClassName = [
 											"magazine-reveal font-serif",
 											block.type === "paragraph" ? "text-[20px] leading-[1.75]" : "",
-											block.type === "heading-3" ? "text-[24px] leading-[1.4] font-bold text-black dark:text-white" : "",
+											block.type === "heading-3" ? "text-[24px] leading-[1.4] font-bold text-[var(--color-accent-2)]" : "",
 											block.type === "list-item" ? "text-[20px] leading-[1.75]" : "",
 										].filter(Boolean).join(" ");
 
@@ -344,8 +346,7 @@ export default function MagazineView({ sourceId }: Props) {
 				.magazine-reveal {
 					opacity: 0;
 					transform: translateY(12px);
-					transition: opacity 0.4s ease, transform 0.4s ease;
-					will-change: opacity, transform;
+					transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 				}
 
 				.magazine-reveal.is-visible {
@@ -358,7 +359,7 @@ export default function MagazineView({ sourceId }: Props) {
 					font-size: 3.8em;
 					line-height: 0.8;
 					font-weight: 700;
-					color: ${BRAND};
+					color: var(--color-brand);
 					margin: 0.1em 0.12em 0 0;
 				}
 

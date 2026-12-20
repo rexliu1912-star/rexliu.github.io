@@ -4,37 +4,116 @@ import { useState, useEffect, useRef, useCallback } from "react";
 const PURPLE = "#8953d1";
 const PURPLE_LIGHT = "#a175e8";
 
-function getCanvasBg(): string {
-  if (typeof document === "undefined") return "#0d0d14";
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark"
-    || document.documentElement.classList.contains("dark");
-  return isDark ? "#0d0d14" : "#f5f0ff";
-}
-
-function getGridColor(): string {
-  if (typeof document === "undefined") return "rgba(137,83,209,0.08)";
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark"
-    || document.documentElement.classList.contains("dark");
-  return isDark ? "rgba(137,83,209,0.08)" : "rgba(137,83,209,0.12)";
-}
-
 function isDarkMode(): boolean {
-  if (typeof document === "undefined") return true;
+  if (typeof document === "undefined") return false;
   return document.documentElement.getAttribute("data-theme") === "dark"
     || document.documentElement.classList.contains("dark");
 }
 
-function useThemeColors() {
-  const [dark, setDark] = useState(isDarkMode);
+function isRainyMode(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.documentElement.getAttribute("data-mood") === "rainy";
+}
+
+function getCanvasTheme() {
+  if (isDarkMode()) {
+    return {
+      bg: "#181818",
+      grid: "rgba(161,117,232,0.09)",
+      ink: "rgba(243,244,246,0.85)",
+      inkMuted: "rgba(212,212,216,0.52)",
+      dashed: "rgba(255,255,255,0.12)",
+      brand: PURPLE_LIGHT,
+    };
+  }
+  if (isRainyMode()) {
+    return {
+      bg: "#e3e9f1",
+      grid: "rgba(68,95,133,0.11)",
+      ink: "rgba(34,45,59,0.85)",
+      inkMuted: "rgba(67,84,102,0.72)",
+      dashed: "rgba(34,45,59,0.16)",
+      brand: "#445f85",
+    };
+  }
+  return {
+    bg: "#f7f1e3",
+    grid: "rgba(137,83,209,0.09)",
+    ink: "rgba(38,26,51,0.85)",
+    inkMuted: "rgba(89,84,78,0.72)",
+    dashed: "rgba(38,26,51,0.14)",
+    brand: PURPLE,
+  };
+}
+
+function getCanvasBg(): string {
+  return getCanvasTheme().bg;
+}
+
+function getGridColor(): string {
+  return getCanvasTheme().grid;
+}
+
+function setupCanvasDpr(canvas: HTMLCanvasElement): CanvasRenderingContext2D | null {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = canvas.offsetWidth;
+  const H = canvas.offsetHeight;
+  if (W <= 0 || H <= 0) return null;
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  return ctx;
+}
+
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
   useEffect(() => {
-    setDark(isDarkMode());
-    const observer = new MutationObserver(() => setDark(isDarkMode()));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
+  }, []);
+  return reduced;
+}
+
+function useCanvasInView(ref: React.RefObject<HTMLCanvasElement | null>): boolean {
+  const [inView, setInView] = useState(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const ob = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.02, rootMargin: "80px 0px" },
+    );
+    ob.observe(el);
+    return () => ob.disconnect();
+  }, [ref]);
+  return inView;
+}
+
+function useThemeColors() {
+  const [mode, setMode] = useState<"light" | "dark" | "rainy">(() =>
+    isDarkMode() ? "dark" : isRainyMode() ? "rainy" : "light",
+  );
+  useEffect(() => {
+    const sync = () => setMode(isDarkMode() ? "dark" : isRainyMode() ? "rainy" : "light");
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-mood", "class"],
+    });
     return () => observer.disconnect();
   }, []);
   return {
-    title: dark ? "#ffffff" : "#111111",
-    subtitle: dark ? "#aaaaaa" : "#777777",
+    mode,
+    title: mode === "dark" ? "#f4f4f5" : mode === "rainy" ? "#1a2636" : "#1f1d1a",
+    subtitle: mode === "dark" ? "#b4b4bc" : mode === "rainy" ? "#435466" : "#59544e",
   };
 }
 
@@ -49,22 +128,24 @@ function SineWaveStudio() {
   const [phase, setPhase] = useState(0);
   const [waveCount, setWaveCount] = useState(1);
   const tc = useThemeColors();
+  const reduced = usePrefersReducedMotion();
+  const inView = useCanvasInView(canvasRef);
 
-  const draw = useCallback(() => {
+  const renderFrame = useCallback((t: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const W = canvas.offsetWidth;
     const H = canvas.offsetHeight;
-    const t = Date.now() / 1000;
+    const ct = getCanvasTheme();
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = getCanvasBg();
+    ctx.fillStyle = ct.bg;
     ctx.fillRect(0, 0, W, H);
 
     // Grid
-    ctx.strokeStyle = getGridColor();
+    ctx.strokeStyle = ct.grid;
     ctx.lineWidth = 1;
     for (let y = 0; y <= H; y += 40) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
@@ -112,38 +193,38 @@ function SineWaveStudio() {
     }
 
     ctx.beginPath();
-    ctx.strokeStyle = "rgba(255,255,255,0.06)";
+    ctx.strokeStyle = ct.dashed;
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 8]);
     ctx.moveTo(0, H / 2);
     ctx.lineTo(W, H / 2);
     ctx.stroke();
     ctx.setLineDash([]);
-
-    animRef.current = requestAnimationFrame(draw);
   }, [amplitude, frequency, phase, waveCount]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const resize = () => {
-      const dpr = window.devicePixelRatio;
-      canvas.width = canvas.offsetWidth * dpr;
-      canvas.height = canvas.offsetHeight * dpr;
-      const ctx = canvas.getContext("2d");
-      if (ctx) ctx.scale(dpr, dpr);
+      setupCanvasDpr(canvas);
+      renderFrame(reduced ? 0 : Date.now() / 1000);
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     return () => ro.disconnect();
-  }, []);
+  }, [renderFrame, reduced]);
 
   useEffect(() => {
-    cancelAnimationFrame(animRef.current);
-    animRef.current = requestAnimationFrame(draw);
+    renderFrame(reduced ? 0 : Date.now() / 1000);
+    if (reduced || !inView) return;
+    const tick = () => {
+      renderFrame(Date.now() / 1000);
+      animRef.current = requestAnimationFrame(tick);
+    };
+    animRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animRef.current);
-  }, [draw]);
+  }, [renderFrame, reduced, inView, tc.mode]);
 
   return (
     <div className="experiment-card">
@@ -235,6 +316,8 @@ function NeuralPulse() {
   const [speed, setSpeed] = useState(1);
   const [density, setDensity] = useState(2);
   const tc = useThemeColors();
+  const reduced = usePrefersReducedMotion();
+  const inView = useCanvasInView(canvasRef);
 
   const canvasSize = useRef({ W: 600, H: 220 });
 
@@ -271,68 +354,17 @@ function NeuralPulse() {
 
   const pulseStateRef = useRef({ source: 0, visited: new Set<number>([0]), queue: [0], timer: 0 });
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const dpr = window.devicePixelRatio;
-    const W = canvas.offsetWidth || 600;
-    const H = canvas.offsetHeight || 220;
-    canvasSize.current = { W, H };
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    const ctx = canvas.getContext("2d");
-    if (ctx) ctx.scale(dpr, dpr);
-    graphRef.current = buildGraph(nodeCount, density, W, H);
-    const first = graphRef.current[0];
-    if (first) first.pulse = 1;
-    pulseStateRef.current = { source: 0, visited: new Set([0]), queue: [0], timer: 0 };
-  }, [nodeCount, density, buildGraph]);
-
-  const draw = useCallback(() => {
+  const drawOnce = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const { W, H } = canvasSize.current;
     const nodes = graphRef.current;
-    const ps = pulseStateRef.current;
 
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = getCanvasBg();
     ctx.fillRect(0, 0, W, H);
-
-    ps.timer += 0.016 * speed;
-    if (ps.timer > 1.2) {
-      ps.timer = 0;
-      const nextQueue: number[] = [];
-      for (const ni of ps.queue) {
-        const n = nodes[ni];
-        if (!n) continue;
-        for (const c of n.connections) {
-          if (!ps.visited.has(c)) {
-            ps.visited.add(c);
-            const cn = nodes[c];
-            if (cn) cn.pulse = 1;
-            nextQueue.push(c);
-          }
-        }
-      }
-      if (nextQueue.length === 0) {
-        for (const n of nodes) n.pulse = 0;
-        const src = Math.floor(Math.random() * nodes.length);
-        ps.source = src;
-        ps.visited = new Set([src]);
-        ps.queue = [src];
-        const srcNode = nodes[src];
-        if (srcNode) srcNode.pulse = 1;
-      } else {
-        ps.queue = nextQueue;
-      }
-    }
-
-    for (const n of nodes) {
-      if (n.pulse > 0) n.pulse = Math.max(0, n.pulse - 0.016 * speed * 0.8);
-    }
 
     for (let i = 0; i < nodes.length; i++) {
       const ni = nodes[i]!;
@@ -343,7 +375,7 @@ function NeuralPulse() {
         ctx.beginPath();
         ctx.moveTo(ni.x, ni.y);
         ctx.lineTo(nj.x, nj.y);
-        ctx.strokeStyle = glow > 0.1 ? `rgba(137,83,209,${0.1 + glow * 0.6})` : "rgba(137,83,209,0.08)";
+        ctx.strokeStyle = glow > 0.1 ? `rgba(137,83,209,${0.1 + glow * 0.6})` : "rgba(137,83,209,0.12)";
         ctx.lineWidth = glow > 0.1 ? 1.5 : 0.8;
         ctx.stroke();
       }
@@ -374,15 +406,74 @@ function NeuralPulse() {
         ctx.stroke();
       }
     }
-
-    animRef.current = requestAnimationFrame(draw);
-  }, [speed]);
+  }, []);
 
   useEffect(() => {
-    cancelAnimationFrame(animRef.current);
-    animRef.current = requestAnimationFrame(draw);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const resizeAndBuild = () => {
+      const W = canvas.offsetWidth || 600;
+      const H = canvas.offsetHeight || 220;
+      canvasSize.current = { W, H };
+      setupCanvasDpr(canvas);
+      graphRef.current = buildGraph(nodeCount, density, W, H);
+      const first = graphRef.current[0];
+      if (first) first.pulse = 1;
+      pulseStateRef.current = { source: 0, visited: new Set([0]), queue: [0], timer: 0 };
+      drawOnce();
+    };
+    resizeAndBuild();
+    const ro = new ResizeObserver(resizeAndBuild);
+    ro.observe(canvas);
+    return () => ro.disconnect();
+  }, [nodeCount, density, buildGraph, drawOnce]);
+
+  useEffect(() => {
+    drawOnce();
+    if (reduced || !inView) return;
+    const tick = () => {
+      const nodes = graphRef.current;
+      const ps = pulseStateRef.current;
+
+      ps.timer += 0.016 * speed;
+      if (ps.timer > 1.2) {
+        ps.timer = 0;
+        const nextQueue: number[] = [];
+        for (const ni of ps.queue) {
+          const n = nodes[ni];
+          if (!n) continue;
+          for (const c of n.connections) {
+            if (!ps.visited.has(c)) {
+              ps.visited.add(c);
+              const cn = nodes[c];
+              if (cn) cn.pulse = 1;
+              nextQueue.push(c);
+            }
+          }
+        }
+        if (nextQueue.length === 0) {
+          for (const n of nodes) n.pulse = 0;
+          const src = Math.floor(Math.random() * nodes.length);
+          ps.source = src;
+          ps.visited = new Set([src]);
+          ps.queue = [src];
+          const srcNode = nodes[src];
+          if (srcNode) srcNode.pulse = 1;
+        } else {
+          ps.queue = nextQueue;
+        }
+      }
+
+      for (const n of nodes) {
+        if (n.pulse > 0) n.pulse = Math.max(0, n.pulse - 0.016 * speed * 0.8);
+      }
+
+      drawOnce();
+      animRef.current = requestAnimationFrame(tick);
+    };
+    animRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animRef.current);
-  }, [draw]);
+  }, [speed, reduced, inView, drawOnce, tc.mode]);
 
   const densityLabels = ["sparse", "medium", "dense"] as const;
 
@@ -458,8 +549,11 @@ function CompoundGrowth() {
   const [rate, setRate] = useState(8);
   const [years, setYears] = useState(20);
   const animRef = useRef<number>(0);
+  const restartTimerRef = useRef<number | null>(null);
   const progressRef = useRef(0);
   const tc = useThemeColors();
+  const reduced = usePrefersReducedMotion();
+  const inView = useCanvasInView(canvasRef);
 
   const buildData = useCallback(() => {
     const compound: number[] = [];
@@ -471,16 +565,17 @@ function CompoundGrowth() {
     return { compound, linear };
   }, [pv, rate, years]);
 
-  const draw = useCallback(() => {
+  const drawFrame = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const W = canvas.offsetWidth;
     const H = canvas.offsetHeight;
+    const ct = getCanvasTheme();
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = getCanvasBg();
+    ctx.fillStyle = ct.bg;
     ctx.fillRect(0, 0, W, H);
 
     const { compound, linear } = buildData();
@@ -492,14 +587,14 @@ function CompoundGrowth() {
     const toX = (i: number) => padL + (i / years) * drawW;
     const toY = (v: number) => padT + drawH - (v / maxVal) * drawH;
 
-    ctx.strokeStyle = "rgba(137,83,209,0.07)";
+    ctx.strokeStyle = ct.grid;
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
       const y = padT + (drawH / 4) * i;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
     }
 
-    ctx.fillStyle = "rgba(255,255,255,0.3)";
+    ctx.fillStyle = ct.inkMuted;
     ctx.font = "10px system-ui";
     ctx.textAlign = "right";
     for (let i = 0; i <= 4; i++) {
@@ -566,42 +661,68 @@ function CompoundGrowth() {
       ctx.fill();
     }
 
-    ctx.fillStyle = "rgba(255,255,255,0.3)";
+    ctx.fillStyle = ct.inkMuted;
     ctx.font = "10px system-ui";
     ctx.textAlign = "center";
     const step = Math.max(1, Math.ceil(years / 5));
     for (let i = 0; i <= years; i += step) {
       ctx.fillText(`${i}y`, toX(i), H - padB + 14);
     }
-
-    progressRef.current += 0.008;
-    if (progressRef.current < 1) {
-      animRef.current = requestAnimationFrame(draw);
-    } else {
-      // pause 1.5s then restart
-      setTimeout(() => {
-        progressRef.current = 0;
-        animRef.current = requestAnimationFrame(draw);
-      }, 1500);
-    }
   }, [buildData, years]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = window.devicePixelRatio;
-    canvas.width = canvas.offsetWidth * dpr;
-    canvas.height = canvas.offsetHeight * dpr;
-    const ctx = canvas.getContext("2d");
-    if (ctx) ctx.scale(dpr, dpr);
-  }, []);
+    const resize = () => {
+      setupCanvasDpr(canvas);
+      drawFrame();
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    return () => ro.disconnect();
+  }, [drawFrame]);
 
   useEffect(() => {
-    cancelAnimationFrame(animRef.current);
+    const clearScheduled = () => {
+      cancelAnimationFrame(animRef.current);
+      if (restartTimerRef.current !== null) {
+        window.clearTimeout(restartTimerRef.current);
+        restartTimerRef.current = null;
+      }
+    };
+    clearScheduled();
+
+    if (reduced) {
+      progressRef.current = 1;
+      drawFrame();
+      return clearScheduled;
+    }
+
     progressRef.current = 0;
-    animRef.current = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(animRef.current);
-  }, [draw]);
+    drawFrame();
+    if (!inView) {
+      progressRef.current = 1;
+      drawFrame();
+      return clearScheduled;
+    }
+
+    const tick = () => {
+      progressRef.current += 0.008;
+      drawFrame();
+      if (progressRef.current < 1) {
+        animRef.current = requestAnimationFrame(tick);
+      } else {
+        restartTimerRef.current = window.setTimeout(() => {
+          restartTimerRef.current = null;
+          progressRef.current = 0;
+          animRef.current = requestAnimationFrame(tick);
+        }, 1500);
+      }
+    };
+    animRef.current = requestAnimationFrame(tick);
+    return clearScheduled;
+  }, [drawFrame, reduced, inView, tc.mode]);
 
   const fvCompound = pv * Math.pow(1 + rate / 100, years);
   const fvLinear = pv * (1 + (rate / 100) * years);
@@ -714,6 +835,8 @@ function BezierJourney() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animRef = useRef<number>(0);
   const tc = useThemeColors();
+  const reduced = usePrefersReducedMotion();
+  const inView = useCanvasInView(canvasRef);
   const isDragging = useRef<null | "p1" | "p2">(null);
   const [p1, setP1] = useState<Pt>({ x: 0.25, y: 0.2 });
   const [p2, setP2] = useState<Pt>({ x: 0.75, y: 0.8 });
@@ -727,16 +850,17 @@ function BezierJourney() {
     return null;
   }, [p1, p2]);
 
-  const draw = useCallback(() => {
+  const drawFrame = useCallback((advance: boolean) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const W = canvas.offsetWidth;
     const H = canvas.offsetHeight;
+    const ct = getCanvasTheme();
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = getCanvasBg();
+    ctx.fillStyle = ct.bg;
     ctx.fillRect(0, 0, W, H);
 
     const P0: Pt = { x: 60, y: H * 0.75 };
@@ -745,7 +869,7 @@ function BezierJourney() {
     const P2: Pt = { x: p2.x * W, y: p2.y * H };
 
     ctx.setLineDash([4, 6]);
-    ctx.strokeStyle = "rgba(137,83,209,0.25)";
+    ctx.strokeStyle = "rgba(137,83,209,0.28)";
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(P0.x, P0.y); ctx.lineTo(P1.x, P1.y); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(P3.x, P3.y); ctx.lineTo(P2.x, P2.y); ctx.stroke();
@@ -754,28 +878,40 @@ function BezierJourney() {
     ctx.beginPath();
     ctx.moveTo(P0.x, P0.y);
     ctx.bezierCurveTo(P1.x, P1.y, P2.x, P2.y, P3.x, P3.y);
-    ctx.strokeStyle = "rgba(137,83,209,0.18)";
+    ctx.strokeStyle = "rgba(137,83,209,0.22)";
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    tRef.current += 0.004;
-    if (tRef.current > 1) {
-      tRef.current = 0;
-      trailRef.current = [];
-    }
-
-    const pos = bezierPoint(tRef.current, P0, P1, P2, P3);
-    trailRef.current.push({ x: pos.x, y: pos.y });
-    if (trailRef.current.length > 120) trailRef.current.shift();
-
-    const trail = trailRef.current;
-    for (let i = 1; i < trail.length; i++) {
+    if (advance) {
+      tRef.current += 0.004;
+      if (tRef.current > 1) {
+        tRef.current = 0;
+        trailRef.current = [];
+      }
+      const pos = bezierPoint(tRef.current, P0, P1, P2, P3);
+      trailRef.current.push({ x: pos.x, y: pos.y });
+      if (trailRef.current.length > 120) trailRef.current.shift();
+    } else if (reduced) {
+      // Static full curve preview for reduced motion
       ctx.beginPath();
-      ctx.moveTo(trail[i - 1]!.x, trail[i - 1]!.y);
-      ctx.lineTo(trail[i]!.x, trail[i]!.y);
-      ctx.strokeStyle = `rgba(161,117,232,${(i / trail.length) * 0.7})`;
+      ctx.moveTo(P0.x, P0.y);
+      ctx.bezierCurveTo(P1.x, P1.y, P2.x, P2.y, P3.x, P3.y);
+      ctx.strokeStyle = PURPLE_LIGHT;
       ctx.lineWidth = 2.5;
       ctx.stroke();
+    }
+
+    const pos = bezierPoint(reduced ? 0.5 : tRef.current, P0, P1, P2, P3);
+    const trail = trailRef.current;
+    if (!reduced) {
+      for (let i = 1; i < trail.length; i++) {
+        ctx.beginPath();
+        ctx.moveTo(trail[i - 1]!.x, trail[i - 1]!.y);
+        ctx.lineTo(trail[i]!.x, trail[i]!.y);
+        ctx.strokeStyle = `rgba(161,117,232,${(i / trail.length) * 0.7})`;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
     }
 
     ctx.beginPath();
@@ -785,24 +921,24 @@ function BezierJourney() {
     ctx.fill();
     ctx.shadowBlur = 0;
 
-    const tang = bezierTangent(tRef.current, P0, P1, P2, P3);
+    const tang = bezierTangent(reduced ? 0.5 : tRef.current, P0, P1, P2, P3);
     const len = Math.sqrt(tang.x * tang.x + tang.y * tang.y) || 1;
     ctx.beginPath();
     ctx.moveTo(pos.x, pos.y);
     ctx.lineTo(pos.x + (tang.x / len) * 24, pos.y + (tang.y / len) * 24);
-    ctx.strokeStyle = "rgba(255,255,255,0.4)";
+    ctx.strokeStyle = ct.inkMuted;
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
     const drawEndpoint = (px: number, py: number, label: string) => {
       ctx.beginPath();
       ctx.arc(px, py, 8, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(137,83,209,0.3)";
+      ctx.fillStyle = "rgba(137,83,209,0.28)";
       ctx.strokeStyle = PURPLE;
       ctx.lineWidth = 2;
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.fillStyle = ct.ink;
       ctx.font = "11px system-ui";
       ctx.textAlign = "center";
       ctx.fillText(label, px, py - 14);
@@ -814,42 +950,42 @@ function BezierJourney() {
       ctx.beginPath();
       ctx.arc(px, py, 10, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(161,117,232,0.2)";
-      ctx.strokeStyle = PURPLE_LIGHT;
+      ctx.strokeStyle = ct.brand;
       ctx.lineWidth = 2;
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = PURPLE_LIGHT;
+      ctx.fillStyle = ct.brand;
       ctx.font = "bold 11px system-ui";
       ctx.textAlign = "center";
       ctx.fillText(label, px, py + 22);
     };
     drawHandle(P1.x, P1.y, "P₁ drag");
     drawHandle(P2.x, P2.y, "P₂ drag");
-
-    animRef.current = requestAnimationFrame(draw);
-  }, [p1, p2]);
+  }, [p1, p2, reduced]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = window.devicePixelRatio;
     const resize = () => {
-      canvas.width = canvas.offsetWidth * dpr;
-      canvas.height = canvas.offsetHeight * dpr;
-      const ctx = canvas.getContext("2d");
-      if (ctx) ctx.scale(dpr, dpr);
+      setupCanvasDpr(canvas);
+      drawFrame(false);
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     return () => ro.disconnect();
-  }, []);
+  }, [drawFrame]);
 
   useEffect(() => {
-    cancelAnimationFrame(animRef.current);
-    animRef.current = requestAnimationFrame(draw);
+    drawFrame(false);
+    if (reduced || !inView) return;
+    const tick = () => {
+      drawFrame(true);
+      animRef.current = requestAnimationFrame(tick);
+    };
+    animRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animRef.current);
-  }, [draw]);
+  }, [drawFrame, reduced, inView, tc.mode]);
 
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
     const canvas = canvasRef.current;
@@ -967,6 +1103,8 @@ function LawOfLargeNumbers() {
   const [p, setP] = useState(0.5);
   const [sigma, setSigma] = useState(1); // 1=low, 2=med, 3=high
   const tc = useThemeColors();
+  const reduced = usePrefersReducedMotion();
+  const inView = useCanvasInView(canvasRef);
 
   const sigmaMap: Record<number, number> = { 1: 0.05, 2: 0.15, 3: 0.3 };
   const sigmaLabels: Record<number, string> = { 1: "low", 2: "medium", 3: "high" };
@@ -981,7 +1119,7 @@ function LawOfLargeNumbers() {
     resetAnimation();
   }, [n, p, sigma, resetAnimation]);
 
-  const draw = useCallback(() => {
+  const drawFrame = useCallback((stepSamples: boolean) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -989,27 +1127,35 @@ function LawOfLargeNumbers() {
     const W = canvas.offsetWidth;
     const H = canvas.offsetHeight;
     const sigVal = sigmaMap[sigma] ?? 0.15;
+    const ct = getCanvasTheme();
 
-    // Add batch samples per frame
-    if (!doneRef.current) {
-      const batchSize = Math.max(1, Math.floor(n / 80));
-      for (let i = 0; i < batchSize; i++) {
-        if (samplesRef.current.length >= n) { doneRef.current = true; break; }
-        // Bernoulli with noise
-        const sample = (Math.random() < p ? 1 : 0) + (Math.random() - 0.5) * sigVal * 2;
-        samplesRef.current.push(sample);
-        const prev = runningMeanRef.current.length > 0 ? runningMeanRef.current[runningMeanRef.current.length - 1]! : sample;
-        const k = samplesRef.current.length;
-        runningMeanRef.current.push(prev + (sample - prev) / k);
+    const addSample = () => {
+      const sample = (Math.random() < p ? 1 : 0) + (Math.random() - 0.5) * sigVal * 2;
+      samplesRef.current.push(sample);
+      const prev = runningMeanRef.current.length > 0 ? runningMeanRef.current[runningMeanRef.current.length - 1]! : sample;
+      const k = samplesRef.current.length;
+      runningMeanRef.current.push(prev + (sample - prev) / k);
+    };
+
+    if (stepSamples && !doneRef.current) {
+      if (reduced) {
+        while (samplesRef.current.length < n) addSample();
+        doneRef.current = true;
+      } else {
+        const batchSize = Math.max(1, Math.floor(n / 80));
+        for (let i = 0; i < batchSize; i++) {
+          if (samplesRef.current.length >= n) { doneRef.current = true; break; }
+          addSample();
+        }
       }
     }
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = getCanvasBg();
+    ctx.fillStyle = ct.bg;
     ctx.fillRect(0, 0, W, H);
 
     // Grid
-    ctx.strokeStyle = getGridColor();
+    ctx.strokeStyle = ct.grid;
     ctx.lineWidth = 1;
     for (let y = 0; y <= H; y += 40) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
@@ -1022,13 +1168,11 @@ function LawOfLargeNumbers() {
     const drawW = W - padL - padR;
     const drawH = H - padT - padB;
 
-    // Map value [0,1] range to canvas Y
     const toY = (v: number) => padT + drawH - (Math.max(0, Math.min(1, v)) * drawH);
     const toX = (i: number, total: number) => padL + (i / Math.max(1, total - 1)) * drawW;
 
     // Y-axis labels
-    const dark = isDarkMode();
-    ctx.fillStyle = dark ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.35)";
+    ctx.fillStyle = ct.inkMuted;
     ctx.font = "10px system-ui";
     ctx.textAlign = "right";
     ctx.fillText("1.0", padL - 4, padT + 4);
@@ -1038,7 +1182,7 @@ function LawOfLargeNumbers() {
     // True mean reference line (dashed)
     const refY = toY(p);
     ctx.setLineDash([6, 6]);
-    ctx.strokeStyle = dark ? "rgba(255,255,255,0.18)" : "rgba(0,0,0,0.18)";
+    ctx.strokeStyle = ct.dashed;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(padL, refY);
@@ -1047,7 +1191,7 @@ function LawOfLargeNumbers() {
     ctx.setLineDash([]);
 
     // Label for true mean
-    ctx.fillStyle = dark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.45)";
+    ctx.fillStyle = ct.ink;
     ctx.font = "10px system-ui";
     ctx.textAlign = "left";
     ctx.fillText(`μ=${p.toFixed(2)}`, W - padR - 52, refY - 4);
@@ -1084,7 +1228,6 @@ function LawOfLargeNumbers() {
       ctx.stroke();
       ctx.shadowBlur = 0;
 
-      // Endpoint dot
       const lastX = toX(means.length - 1, n);
       const lastY = toY(means[means.length - 1]!);
       ctx.beginPath();
@@ -1095,45 +1238,48 @@ function LawOfLargeNumbers() {
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Current mean label
-      ctx.fillStyle = PURPLE_LIGHT;
+      ctx.fillStyle = ct.brand;
       ctx.font = "bold 10px system-ui";
       ctx.textAlign = "left";
       ctx.fillText(`X̄=${(means[means.length - 1]!).toFixed(3)}`, Math.min(lastX + 8, W - 80), lastY - 4);
     }
 
-    // n progress label
-    ctx.fillStyle = dark ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.25)";
+    ctx.fillStyle = ct.inkMuted;
     ctx.font = "10px system-ui";
     ctx.textAlign = "center";
     ctx.fillText(`n = ${dots.length}`, padL + drawW / 2, H - 4);
-
-    if (!doneRef.current) {
-      animRef.current = requestAnimationFrame(draw);
-    }
-  }, [n, p, sigma]);
+  }, [n, p, sigma, reduced]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = window.devicePixelRatio;
     const resize = () => {
-      canvas.width = canvas.offsetWidth * dpr;
-      canvas.height = canvas.offsetHeight * dpr;
-      const ctx = canvas.getContext("2d");
-      if (ctx) ctx.scale(dpr, dpr);
+      setupCanvasDpr(canvas);
+      drawFrame(false);
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     return () => ro.disconnect();
-  }, []);
+  }, [drawFrame]);
 
   useEffect(() => {
     cancelAnimationFrame(animRef.current);
-    animRef.current = requestAnimationFrame(draw);
+    if (reduced) {
+      drawFrame(true);
+      return;
+    }
+    drawFrame(false);
+    if (!inView || doneRef.current) return;
+    const tick = () => {
+      drawFrame(true);
+      if (!doneRef.current) {
+        animRef.current = requestAnimationFrame(tick);
+      }
+    };
+    animRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animRef.current);
-  }, [draw]);
+  }, [drawFrame, reduced, inView, tc.mode]);
 
   return (
     <div className="experiment-card">
@@ -1215,6 +1361,8 @@ function FractalEcho() {
   const [scale, setScale] = useState(0.68);
   const [jitter, setJitter] = useState(0.3);
   const tc = useThemeColors();
+  const reduced = usePrefersReducedMotion();
+  const inView = useCanvasInView(canvasRef);
 
   // Seeded pseudo-random for stable jitter
   const seededRand = (seed: number): number => {
@@ -1297,8 +1445,10 @@ function FractalEcho() {
     drawBranch(ctx, startX, startY, trunkLength, -Math.PI / 2, depth, 42, depth, dark);
   }, [depth, drawBranch]);
 
-  // Wind effect: gentle angle oscillation
+  // Wind effect: gentle angle oscillation (pauses offscreen or reduced motion)
   useEffect(() => {
+    render();
+    if (reduced || !inView) return;
     const tick = (now: number) => {
       windTimerRef.current += 1;
       if (windTimerRef.current > 180) {
@@ -1308,7 +1458,7 @@ function FractalEcho() {
       windRef.current += (windTargetRef.current - windRef.current) * 0.008;
 
       const elapsed = now - lastRenderRef.current;
-      if (elapsed > 100) { // ~10fps for wind updates
+      if (elapsed > 100) {
         lastRenderRef.current = now;
         render();
       }
@@ -1317,17 +1467,13 @@ function FractalEcho() {
     };
     animRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animRef.current);
-  }, [render]);
+  }, [render, reduced, inView, tc.mode]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = window.devicePixelRatio;
     const resize = () => {
-      canvas.width = canvas.offsetWidth * dpr;
-      canvas.height = canvas.offsetHeight * dpr;
-      const ctx = canvas.getContext("2d");
-      if (ctx) ctx.scale(dpr, dpr);
+      setupCanvasDpr(canvas);
       render();
     };
     resize();
@@ -1421,10 +1567,12 @@ function FourierDecomposition() {
   const [decay, setDecay] = useState(0.6);
   const [showComponents, setShowComponents] = useState(true);
   const tc = useThemeColors();
+  const reduced = usePrefersReducedMotion();
+  const inView = useCanvasInView(canvasRef);
 
   const COMPONENT_COLORS = ["#c9a3ff", "#a175e8", "#8953d1", "#7040b8", "#5c30a0", "#4a2288", "#3a1870"] as const;
 
-  const draw = useCallback(() => {
+  const drawFrame = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -1432,13 +1580,14 @@ function FourierDecomposition() {
     const W = canvas.offsetWidth;
     const H = canvas.offsetHeight;
     const dark = isDarkMode();
+    const ct = getCanvasTheme();
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = getCanvasBg();
+    ctx.fillStyle = ct.bg;
     ctx.fillRect(0, 0, W, H);
 
     // Grid
-    ctx.strokeStyle = getGridColor();
+    ctx.strokeStyle = ct.grid;
     ctx.lineWidth = 1;
     for (let y = 0; y <= H; y += 40) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
@@ -1452,7 +1601,6 @@ function FourierDecomposition() {
     const amp = (H - padT - padB) * 0.38;
     const t = tRef.current;
 
-    // Draw component waves (underneath)
     if (showComponents) {
       for (let h = 1; h <= harmonics; h++) {
         const freq = h * base;
@@ -1472,7 +1620,6 @@ function FourierDecomposition() {
       }
     }
 
-    // Composite wave (main signal)
     ctx.beginPath();
     for (let x = 0; x < W; x++) {
       let y = 0;
@@ -1496,9 +1643,8 @@ function FourierDecomposition() {
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    // Center baseline
     ctx.setLineDash([4, 8]);
-    ctx.strokeStyle = dark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)";
+    ctx.strokeStyle = ct.dashed;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, cy);
@@ -1506,37 +1652,36 @@ function FourierDecomposition() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Harmonics label
-    ctx.fillStyle = dark ? "rgba(255,255,255,0.25)" : "rgba(0,0,0,0.25)";
+    ctx.fillStyle = ct.inkMuted;
     ctx.font = "10px system-ui";
     ctx.textAlign = "right";
     ctx.fillText(`n=${harmonics} harmonics · base=${base}`, W - 12, padT + 12);
-
-    tRef.current += 0.025;
-    animRef.current = requestAnimationFrame(draw);
   }, [base, harmonics, decay, showComponents]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = window.devicePixelRatio;
     const resize = () => {
-      canvas.width = canvas.offsetWidth * dpr;
-      canvas.height = canvas.offsetHeight * dpr;
-      const ctx = canvas.getContext("2d");
-      if (ctx) ctx.scale(dpr, dpr);
+      setupCanvasDpr(canvas);
+      drawFrame();
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     return () => ro.disconnect();
-  }, []);
+  }, [drawFrame]);
 
   useEffect(() => {
-    cancelAnimationFrame(animRef.current);
-    animRef.current = requestAnimationFrame(draw);
+    drawFrame();
+    if (reduced || !inView) return;
+    const tick = () => {
+      tRef.current += 0.025;
+      drawFrame();
+      animRef.current = requestAnimationFrame(tick);
+    };
+    animRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animRef.current);
-  }, [draw]);
+  }, [drawFrame, reduced, inView, tc.mode]);
 
   return (
     <div className="experiment-card">

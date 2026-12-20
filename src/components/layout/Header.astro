@@ -1,64 +1,74 @@
 ---
-import ThemeToggle from "../ThemeToggle.astro";
+import { menuLinks, socialLinks } from "@/site.config";
 import LanguageToggle from "../LanguageToggle.astro";
 import Search from "../Search.astro";
+import ThemeToggle from "../ThemeToggle.astro";
 
 const { pathname } = Astro.url;
 const isHome = pathname === "/" || pathname === "/index.html";
-const TWITTER_URL = "https://twitter.com/rexliu";
-const GITHUB_URL = "https://github.com/rexliu1912-star";
-const TELEGRAM_URL = "https://t.me/rexlab2026";
+
+function isActive(linkPath: string): boolean {
+	if (linkPath === "/posts/") return pathname.startsWith("/posts") || pathname.startsWith("/tags");
+	if (linkPath === "/lab/") return pathname.startsWith("/lab");
+	if (linkPath === "/os/") return pathname.startsWith("/os");
+	return pathname === linkPath;
+}
 ---
 
-<header class="sticky top-0 z-50 mb-16 flex items-center justify-between pt-2 pb-2 transition-all duration-200" id="main-header" style="background: var(--color-global-bg);">
-	<nav class="flex items-center gap-6 font-serif text-sm text-black dark:text-white">
+<header
+	class="sticky top-0 z-50 mb-14 flex items-center justify-between gap-2 pt-2 pb-2 transition-colors duration-200 sm:mb-16"
+	id="main-header"
+	style="background: var(--color-global-bg);"
+>
+	<nav
+		aria-label="Primary"
+		class="flex min-w-0 items-center gap-4 font-serif text-sm text-black sm:gap-6 dark:text-white"
+	>
 		{
-			isHome ? (
-				<a
-					href="/posts/"
-					class="transition-colors hover:text-[#8953d1] hover:underline hover:decoration-[#8953d1] hover:decoration-1 hover:underline-offset-4 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
-				>
-					Archive
-				</a>
-			) : (
+			!isHome && (
 				<a
 					href="/"
-					class="transition-colors hover:text-[#8953d1] hover:underline hover:decoration-[#8953d1] hover:decoration-1 hover:underline-offset-4 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
+					class="shrink-0 transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-[var(--color-brand,#8953d1)] hover:decoration-1 hover:underline-offset-4 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
 				>
-					Home
+					<span class="lang-en">Home</span>
+					<span class="lang-zh">首页</span>
 				</a>
 			)
 		}
 
-		<a
-			href="/lab/"
-			class="transition-colors hover:text-[#8953d1] hover:underline hover:decoration-[#8953d1] hover:decoration-1 hover:underline-offset-4 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
-		>
-			Lab
-		</a>
-
-		<a
-			href="/os/"
-			class="transition-colors hover:text-[#8953d1] hover:underline hover:decoration-[#8953d1] hover:decoration-1 hover:underline-offset-4 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
-		>
-			OS
-		</a>
-
+		{
+			menuLinks.map((link) => {
+				const active = isActive(link.path);
+				return (
+					<a
+						href={link.path}
+						aria-current={active ? "page" : undefined}
+						class:list={[
+							"shrink-0 transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-[var(--color-brand,#8953d1)] hover:decoration-1 hover:underline-offset-4 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]",
+							active && "font-semibold text-[var(--color-brand,#8953d1)] underline decoration-[var(--color-brand,#8953d1)]/60 underline-offset-4 dark:text-[#a175e8] dark:decoration-[#a175e8]/60",
+						]}
+					>
+						<span class="lang-en">{link.title}</span>
+						<span class="lang-zh">{link.titleZh}</span>
+					</a>
+				);
+			})
+		}
 	</nav>
 
-	<div class="flex items-center gap-1">
-		<!-- Twitter/X icon -->
+	<div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
+		<!-- X (always visible) -->
 		<a
-			href={TWITTER_URL}
+			href={socialLinks.twitter}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
-			title="Twitter / X"
-			aria-label="Twitter / X"
+			class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]"
+			title="X (@rexliu)"
+			aria-label="X (@rexliu)"
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+				class="absolute start-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2"
 				fill="currentColor"
 				viewBox="0 0 24 24"
 				xmlns="http://www.w3.org/2000/svg"
@@ -67,18 +77,18 @@ const TELEGRAM_URL = "https://t.me/rexlab2026";
 			</svg>
 		</a>
 
-		<!-- GitHub icon -->
+		<!-- GitHub (desktop only to prevent 390px overflow; also linked in Footer) -->
 		<a
-			href={GITHUB_URL}
+			href={socialLinks.github}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
+			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] sm:block dark:hover:text-[#a175e8]"
 			title="GitHub"
 			aria-label="GitHub"
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+				class="absolute start-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2"
 				fill="currentColor"
 				viewBox="0 0 24 24"
 				xmlns="http://www.w3.org/2000/svg"
@@ -87,18 +97,18 @@ const TELEGRAM_URL = "https://t.me/rexlab2026";
 			</svg>
 		</a>
 
-		<!-- Telegram -->
+		<!-- Telegram (desktop only to prevent 390px overflow; also linked in Footer) -->
 		<a
-			href={TELEGRAM_URL}
+			href={socialLinks.telegram}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
+			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] sm:block dark:hover:text-[#a175e8]"
 			title="Telegram"
 			aria-label="Telegram"
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+				class="absolute start-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2"
 				fill="none"
 				stroke="currentColor"
 				stroke-width="1.5"
@@ -112,16 +122,16 @@ const TELEGRAM_URL = "https://t.me/rexlab2026";
 			</svg>
 		</a>
 
-		<!-- RSS -->
+		<!-- RSS (desktop only to prevent 390px overflow; also linked in Footer) -->
 		<a
-			href="/rss.xml"
-			class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
+			href={socialLinks.rss}
+			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] sm:block dark:hover:text-[#a175e8]"
 			title="Subscribe to RSS Feed"
 			aria-label="Subscribe to RSS Feed"
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+				class="absolute start-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2"
 				fill="none"
 				stroke="currentColor"
 				stroke-width="1.5"
@@ -141,30 +151,50 @@ const TELEGRAM_URL = "https://t.me/rexlab2026";
 </header>
 
 <script>
+	let headerAbort: AbortController | null = null;
+
 	function initHeader() {
+		if (headerAbort) {
+			headerAbort.abort();
+		}
+		headerAbort = new AbortController();
+		const { signal } = headerAbort;
+
 		const header = document.getElementById("main-header") as HTMLElement | null;
 		if (!header) return;
-		const gradDark = "radial-gradient(circle at top left, rgba(137,83,209,0.14), transparent 26%), radial-gradient(circle at 80% 10%, rgba(59,130,246,0.09), transparent 24%)";
-		const gradLight = "radial-gradient(ellipse 80% 100% at 20% 0%, rgba(245,188,71,0.12), transparent 50%), radial-gradient(ellipse 60% 80% at 80% 20%, rgba(255,240,200,0.08), transparent 40%)";
+
+		const gradDark =
+			"radial-gradient(ellipse 70% 100% at 15% 0%, rgba(161,117,232,0.12), transparent 45%)";
+		const gradLight =
+			"radial-gradient(ellipse 80% 100% at 20% 0%, rgba(245,188,71,0.10), transparent 50%), radial-gradient(ellipse 60% 80% at 80% 20%, rgba(255,240,200,0.08), transparent 40%)";
+
 		const onScroll = () => {
 			const isDark = document.documentElement.getAttribute("data-theme") !== "light";
 			const grad = isDark ? gradDark : gradLight;
 			if (window.scrollY > 8) {
-				header.style.backdropFilter = "blur(12px)";
-				(header.style as CSSStyleDeclaration & { webkitBackdropFilter: string }).webkitBackdropFilter = "blur(12px)";
-				header.style.background = `color-mix(in srgb, var(--color-global-bg) 85%, transparent), ${grad}`;
-				header.style.borderBottom = "1px solid color-mix(in srgb, currentColor 8%, transparent)";
-				header.style.boxShadow = "0 1px 12px rgba(0,0,0,0.06)";
+				header.style.backdropFilter = "blur(14px)";
+				(header.style as CSSStyleDeclaration & { webkitBackdropFilter: string }).webkitBackdropFilter =
+					"blur(14px)";
+				header.style.backgroundColor = "color-mix(in srgb, var(--color-global-bg) 93%, transparent)";
+				header.style.backgroundImage = grad;
+				header.style.borderBottom =
+					"1px solid var(--color-border-subtle, color-mix(in srgb, currentColor 8%, transparent))";
+				header.style.boxShadow = "0 1px 12px rgba(0,0,0,0.05)";
 			} else {
 				header.style.backdropFilter = "";
-				(header.style as CSSStyleDeclaration & { webkitBackdropFilter: string }).webkitBackdropFilter = "";
-				header.style.background = `var(--color-global-bg), ${grad}`;
+				(header.style as CSSStyleDeclaration & { webkitBackdropFilter: string }).webkitBackdropFilter =
+					"";
+				header.style.backgroundColor = "";
+				header.style.backgroundImage = "";
 				header.style.borderBottom = "none";
 				header.style.boxShadow = "none";
 			}
 		};
-		window.addEventListener("scroll", onScroll, { passive: true });
+
+		window.addEventListener("scroll", onScroll, { passive: true, signal });
+		document.addEventListener("theme-change", onScroll, { signal });
 		onScroll();
 	}
+
 	document.addEventListener("astro:page-load", initHeader);
 </script>

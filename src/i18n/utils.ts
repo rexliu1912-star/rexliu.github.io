@@ -36,3 +36,11 @@ export function hasBilingual(
 	const otherKey = lang === "en" ? `${field}_zh` : `${field}_en`;
 	return !!data[otherKey];
 }
+
+/** Detect primary display language of a post based on title & body CJK ratio (zero frontmatter edits required) */
+export function detectPostLang(title: string, body = ""): Lang {
+	if (/[\u4e00-\u9fff]/.test(title)) return "zh";
+	const cjkCount = (body.match(/[\u4e00-\u9fff]/g) || []).length;
+	const wordCount = (body.match(/[A-Za-z]{2,}/g) || []).length;
+	return cjkCount > 80 && cjkCount > wordCount * 0.4 ? "zh" : "en";
+}

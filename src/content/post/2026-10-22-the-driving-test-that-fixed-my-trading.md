@@ -4,7 +4,7 @@ description: "What learning to drive taught me about trading: fixed marks and fa
 publishDate: "2026-10-22"
 tags: ["Investment", "Trading", "Life"]
 coverImage:
-  src: "/images/posts/2026-10-22-the-driving-test-that-fixed-my-trading-cover.png"
+  src: "/images/posts/2026-10-22-the-driving-test-that-fixed-my-trading-cover.webp"
   alt: "Pixel art isometric parking lot where a yellow guide line turns into a rising price chart"
 pinned: false
 ---

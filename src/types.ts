@@ -25,14 +25,34 @@ export interface FaqItem {
 	answer: string;
 }
 
+export interface BreadcrumbItem {
+	name: string;
+	url: string;
+}
+
 export interface SiteMeta {
 	articleDate?: string | undefined;
+	updatedDate?: string | undefined;
 	description?: string;
 	ogImage?: string | undefined;
 	ogImageAlt?: string | undefined;
 	title: string;
 	/** When set, BaseHead emits FAQPage JSON-LD for this page only. */
 	faq?: FaqItem[] | undefined;
+	/** Optional language tag for BlogPosting/og:locale (e.g. "en" | "zh-CN"). */
+	inLanguage?: string | undefined;
+	/** Optional article word count for BlogPosting JSON-LD. */
+	wordCount?: number | undefined;
+	/** Optional ISO 8601 duration (e.g. "PT5M") for BlogPosting JSON-LD. */
+	timeRequired?: string | undefined;
+	/** Optional article tags for keywords / article:tag. */
+	keywords?: string[] | undefined;
+	/** Optional primary article section (e.g. first tag or "Essays"). */
+	articleSection?: string | undefined;
+	/** Optional breadcrumb trail for BreadcrumbList JSON-LD. */
+	breadcrumbs?: BreadcrumbItem[] | undefined;
+	/** Emit noindex, nofollow when explicitly true. */
+	noindex?: boolean | undefined;
 }
 
 /** Webmentions */
