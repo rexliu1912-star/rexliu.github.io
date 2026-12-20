@@ -116,7 +116,7 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 			<a
 				href="/posts/"
 				data-safe-back
-				class="group inline-flex items-center gap-1 font-serif text-sm text-[var(--color-muted,#666)] transition-colors hover:text-[var(--color-brand,#8953d1)]"
+				class="group inline-flex items-center gap-1 font-serif text-sm text-gray-400 transition-colors hover:text-[var(--color-brand,#8953d1)]"
 			>
 				<svg
 					aria-hidden="true"
@@ -133,8 +133,8 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 				>
 					<polyline points="15 18 9 12 15 6"></polyline>
 				</svg>
-				<span class="lang-en">Back to Archive</span>
-				<span class="lang-zh">返回归档</span>
+				<span class="lang-en">Back</span>
+				<span class="lang-zh">返回</span>
 			</a>
 		</div>
 
@@ -155,7 +155,7 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 				)
 			}
 
-			<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 font-serif text-sm text-[var(--color-muted,#666)]">
+			<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 font-serif text-sm text-gray-400">
 				<time datetime={articleDate}>{displayDate}</time>
 				<span aria-hidden="true">·</span>
 				<span>{isZhPost ? `约 ${readingMinutes} 分钟` : `${readingMinutes} min read`}</span>
@@ -228,7 +228,7 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 					<button
 						id="share-btn"
 						type="button"
-						class="inline-flex items-center gap-1 text-[var(--color-muted,#666)] transition-colors hover:text-[var(--color-brand,#8953d1)]"
+						class="inline-flex items-center gap-1 text-gray-400 transition-colors hover:text-[var(--color-brand,#8953d1)]"
 						title="Copy link"
 						aria-label="Copy article link"
 					>
@@ -252,7 +252,7 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 						href={shareOnXUrl}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="inline-flex items-center text-[var(--color-muted,#666)] transition-colors hover:text-[var(--color-brand,#8953d1)]"
+						class="inline-flex items-center text-gray-400 transition-colors hover:text-[var(--color-brand,#8953d1)]"
 						title="Share on X"
 						aria-label="Share this article on X"
 					>
@@ -279,7 +279,7 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 				<button
 					type="button"
 					data-view-option="toggle"
-					class="ml-auto flex items-center gap-1 text-[var(--color-muted,#666)] transition-colors hover:text-[var(--color-brand,#8953d1)]"
+					class="ml-auto flex items-center gap-1 text-gray-400 transition-colors hover:text-[var(--color-brand,#8953d1)]"
 					title="Switch to magazine view"
 				>
 					<svg
@@ -301,7 +301,7 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 				</button>
 			</div>
 
-			<hr class="my-8 border-dashed border-[var(--color-border-subtle,#e5e7eb)]" />
+			<hr class="my-8 border-dashed border-gray-200 dark:border-gray-700" />
 
 			{citableSummary && <CitableSummary summary={citableSummary} faq={faq} />}
 
@@ -352,52 +352,12 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 				</div>
 			</div>
 
-			{/* Quiet editorial follow / share strip */}
-			<aside
-				aria-label="Follow and share"
-				class="mt-10 flex flex-col gap-3 rounded-lg border border-dashed border-[var(--color-border-subtle,#d6cfc2)] bg-[var(--color-surface,#fffaef)] px-5 py-4 font-serif text-sm sm:flex-row sm:items-center sm:justify-between"
-			>
-				<p class="leading-relaxed text-[var(--color-muted,#5a554c)]">
-					<span class="lang-en">
-						Field notes on investing, AI, and sovereign living — no spam, no funnel.
-					</span>
-					<span class="lang-zh">
-						记录投资、AI 与主权生活的真实笔记——无广告，无套路。
-					</span>
-				</p>
-				<div class="flex shrink-0 flex-wrap items-center gap-4 text-xs font-medium">
-					<a
-						href={shareOnXUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="text-[var(--color-brand,#8953d1)] underline decoration-dotted underline-offset-4 transition-colors hover:opacity-80"
-					>
-						<span class="lang-en">Share on X</span>
-						<span class="lang-zh">分享到 X</span>
-					</a>
-					<a
-						href="https://x.com/rexliu"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="text-[var(--color-global-text,#222)] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
-					>
-						@rexliu
-					</a>
-					<a
-						href="/rss.xml"
-						class="text-[var(--color-global-text,#222)] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
-					>
-						RSS
-					</a>
-				</div>
-			</aside>
-
 			{/* Chronological Prev / Next post navigation */}
 			{
 				(newerPost || olderPost) && (
 					<nav
 						aria-label="Post navigation"
-						class="mt-8 grid gap-4 border-t border-dashed border-[var(--color-border-subtle,#e5e7eb)] pt-6 font-serif sm:grid-cols-2"
+						class="mt-12 grid gap-4 border-t border-black/8 pt-6 font-serif dark:border-white/10 sm:grid-cols-2"
 					>
 						<div class="flex flex-col">
 							{olderPost && (
@@ -405,11 +365,11 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 									href={`/posts/${olderPost.id}/`}
 									class="group flex flex-col gap-1 no-underline"
 								>
-									<span class="text-xs tracking-wider text-[var(--color-muted,#666)] uppercase">
+									<span class="text-xs text-gray-400">
 										<span class="lang-en">← Previous</span>
 										<span class="lang-zh">← 上一篇</span>
 									</span>
-									<span class="text-sm font-medium text-[var(--color-global-text,#1a1a1a)] transition-colors group-hover:text-[var(--color-brand,#8953d1)]">
+									<span class="font-serif text-sm font-medium text-[var(--color-global-text,#1a1a1a)] transition-colors group-hover:text-[var(--color-brand,#8953d1)]">
 										{olderPost.data.title}
 									</span>
 								</a>
@@ -421,11 +381,11 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 									href={`/posts/${newerPost.id}/`}
 									class="group flex flex-col gap-1 no-underline"
 								>
-									<span class="text-xs tracking-wider text-[var(--color-muted,#666)] uppercase">
+									<span class="text-xs text-gray-400">
 										<span class="lang-en">Next →</span>
 										<span class="lang-zh">下一篇 →</span>
 									</span>
-									<span class="text-sm font-medium text-[var(--color-global-text,#1a1a1a)] transition-colors group-hover:text-[var(--color-brand,#8953d1)]">
+									<span class="font-serif text-sm font-medium text-[var(--color-global-text,#1a1a1a)] transition-colors group-hover:text-[var(--color-brand,#8953d1)]">
 										{newerPost.data.title}
 									</span>
 								</a>

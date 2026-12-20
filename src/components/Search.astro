@@ -4,77 +4,63 @@
 import "@/styles/blocks/search.css";
 
 const quickLinks = [
-	{ href: "/posts/", en: "Archive", zh: "文章归档", metaEn: "All essays", metaZh: "全部文章" },
-	{ href: "/lab/", en: "Lab", zh: "Lab", metaEn: "Tools & build log", metaZh: "工具与造物日志" },
-	{ href: "/os/", en: "OS", zh: "OS", metaEn: "How I think", metaZh: "思考框架" },
-	{ href: "/library/", en: "Library", zh: "书影音", metaEn: "Books & films", metaZh: "阅读与观影" },
-	{ href: "/portfolio/", en: "Portfolio", zh: "持仓", metaEn: "Thesis & regime", metaZh: "逻辑与宏观温度" },
-	{ href: "/travel/", en: "Travel", zh: "旅途", metaEn: "Nomad atlas", metaZh: "游牧地图" },
-	{ href: "/x-growth/", en: "X Growth", zh: "X 增长", metaEn: "Public metrics", metaZh: "公开数据" },
-	{ href: "/tags/", en: "Tags", zh: "标签", metaEn: "All topics", metaZh: "全部主题" },
+	{ href: "/posts/", en: "Archive", zh: "文章" },
+	{ href: "/lab/", en: "Lab", zh: "Lab" },
+	{ href: "/os/", en: "OS", zh: "OS" },
+	{ href: "/portfolio/", en: "Portfolio", zh: "持仓" },
+	{ href: "/library/", en: "Library", zh: "书影音" },
+	{ href: "/travel/", en: "Travel", zh: "旅途" },
 ];
 ---
 
 <site-search class="ms-auto" id="search">
 	<button
 		type="button"
-		class="relative inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]"
+		class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]"
 		aria-keyshortcuts="Control+K Meta+K /"
 		data-open-modal
 		disabled
-		title="Search (⌘K or /)"
-		aria-label="Search (⌘K or /)"
+		title="Search"
+		aria-label="Search"
 	>
 		<svg
 			aria-hidden="true"
-			class="h-[18px] w-[18px] shrink-0"
+			class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
 			fill="none"
-			height="18"
+			height="20"
 			stroke="currentColor"
 			stroke-linecap="round"
 			stroke-linejoin="round"
 			stroke-width="1.5"
 			viewBox="0 0 24 24"
-			width="18"
+			width="20"
 			xmlns="http://www.w3.org/2000/svg"
 		>
 			<path d="M0 0h24v24H0z" stroke="none"></path>
 			<path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6"></path>
 		</svg>
-		<kbd
-			aria-hidden="true"
-			class="hidden rounded border border-[var(--color-border-subtle,rgba(0,0,0,0.12))] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--color-muted,#5f5a52)] sm:inline-block dark:border-white/15"
-		>
-			⌘K
-		</kbd>
 		<span class="sr-only">Open Search</span>
 	</button>
 	<dialog
 		aria-label="Search site"
-		class="bg-global-bg h-full max-h-full w-full max-w-full border border-[var(--color-border-subtle,rgba(0,0,0,0.12))] shadow-sm backdrop:backdrop-blur-sm open:flex sm:mx-auto sm:mt-16 sm:mb-auto sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md dark:border-white/12"
+		class="bg-global-bg h-full max-h-full w-full max-w-full border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] shadow-sm backdrop:backdrop-blur-sm open:flex sm:mx-auto sm:mt-16 sm:mb-auto sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md dark:border-white/10"
 	>
-		<div class="dialog-frame flex grow flex-col gap-4 overflow-y-auto p-6 pt-10 sm:pt-6">
-			<div class="flex items-center justify-between gap-2">
-				<span class="font-serif text-xs tracking-widest text-[var(--color-muted,#5f5a52)] uppercase">
-					<span class="lang-en">Search · ⌘K or /</span>
-					<span class="lang-zh">搜索 · ⌘K 或 /</span>
-				</span>
-				<button
-					type="button"
-					class="cursor-pointer rounded-md px-2 py-1 font-serif text-sm text-[var(--color-muted,#5f5a52)] transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]"
-					data-close-modal
-				>
-					<span class="lang-en">Close</span>
-					<span class="lang-zh">关闭</span>
-				</button>
-			</div>
+		<div class="dialog-frame flex grow flex-col gap-4 overflow-y-auto p-6 pt-12 sm:pt-6">
+			<button
+				type="button"
+				class="ms-auto cursor-pointer rounded-md px-2 py-1 font-serif text-sm text-gray-400 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:text-gray-500 dark:hover:text-[#a175e8]"
+				data-close-modal
+			>
+				<span class="lang-en">Close</span>
+				<span class="lang-zh">关闭</span>
+			</button>
 
 			{
 				import.meta.env.DEV ? (
-					<div class="mx-auto py-4 text-center font-serif text-sm text-[var(--color-muted,#5f5a52)]">
+					<div class="mx-auto py-4 text-center font-serif text-sm text-gray-400">
 						<p>
-							Search index is built in production builds. <br />
-							Use Quick Jump below or run <code>pnpm build &amp;&amp; pnpm preview</code>.
+							Search is only available in production builds. <br />
+							Try building and previewing the site to test it out locally.
 						</p>
 					</div>
 				) : (
@@ -84,37 +70,27 @@ const quickLinks = [
 				)
 			}
 
-			<div
+			<nav
 				data-quick-jump
-				class="border-t border-[var(--color-border-subtle,rgba(0,0,0,0.08))] pt-4 dark:border-white/10"
+				aria-label="Quick jump"
+				class="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[var(--color-border-subtle,rgba(0,0,0,0.08))] pt-4 font-serif text-sm text-gray-400 dark:border-white/10"
 			>
-				<p class="mb-3 font-serif text-[11px] font-bold tracking-widest text-[var(--color-muted,#5f5a52)] uppercase">
-					<span class="lang-en">Quick Jump</span>
-					<span class="lang-zh">快速跳转</span>
-				</p>
-				<ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-					{
-						quickLinks.map((item) => (
-							<li>
-								<a
-									href={item.href}
-									data-quick-jump-link
-									class="group flex flex-col rounded-md border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] px-3 py-2 font-serif transition-colors hover:border-[var(--color-brand,#8953d1)]/50 hover:bg-[var(--color-brand,#8953d1)]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:border-white/10"
-								>
-									<span class="text-sm font-medium text-black group-hover:text-[var(--color-brand,#8953d1)] dark:text-white dark:group-hover:text-[#a175e8]">
-										<span class="lang-en">{item.en}</span>
-										<span class="lang-zh">{item.zh}</span>
-									</span>
-									<span class="text-[11px] text-[var(--color-muted,#5f5a52)]">
-										<span class="lang-en">{item.metaEn}</span>
-										<span class="lang-zh">{item.metaZh}</span>
-									</span>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</div>
+				{
+					quickLinks.map((item, idx) => (
+						<>
+							{idx > 0 && <span aria-hidden="true" class="opacity-40">·</span>}
+							<a
+								href={item.href}
+								data-quick-jump-link
+								class="transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:hover:text-[#a175e8]"
+							>
+								<span class="lang-en">{item.en}</span>
+								<span class="lang-zh">{item.zh}</span>
+							</a>
+						</>
+					))
+				}
+			</nav>
 		</div>
 	</dialog>
 </site-search>
