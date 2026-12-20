@@ -22,13 +22,20 @@ function isActive(linkPath: string): boolean {
 >
 	<nav
 		aria-label="Primary"
-		class="flex min-w-0 items-center gap-5 font-serif text-sm text-black sm:gap-6 dark:text-white"
+		data-primary-nav
+		class="relative flex min-w-0 items-center gap-5 font-serif text-sm text-black sm:gap-6 dark:text-white"
 	>
+		<span
+			data-nav-pill
+			aria-hidden="true"
+			class="pointer-events-none absolute top-1/2 left-0 -z-10 h-7 rounded-md bg-black/[0.045] opacity-0 motion-reduce:hidden dark:bg-white/[0.07]"
+			style="transform: translate3d(0, -50%, 0); transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;"
+		></span>
 		{
 			!isHome && (
 				<a
 					href="/"
-					class="shrink-0 transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-[var(--color-brand,#8953d1)] hover:decoration-1 hover:underline-offset-4 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
+					class="relative shrink-0 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]"
 				>
 					<span class="lang-en">Home</span>
 					<span class="lang-zh">首页</span>
@@ -44,7 +51,7 @@ function isActive(linkPath: string): boolean {
 						href={link.path}
 						aria-current={active ? "page" : undefined}
 						class:list={[
-							"shrink-0 transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-[var(--color-brand,#8953d1)] hover:decoration-1 hover:underline-offset-4 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]",
+							"relative shrink-0 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]",
 							active && "text-[var(--color-brand,#8953d1)] dark:text-[#a175e8]",
 						]}
 					>
@@ -62,7 +69,7 @@ function isActive(linkPath: string): boolean {
 			href={socialLinks.twitter}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]"
+			class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-[color,transform] duration-150 hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] dark:hover:text-[#a175e8]"
 			title="X (@rexliu)"
 			aria-label="X (@rexliu)"
 		>
@@ -82,7 +89,7 @@ function isActive(linkPath: string): boolean {
 			href={socialLinks.github}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] sm:block dark:hover:text-[#a175e8]"
+			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-[color,transform] duration-150 hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] sm:block dark:hover:text-[#a175e8]"
 			title="GitHub"
 			aria-label="GitHub"
 		>
@@ -102,7 +109,7 @@ function isActive(linkPath: string): boolean {
 			href={socialLinks.telegram}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] sm:block dark:hover:text-[#a175e8]"
+			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-[color,transform] duration-150 hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] sm:block dark:hover:text-[#a175e8]"
 			title="Telegram"
 			aria-label="Telegram"
 		>
@@ -125,7 +132,7 @@ function isActive(linkPath: string): boolean {
 		<!-- RSS (desktop only to prevent 390px overflow) -->
 		<a
 			href={socialLinks.rss}
-			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] sm:block dark:hover:text-[#a175e8]"
+			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-[color,transform] duration-150 hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] sm:block dark:hover:text-[#a175e8]"
 			title="Subscribe to RSS Feed"
 			aria-label="Subscribe to RSS Feed"
 		>
@@ -194,7 +201,43 @@ function isActive(linkPath: string): boolean {
 		window.addEventListener("scroll", onScroll, { passive: true, signal });
 		document.addEventListener("theme-change", onScroll, { signal });
 		onScroll();
+
+		// Sliding mercury hover pill inside primary nav (desktop fine-pointer only)
+		const nav = header.querySelector<HTMLElement>("[data-primary-nav]");
+		const pill = nav?.querySelector<HTMLElement>("[data-nav-pill]");
+		const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		if (nav && pill && canHover && !reduceMotion) {
+			const links = nav.querySelectorAll<HTMLAnchorElement>("a");
+			links.forEach((link) => {
+				link.addEventListener(
+					"pointerenter",
+					() => {
+						const navRect = nav.getBoundingClientRect();
+						const linkRect = link.getBoundingClientRect();
+						const x = linkRect.left - navRect.left - 8;
+						pill.style.width = `${linkRect.width + 16}px`;
+						pill.style.transform = `translate3d(${x}px, -50%, 0)`;
+						pill.style.opacity = "1";
+					},
+					{ signal },
+				);
+			});
+			nav.addEventListener(
+				"pointerleave",
+				() => {
+					pill.style.opacity = "0";
+				},
+				{ signal },
+			);
+		}
 	}
 
 	document.addEventListener("astro:page-load", initHeader);
+	document.addEventListener("astro:before-preparation", () => {
+		if (headerAbort) {
+			headerAbort.abort();
+			headerAbort = null;
+		}
+	});
 </script>

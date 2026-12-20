@@ -12,7 +12,7 @@ import TagAnimation from "@/components/blog/TagAnimation.astro";
 import TOC from "@/components/blog/TOC.astro";
 import { getAllPosts } from "@/data/post";
 import { getPostOgImageUrl, hasCjkCharacters } from "@/utils/og-image";
-import { detectPostLanguage, getRelatedPosts } from "@/utils/post";
+import { detectPostLanguage, getRelatedPosts, postTransitionName } from "@/utils/post";
 import BaseLayout from "./Base.astro";
 
 interface Props {
@@ -142,7 +142,10 @@ const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 			<TagAnimation tags={tags} />
 
 			<div class="flex items-start justify-between gap-4">
-				<h1 class="font-serif text-3xl leading-tight font-bold text-black sm:text-4xl dark:text-white">
+				<h1
+					transition:name={postTransitionName(post.id)}
+					class="font-serif text-3xl leading-tight font-bold text-black sm:text-4xl dark:text-white"
+				>
 					{title}
 				</h1>
 			</div>

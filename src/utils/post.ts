@@ -23,6 +23,14 @@ const SEMANTIC_TAG_MAP: Record<string, string[]> = {
 };
 
 /**
+ * Generate a valid CSS custom-ident view-transition name for a post title.
+ * Prefixed so it never starts with a digit.
+ */
+export function postTransitionName(id: string): string {
+	return `post-title-${id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
+}
+
+/**
  * Detect primary language ("zh-CN" or "en") for a post using CJK density.
  */
 export function detectPostLanguage(title: string, body = ""): "zh-CN" | "en" {
