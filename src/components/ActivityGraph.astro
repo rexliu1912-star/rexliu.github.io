@@ -170,7 +170,7 @@ const totalGithubCommits = Object.values(githubContributions).reduce((sum, c) =>
 				<span><span class="lang-en">Last 365 Days</span><span class="lang-zh">过去 365 天</span></span>
 				<span><span class="count">{totalGithubCommits}</span> <span class="lang-en">commits</span><span class="lang-zh">次提交</span></span>
 				<span><span class="count">{totalPosts}</span> <span class="lang-en">posts</span><span class="lang-zh">篇文章</span></span>
-				<span class="nudge-stat nudge-loading" data-nudge-stat role="button" tabindex="0" title="点一下催 Rex 干活">
+				<span class="nudge-stat nudge-loading" data-nudge-stat role="button" tabindex="0" aria-label="Nudge Rex to ship" title="Nudge Rex / 点一下催 Rex 干活">
 					<span class="count" data-nudge-count>0</span> <span class="lang-en">nudges</span><span class="lang-zh">次催更</span>
 				</span>
 			</div>
@@ -354,8 +354,20 @@ const totalGithubCommits = Object.values(githubContributions).reduce((sum, c) =>
 		color: #a175e8 !important;
 	}
 
+	.nudge-stat:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+
 	.nudge-stat.is-clicked {
 		animation: nudge-wiggle 0.3s ease-in-out;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.nudge-stat.is-clicked {
+			animation: none;
+		}
 	}
 
 	.nudge-quote-bubble {
@@ -413,8 +425,7 @@ const totalGithubCommits = Object.values(githubContributions).reduce((sum, c) =>
 <script is:inline>
 function initNudge() {
   const stat = document.querySelector('[data-nudge-stat]');
-  if (!stat) return;
-  // 重新绑定（View Transitions 后 DOM 刷新，需重置）
+  if (!stat || stat.dataset.bound === 'true') return;
   stat.dataset.bound = 'true';
 
   const countEl = stat.querySelector('[data-nudge-count]');
@@ -470,8 +481,19 @@ function initNudge() {
     tick();
   }
 
+  function checkMilestone(count) {
+    if (!quoteEl || !count || count % 100 !== 0) return;
+    quoteEl.textContent = `Milestone ${count}! 感谢一路催更 🐍`;
+    quoteEl.classList.add('is-milestone', 'is-visible');
+    clearTimeout(quoteTimer);
+    quoteTimer = setTimeout(() => {
+      quoteEl.classList.remove('is-visible', 'is-milestone');
+    }, 4500);
+  }
+
   function showQuote() {
     if (!quoteEl) return;
+    quoteEl.classList.remove('is-milestone');
     quoteEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
     quoteEl.classList.add('is-visible');
     clearTimeout(quoteTimer);
@@ -545,7 +567,8 @@ function initNudge() {
 // --- Activity cell tooltip ---
 function initActivityTooltip() {
   const container = document.querySelector('.activity-graph');
-  if (!container) return;
+  if (!container || container.dataset.tipBound === 'true') return;
+  container.dataset.tipBound = 'true';
 
   // Create tooltip inside the activity-graph container (avoids transform/contain breaking fixed positioning)
   let tip = container.querySelector('#activity-tooltip');
@@ -568,15 +591,28 @@ function initActivityTooltip() {
       boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
     });
     container.appendChild(tip);
-    // Light theme support
+    // Theme support (light / dark / rainy)
     const updateTheme = () => {
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      tip.style.background = isLight ? '#fff' : '#2d2d2d';
-      tip.style.color = isLight ? '#333' : '#e0e0e0';
-      tip.style.boxShadow = isLight ? '0 2px 8px rgba(0,0,0,0.12)' : '0 2px 6px rgba(0,0,0,0.25)';
+      const mood = document.documentElement.getAttribute('data-mood');
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (mood === 'rainy') {
+        tip.style.background = '#e8eef4';
+        tip.style.color = '#222d3b';
+        tip.style.boxShadow = '0 2px 8px rgba(34,45,59,0.14)';
+      } else if (isDark) {
+        tip.style.background = '#202020';
+        tip.style.color = '#e5e5e5';
+        tip.style.boxShadow = '0 2px 6px rgba(0,0,0,0.3)';
+      } else {
+        tip.style.background = '#fffdf8';
+        tip.style.color = '#262420';
+        tip.style.boxShadow = '0 2px 8px rgba(0,0,0,0.12)';
+      }
     };
     updateTheme();
-    new MutationObserver(updateTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (window.__activityTipObserver) window.__activityTipObserver.disconnect();
+    window.__activityTipObserver = new MutationObserver(updateTheme);
+    window.__activityTipObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-mood'] });
   }
 
   let hideTimer;

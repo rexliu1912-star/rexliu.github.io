@@ -1,13 +1,12 @@
 ---
-// 1. 关键修改：从 astro:content 引入 render 函数
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { type CollectionEntry, render } from "astro:content";
+import { getAllPosts } from "@/data/post";
 import BlogPost from "@/layouts/BlogPost.astro";
 
 export async function getStaticPaths() {
-	const posts = await getCollection("post");
+	const posts = await getAllPosts();
 
 	return posts.map((post) => ({
-		// 继续使用 id 作为 slug，因为你的日志显示 slug 是 undefined
 		params: { slug: post.id },
 		props: { post },
 	}));
@@ -18,11 +17,9 @@ type Props = {
 };
 
 const { post } = Astro.props;
-
-// 2. 关键修改：使用新的 render(post) 写法，而不是 post.render()
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 ---
 
-<BlogPost post={post}>
+<BlogPost post={post} headings={headings}>
 	<Content />
 </BlogPost>

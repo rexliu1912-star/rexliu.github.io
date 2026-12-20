@@ -1,5 +1,5 @@
 ---
-import { ClientRouter, fade } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 import BackToTop from "@/components/BackToTop.astro";
 import BaseHead from "@/components/BaseHead.astro";
 import Footer from "@/components/layout/Footer.astro";
@@ -14,7 +14,22 @@ interface Props {
 }
 
 const {
-	meta: { articleDate, description = siteConfig.description, ogImage, ogImageAlt, title, faq },
+	meta: {
+		articleDate,
+		articleSection,
+		breadcrumbs,
+		description = siteConfig.description,
+		faq,
+		inLanguage,
+		keywords,
+		noindex,
+		ogImage,
+		ogImageAlt,
+		timeRequired,
+		title,
+		updatedDate,
+		wordCount,
+	},
 } = Astro.props;
 
 const GA_ID = "G-1EC76EZ517";
@@ -27,144 +42,94 @@ const GA_ID = "G-1EC76EZ517";
 		</script>
 		<BaseHead
 			articleDate={articleDate}
+			articleSection={articleSection}
+			breadcrumbs={breadcrumbs}
 			description={description}
 			faq={faq}
+			inLanguage={inLanguage}
+			keywords={keywords}
+			noindex={noindex}
 			ogImage={ogImage}
 			ogImageAlt={ogImageAlt}
+			timeRequired={timeRequired}
 			title={title}
+			updatedDate={updatedDate}
+			wordCount={wordCount}
 		/>
-		<link rel="icon" href="/avatar.png" type="image/png" />
-		<link rel="apple-touch-icon" href="/avatar.png" />
 		<link rel="preconnect" href="https://www.googletagmanager.com" />
 		<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 		<ClientRouter />
 
-		<!-- Defer GA to after page load -->
+		<!-- Defer GA4 and track Astro View Transition soft navigations -->
 		<script is:inline define:vars={{ GA_ID }}>
-			window.addEventListener('load', function() {
-				var s = document.createElement('script');
-				s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-				s.async = true;
-				document.head.appendChild(s);
-				s.onload = function() {
-					window.dataLayer = window.dataLayer || [];
-					function gtag() { dataLayer.push(arguments); }
-					gtag('js', new Date());
-					gtag('config', GA_ID);
-				};
-			});
-		</script>
-		
-		<!-- Prevent transition flash on initial load -->
-		<script is:inline>
-			(function() {
-				document.documentElement.classList.add('theme-loaded');
-				setTimeout(() => {
-					document.documentElement.classList.remove('theme-loaded');
-				}, 100);
+			(function () {
+				window.dataLayer = window.dataLayer || [];
+				window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+				let initialSent = false;
+
+				function sendPageView() {
+					window.gtag("config", GA_ID, {
+						page_path: window.location.pathname + window.location.search,
+						page_location: window.location.href,
+						page_title: document.title,
+					});
+				}
+
+				function loadGa() {
+					if (window.__rexGaLoaded) return;
+					window.__rexGaLoaded = true;
+					var s = document.createElement("script");
+					s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+					s.async = true;
+					s.onload = function () {
+						window.gtag("js", new Date());
+						sendPageView();
+						initialSent = true;
+					};
+					document.head.appendChild(s);
+				}
+
+				window.addEventListener("load", loadGa, { once: true });
+				document.addEventListener("astro:page-load", function () {
+					if (!window.__rexGaLoaded) return;
+					if (!initialSent) {
+						initialSent = true;
+						return;
+					}
+					sendPageView();
+				});
 			})();
 		</script>
+
+		<!-- Enable CSS transitions once first paint is complete (never remove) -->
 		<script is:inline>
-			(function() {
-				function generateDappledLight() {
-					var W = 960, H = 540;
-					var c = document.createElement('canvas');
-					c.width = W; c.height = H;
-					var ctx = c.getContext('2d');
-
-					// 1) Warm base gradient (top-left to bottom-right)
-					var g1 = ctx.createLinearGradient(0, 0, W, H);
-					g1.addColorStop(0, 'rgba(255,248,235,1)');
-					g1.addColorStop(0.5, 'rgba(255,252,245,1)');
-					g1.addColorStop(1, 'rgba(250,245,235,1)');
-					ctx.fillStyle = g1;
-					ctx.fillRect(0, 0, W, H);
-
-					// 2) Build noise-based light patches using layered circles
-					var seed = 42;
-					function rng() { seed = (seed * 16807 + 0) % 2147483647; return seed / 2147483647; }
-
-					// Large warm glow spots (sunlight breaking through)
-					for (var i = 0; i < 18; i++) {
-						var x = rng() * W;
-						var y = rng() * H * 0.7;
-						var r = 100 + rng() * 280;
-						var a = 0.04 + rng() * 0.10;
-						var golden = rng() > 0.3;
-						var grad = ctx.createRadialGradient(x, y, 0, x, y, r);
-						if (golden) {
-							grad.addColorStop(0, 'rgba(245,188,71,' + a + ')');
-							grad.addColorStop(0.6, 'rgba(255,230,150,' + (a * 0.5) + ')');
-						} else {
-							grad.addColorStop(0, 'rgba(255,255,240,' + a + ')');
-							grad.addColorStop(0.6, 'rgba(255,248,220,' + (a * 0.4) + ')');
-						}
-						grad.addColorStop(1, 'rgba(255,255,255,0)');
-						ctx.fillStyle = grad;
-						ctx.fillRect(0, 0, W, H);
-					}
-
-					// 3) Medium dappled spots (leaf-filtered patches)
-					for (var j = 0; j < 40; j++) {
-						var px = rng() * W;
-						var py = rng() * H * 0.8;
-						var pr = 30 + rng() * 120;
-						var pa = 0.03 + rng() * 0.07;
-						var pGrad = ctx.createRadialGradient(px, py, 0, px, py, pr);
-						pGrad.addColorStop(0, 'rgba(255,240,200,' + pa + ')');
-						pGrad.addColorStop(0.7, 'rgba(255,245,220,' + (pa * 0.3) + ')');
-						pGrad.addColorStop(1, 'rgba(255,255,255,0)');
-						ctx.fillStyle = pGrad;
-						ctx.fillRect(0, 0, W, H);
-					}
-
-					// 4) Small bright highlights (direct sun spots)
-					for (var k = 0; k < 12; k++) {
-						var sx = rng() * W;
-						var sy = rng() * H * 0.5;
-						var sr = 20 + rng() * 60;
-						var sa = 0.06 + rng() * 0.08;
-						var sGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
-						sGrad.addColorStop(0, 'rgba(255,250,230,' + sa + ')');
-						sGrad.addColorStop(1, 'rgba(255,255,255,0)');
-						ctx.fillStyle = sGrad;
-						ctx.fillRect(0, 0, W, H);
-					}
-
-					// 5) Very subtle green-tinged patches (leaf shadow edges)
-					for (var m = 0; m < 8; m++) {
-						var gx = rng() * W;
-						var gy = 0.2 * H + rng() * H * 0.5;
-						var gr = 60 + rng() * 150;
-						var ga = 0.02 + rng() * 0.03;
-						var gGrad = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
-						gGrad.addColorStop(0, 'rgba(180,210,160,' + ga + ')');
-						gGrad.addColorStop(1, 'rgba(255,255,255,0)');
-						ctx.fillStyle = gGrad;
-						ctx.fillRect(0, 0, W, H);
-					}
-
-					return c.toDataURL('image/png');
+			(function () {
+				function markLoaded() {
+					document.documentElement.classList.add("theme-loaded");
 				}
-
-				function applyDappled() {
-					var url = generateDappledLight();
-					document.documentElement.style.setProperty('--dappled-light', 'url(' + url + ')');
+				if (typeof requestAnimationFrame === "function") {
+					requestAnimationFrame(markLoaded);
+				} else {
+					markLoaded();
 				}
-
-				applyDappled();
-				document.addEventListener('astro:after-swap', applyDappled);
+				document.addEventListener("astro:after-swap", markLoaded);
 			})();
 		</script>
 	</head>
 	<body
-		class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-4xl flex-col px-4 pt-8 font-mono text-sm font-normal antialiased sm:px-8"
+		class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-4xl flex-col px-4 pt-8 font-serif text-sm font-normal antialiased sm:px-8"
 	>
-		{/* Bamboo shadow video — sunny mood only */}
+		{/* Bamboo shadow video — sunny mood only (lazy loaded so 0B fetched otherwise) */}
 		<div class="mood-overlay bamboo-shadow-overlay" aria-hidden="true">
-			<video autoplay muted loop playsinline preload="auto"
-				src="/assets/leaves.mp4"
-				class="bamboo-video"></video>
+			<video
+				id="bamboo-video"
+				muted
+				loop
+				playsinline
+				preload="none"
+				data-src="/assets/leaves.mp4"
+				class="bamboo-video"
+			></video>
 		</div>
 		{/* Rain canvas + fog — rainy mood only */}
 		<canvas id="rain-canvas" class="mood-overlay" aria-hidden="true"></canvas>
@@ -172,7 +137,7 @@ const GA_ID = "G-1EC76EZ517";
 		<ThemeProvider />
 		<SkipLink />
 		<Header />
-		<main id="main" data-pagefind-body transition:animate={fade({ duration: "0.2s" })}>
+		<main id="main" data-pagefind-body transition:name="main-content">
 			<slot />
 		</main>
 		<Footer />
@@ -302,7 +267,6 @@ const GA_ID = "G-1EC76EZ517";
 			}
 
 			.is-playing #player-container {
-				box-shadow:
 				box-shadow: 0 0 15px color-mix(in srgb, var(--color-quote) 15%, transparent),
 					0 4px 6px -2px color-mix(in srgb, var(--color-quote) 10%, transparent);
 				border-color: color-mix(in srgb, var(--color-quote) 60%, transparent) !important;
@@ -362,29 +326,27 @@ const GA_ID = "G-1EC76EZ517";
 			}
 
 			.cactus-tag,
-			.flex.flex-wrap.gap-2 a,
-			aside ul.flex.flex-wrap a {
-				display: inline-flex !important;
-				align-items: center !important;
-				border-radius: 0.375rem !important;
-				padding: 0.25rem 0.5rem !important;
-				font-size: 0.75rem !important;
-				font-family: font-serif !important;
-				color: inherit !important;
-				background-color: transparent !important;
-				border: none !important;
-				text-decoration: none !important;
-				transition: all 0.2s ease !important;
+			aside ul.flex.flex-wrap a.cactus-tag {
+				display: inline-flex;
+				align-items: center;
+				border-radius: 0.375rem;
+				padding: 0.25rem 0.5rem;
+				font-size: 0.75rem;
+				font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+				color: inherit;
+				background-color: transparent;
+				border: none;
+				text-decoration: none;
+				transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 				margin-bottom: 0.25rem;
 				opacity: 0.8;
 			}
 
 			.cactus-tag:hover,
-			.flex.flex-wrap.gap-2 a:hover,
-			aside ul.flex.flex-wrap a:hover {
-				color: var(--color-quote) !important;
-				background-color: color-mix(in srgb, var(--color-quote) 5%, transparent) !important;
-				transform: translateY(-1px) !important;
+			aside ul.flex.flex-wrap a.cactus-tag:hover {
+				color: var(--color-brand, var(--color-quote));
+				background-color: color-mix(in srgb, var(--color-brand, var(--color-quote)) 6%, transparent);
+				transform: translateY(-1px);
 				opacity: 1;
 			}
 
@@ -413,6 +375,14 @@ const GA_ID = "G-1EC76EZ517";
 				#current-song-name {
 					animation: none !important;
 				}
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html[data-mood="rainy"] .rain-fog-overlay {
+				animation: none;
+			}
+			.bamboo-video {
+				display: none;
+			}
 		}
 	</style>
 
@@ -480,6 +450,14 @@ const GA_ID = "G-1EC76EZ517";
 		html[data-mood="rainy"] .nav-bar,
 		html[data-mood="rainy"] header {
 			border-color: rgba(100, 120, 155, 0.2);
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html[data-mood="rainy"] .rain-fog-overlay {
+				animation: none;
+			}
+			.bamboo-video {
+				display: none;
+			}
 		}
 	</style>
 
@@ -571,7 +549,19 @@ const GA_ID = "G-1EC76EZ517";
 
 			function checkMood() {
 				const mood = document.documentElement.getAttribute('data-mood');
-				if (mood === 'rainy') start();
+				const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				const video = document.getElementById('bamboo-video');
+				if (video instanceof HTMLVideoElement) {
+					if (mood === 'sunny' && !reduced) {
+						if (!video.getAttribute('src') && video.dataset.src) {
+							video.src = video.dataset.src;
+						}
+						video.play().catch(() => {});
+					} else {
+						video.pause();
+					}
+				}
+				if (mood === 'rainy' && !reduced) start();
 				else stop();
 			}
 
@@ -714,21 +704,26 @@ const GA_ID = "G-1EC76EZ517";
 			// 自动播放下一首
 				audio.onended = playNext;
 
-				// Theme change → switch to mood-appropriate track
-				document.addEventListener("theme-change", () => {
-					if (state.isPlaying) {
-						const newIdx = pickTrackForMood();
-						if (newIdx !== currentIndex) {
-							currentIndex = newIdx;
-							audio.src = playlist[currentIndex].url;
-							audio.play().catch(() => {});
+				// Theme change → switch to mood-appropriate track (bind once to prevent leaks)
+				if (!window.__playerThemeBound) {
+					window.__playerThemeBound = true;
+					document.addEventListener("theme-change", () => {
+						const activeAudio = document.getElementById("main-audio");
+						if (!activeAudio) return;
+						if (state.isPlaying) {
+							const newIdx = pickTrackForMood();
+							if (newIdx !== currentIndex) {
+								currentIndex = newIdx;
+								activeAudio.src = playlist[currentIndex].url;
+								activeAudio.play().catch(() => {});
+								updateUI();
+							}
+						} else {
+							currentIndex = pickTrackForMood();
 							updateUI();
 						}
-					} else {
-						currentIndex = pickTrackForMood();
-						updateUI();
-					}
-				});
+					});
+				}
 
 				// 🟢 容错处理：如果当前歌曲加载失败（如 404），自动跳到下一首
 					audio.onerror = () => {

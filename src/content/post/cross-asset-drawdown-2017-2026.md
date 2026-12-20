@@ -4,7 +4,7 @@ description: "Ten years of weekly cross-asset drawdown data (Jan 2017 – Dec 4,
 publishDate: "2026-12-08"
 tags: ["Asset Allocation", "Crypto", "Macro"]
 coverImage:
-  src: "/images/posts/cross-asset-drawdown-2017-2026.png"
+  src: "/images/posts/cross-asset-drawdown-2017-2026.webp"
   alt: "E1 Swiss poster chart comparing 10-year weekly drawdowns from Jan 2017 to Dec 4, 2026 for a 4-Asset Mix (40% SPY, 25% Gold, 20% BTC, 15% T-Bills) against S&P 500, Gold, Nasdaq-100, and Bitcoin"
 citableSummary: "Across 518 weekly closes from Jan 2, 2017 to Dec 4, 2026, a quarterly rebalanced 4-asset benchmark (40% SPY, 25% Gold, 20% Bitcoin, 15% T-Bills) compounded 10.53x with a -28.7% max drawdown (0.93 Calmar) versus -31.8% for 100% S&P 500 and -83.0% for 100% Bitcoin. Tested against three real 2026 execution mistakes—oversized day-one entries, single-stock overtrading, and cash-yield blur—the model proves three survival laws: survivable sizing, clean broad sleeves, and an untouchable liquidity floor."
 faq:
@@ -45,7 +45,7 @@ Three structural mechanics drive that scorecard:
 
 On [January 5, 2026](https://x.com/rexliu/status/2008092149070651874), months before this year's drawdown, I publicly committed to rebuilding around cross-asset sleeves and real liquidity. Putting that plan online was easy; eleven months of real markets broke each law in turn and forced three lasting fixes.
 
-![Three 2026 Mistakes. Three Rules That Stay. — E1 Swiss execution audit comparing June 17 sizing, September single-stock overtrading, and December yield-on-cash fixes](/images/posts/2026-three-laws-e1.png)
+![Three 2026 Mistakes. Three Rules That Stay. — E1 Swiss execution audit comparing June 17 sizing, September single-stock overtrading, and December yield-on-cash fixes](/images/posts/2026-three-laws-e1.webp)
 
 **1. Survivable Sizing — Heavy Day-One Entry (June 17).** I built an initial base in volatile China tech and AI index ETFs far too heavily on day one. Later adds barely moved my average cost, rapid swings took over my headspace, and even while green I dumped the whole position ahead of FOMC just to protect principal. I reset my rule to cap first entries near `20%` of planned size so ordinary volatility leaves room to scale.
 

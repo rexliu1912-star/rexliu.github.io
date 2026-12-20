@@ -6,30 +6,23 @@
 }
 
 #cactus__search {
-	--pagefind-ui-primary: #8953d1;
+	--pagefind-ui-primary: var(--color-brand);
 	--pagefind-ui-text: var(--color-global-text);
 	--pagefind-ui-background: var(--color-global-bg);
-	--pagefind-ui-border: color-mix(in srgb, var(--color-global-text) 14%, transparent);
+	--pagefind-ui-border: var(--color-border-subtle);
 	--pagefind-ui-border-width: 1px;
-	--pagefind-ui-border-radius: 2px;
+	--pagefind-ui-border-radius: 4px;
 	--pagefind-ui-tag: transparent;
-	--pagefind-ui-scale: 0.85;
+	--pagefind-ui-scale: 0.88;
 }
 
-[data-theme="dark"] #cactus__search {
-	--pagefind-ui-border: color-mix(in srgb, white 14%, transparent);
-}
-
-/* ─── Form: keep position:relative block — DO NOT set display:flex ─ */
-/* The form has ::before icon (absolute) + input + clear button (absolute) + drawer (block) */
-
-/* Search icon: tone it down */
+/* Search icon */
 #cactus__search .pagefind-ui__form::before {
-	background-color: color-mix(in srgb, var(--color-global-text) 38%, transparent);
+	background-color: var(--color-muted);
+	opacity: 0.7;
 }
 
-/* Input: strip the box, replace with bottom line only.
-   Keep pagefind's left/right padding (54px / 70px * scale) — they clear the icon and close button. */
+/* Input: clean editorial underline */
 #cactus__search .pagefind-ui__search-input {
 	background: transparent;
 	border-width: 0;
@@ -38,33 +31,36 @@
 	font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 	font-size: calc(18px * var(--pagefind-ui-scale));
 	color: var(--color-global-text);
-	outline: none !important;
-	box-shadow: none !important;
+	transition: border-color 0.2s ease;
 }
 
-#cactus__search .pagefind-ui__search-input:focus {
-	outline: none !important;
-	box-shadow: none !important;
-	border-color: color-mix(in srgb, var(--color-global-text) 25%, transparent);
+#cactus__search .pagefind-ui__search-input:focus-visible {
+	outline: 2px solid var(--color-brand);
+	outline-offset: 4px;
+	border-color: var(--color-brand);
+	border-radius: 2px;
 }
 
 #cactus__search .pagefind-ui__search-input::placeholder {
-	opacity: 0.35;
+	color: var(--color-muted);
+	opacity: 0.65;
 }
 
-/* Clear (×) button: absolute positioned by pagefind — just hide text, show icon via ::before */
+/* Clear (×) button */
 #cactus__search .pagefind-ui__search-clear {
-	font-size: 0;      /* hide "清除" / "Clear" text */
+	font-size: 0;
 	background: transparent;
 	border: 0;
 	cursor: pointer;
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	border-radius: 4px;
 }
 
-#cactus__search .pagefind-ui__search-clear:focus {
-	outline: none;
+#cactus__search .pagefind-ui__search-clear:focus-visible {
+	outline: 2px solid var(--color-brand);
+	outline-offset: 2px;
 }
 
 #cactus__search .pagefind-ui__search-clear::before {
@@ -72,8 +68,8 @@
 	display: block;
 	width: calc(16px * var(--pagefind-ui-scale));
 	height: calc(16px * var(--pagefind-ui-scale));
-	background-color: color-mix(in srgb, var(--color-global-text) 45%, transparent);
-	transition: background-color 0.2s;
+	background-color: var(--color-muted);
+	transition: background-color 0.2s ease;
 	-webkit-mask:
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 18L18 6M6 6l12 12'/%3E%3C/svg%3E")
 		center / contain no-repeat;
@@ -83,42 +79,87 @@
 }
 
 #cactus__search .pagefind-ui__search-clear:hover::before {
-	background-color: #8953d1;
+	background-color: var(--color-brand);
 }
 
-/* ─── Drawer: no gap (we don't use filter columns) ───────────── */
+/* ─── Drawer ─────────────────────────────────────────────────── */
 #cactus__search .pagefind-ui__drawer {
 	gap: 0;
 }
 
-/* ─── Section badges ─────────────────────────────────────────── */
-.search-section-badge {
-	display: inline-block;
-	font-family: ui-sans-serif, system-ui, sans-serif;
-	font-size: 0.68rem;
-	font-weight: 500;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	padding: 0.1em 0.5em;
-	border-radius: 2px;
-	vertical-align: middle;
-	margin-right: 0.5rem;
-	line-height: 1.6;
+/* ─── Quick Jump Links (shown when query is empty) ────────────── */
+.search-quick-jumps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--color-border-subtle);
 }
 
-.badge-builder  { background: color-mix(in srgb, #1d6fb7 12%, transparent); color: #1d6fb7; }
-.badge-lab      { background: color-mix(in srgb, #64748b 12%, transparent); color: #64748b; }
-.badge-posts    { background: color-mix(in srgb, #64748b 12%, transparent); color: #64748b; }
+.search-quick-jumps a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.3rem 0.65rem;
+	border-radius: 6px;
+	border: 1px solid var(--color-border-subtle);
+	background: var(--color-surface);
+	font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+	font-size: 0.8rem;
+	color: var(--color-global-text);
+	text-decoration: none;
+	transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
 
-[data-theme="dark"] .badge-builder  { background: color-mix(in srgb, #60a5fa 15%, transparent); color: #60a5fa; }
-[data-theme="dark"] .badge-lab,
-[data-theme="dark"] .badge-posts    { background: color-mix(in srgb, #94a3b8 15%, transparent); color: #94a3b8; }
+.search-quick-jumps a:hover,
+.search-quick-jumps a:focus-visible {
+	border-color: var(--color-brand);
+	color: var(--color-brand);
+	background: color-mix(in srgb, var(--color-brand) 6%, var(--color-surface));
+}
+
+/* ─── Section badges (warm editorial tokens) ─────────────────── */
+.search-section-badge {
+	display: inline-block;
+	font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	padding: 0.08em 0.45em;
+	border-radius: 4px;
+	border: 1px solid color-mix(in srgb, var(--color-brand) 22%, transparent);
+	background: color-mix(in srgb, var(--color-brand) 8%, transparent);
+	color: var(--color-brand);
+	vertical-align: middle;
+	margin-right: 0.5rem;
+	line-height: 1.55;
+}
+
+.badge-builder {
+	border-color: color-mix(in srgb, var(--color-brand) 30%, transparent);
+	background: color-mix(in srgb, var(--color-brand) 12%, transparent);
+	color: var(--color-brand);
+}
+
+.badge-lab,
+.badge-posts,
+.badge-os,
+.badge-library,
+.badge-travel,
+.badge-portfolio,
+.badge-growth,
+.badge-tags {
+	border-color: var(--color-border-subtle);
+	background: color-mix(in srgb, var(--color-global-text) 5%, transparent);
+	color: var(--color-muted);
+}
 
 /* ─── Result count ───────────────────────────────────────────── */
 #cactus__search .pagefind-ui__message {
 	font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 	font-size: 0.82rem;
-	color: color-mix(in srgb, var(--color-global-text) 50%, transparent);
+	color: var(--color-muted);
 	height: auto;
 	padding: 0.75rem 0 0.5rem;
 }
@@ -158,16 +199,13 @@
 	background: none !important;
 	text-decoration: none !important;
 	color: var(--color-global-text);
-	transition: color 0.2s;
+	transition: color 0.2s ease;
 }
 
-#cactus__search .pagefind-ui__result-link:hover {
-	color: #8953d1;
+#cactus__search .pagefind-ui__result-link:hover,
+#cactus__search .pagefind-ui__result-link:focus-visible {
+	color: var(--color-brand);
 	background: none !important;
-}
-
-[data-theme="dark"] #cactus__search .pagefind-ui__result-link:hover {
-	color: #a175e8;
 }
 
 /* ─── Result excerpt ─────────────────────────────────────────── */
@@ -175,51 +213,47 @@
 	font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 	font-size: 0.875rem;
 	line-height: 1.7;
-	color: color-mix(in srgb, var(--color-global-text) 62%, transparent);
+	color: var(--color-muted);
 	margin-top: 0.25rem;
 }
 
 /* ─── Highlight match ────────────────────────────────────────── */
 #cactus__search mark {
-	color: #8953d1;
-	background-color: transparent;
+	color: var(--color-brand);
+	background-color: color-mix(in srgb, var(--color-brand) 10%, transparent);
+	border-radius: 2px;
+	padding: 0 2px;
 	font-weight: 600;
 }
 
-[data-theme="dark"] #cactus__search mark {
-	color: #a175e8;
-}
-
-/* ─── Hide thumbnail ─────────────────────────────────────────── */
-#cactus__search .pagefind-ui__result-thumb {
+/* ─── Hide thumbnail & sub-results ───────────────────────────── */
+#cactus__search .pagefind-ui__result-thumb,
+#cactus__search .pagefind-ui__result-nested {
 	display: none !important;
 }
 
-/* ─── Hide sub-results ───────────────────────────────────────── */
-#cactus__search .pagefind-ui__result-nested {
-	display: none;
-}
-
-/* ─── Load more: text link style, no box ────────────────────── */
+/* ─── Load more ──────────────────────────────────────────────── */
 #cactus__search .pagefind-ui__button {
 	display: block;
 	width: auto;
 	margin: 1.25rem auto 0;
-	padding: 0;
+	padding: 0.25rem 0.5rem;
 	background: transparent;
 	border: 0;
+	border-radius: 4px;
 	font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 	font-size: 0.875rem;
 	font-weight: 400;
-	color: color-mix(in srgb, var(--color-global-text) 48%, transparent);
+	color: var(--color-muted);
 	cursor: pointer;
 	text-decoration: underline;
 	text-underline-offset: 3px;
-	text-decoration-color: color-mix(in srgb, var(--color-global-text) 22%, transparent);
-	transition: color 0.2s, text-decoration-color 0.2s;
+	text-decoration-color: var(--color-border-subtle);
+	transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-#cactus__search .pagefind-ui__button:hover {
-	color: #8953d1;
-	text-decoration-color: #8953d1;
+#cactus__search .pagefind-ui__button:hover,
+#cactus__search .pagefind-ui__button:focus-visible {
+	color: var(--color-brand);
+	text-decoration-color: var(--color-brand);
 }

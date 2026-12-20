@@ -63,9 +63,18 @@ export function computeOgVersionHash(
 	hash.update(`v1|${source}|${fit}`);
 	const localPath = resolvePublicFilePath(source, publicDir);
 	if (localPath && existsSync(localPath)) {
-		hash.update(readFileSync(localPath));
+		hash.update(new Uint8Array(readFileSync(localPath)));
 	}
 	return hash.digest("hex").slice(0, 8);
+}
+
+/**
+ * Detect whether a string contains CJK characters that Roboto Mono cannot render.
+ */
+export function hasCjkCharacters(text: string): boolean {
+	return /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(
+		text,
+	);
 }
 
 /**

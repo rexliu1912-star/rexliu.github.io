@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 
 export interface RetainerData {
   id: string;
@@ -265,7 +265,7 @@ function AchievementRing({ progress, max }: { progress: number; max: number }) {
 }
 
 function TooltipWrap({ content, children, align = "left" }: { content: React.ReactNode; children: React.ReactNode; align?: "left" | "center" | "right" }) {
-  const id = useMemo(() => `tt-${Math.random().toString(36).slice(2, 10)}`, []);
+  const id = useId();
   const [open, setOpen] = useState(false);
   const hideTimer = useRef<number | null>(null);
   const triggerRef = useRef<HTMLSpanElement | null>(null);
@@ -343,9 +343,9 @@ function TooltipWrap({ content, children, align = "left" }: { content: React.Rea
           width: "min(320px, calc(100vw - 48px))",
           padding: "10px 12px",
           borderRadius: 14,
-          border: `1px solid rgba(137,83,209,0.34)`,
-          background: "rgba(21,21,21,0.98)",
-          color: "#f5efff",
+          border: "1px solid var(--color-border-subtle)",
+          background: "var(--color-surface-elevated)",
+          color: "var(--color-global-text)",
           fontFamily: "monospace",
           fontSize: 11,
           lineHeight: 1.55,
@@ -353,7 +353,7 @@ function TooltipWrap({ content, children, align = "left" }: { content: React.Rea
           opacity: open ? 1 : 0,
           transform: open ? openTranslate : translate,
           transition: "opacity 170ms ease, transform 170ms ease",
-          boxShadow: "0 10px 22px rgba(0,0,0,0.28)"
+          boxShadow: "0 10px 24px color-mix(in srgb, var(--color-global-text) 14%, transparent)"
         }}
       >
         {content}
@@ -434,7 +434,7 @@ const HeroCard = memo(function HeroCard({ dark, rank, level, totalExp, expInLeve
         <div style={cornerStyle("br")}>◢</div>
         <img src="/images/rex-avatar.png" alt="Rex avatar" width={132} height={160} style={{ width: 132, height: 160, objectFit: "cover", imageRendering: "pixelated", borderRadius: 18, border: "1px solid rgba(137,83,209,0.28)", boxShadow: "0 8px 18px rgba(137,83,209,0.12)" }} />
       </div>
-      <TooltipWrap content={<><div className="lang-zh">{levelFormula.zh}</div><div className="lang-en" style={{ color: "#ccb7f7" }}>{levelFormula.en}</div><div style={{ marginTop: 6, color: "#fff" }}>{levelFormula.nextLevel}</div></>} align="center"><div style={{ position: "absolute", left: "50%", bottom: -12, transform: "translateX(-50%)", padding: "4px 14px", borderRadius: 6, background: dark ? "rgba(10,10,18,0.94)" : "rgba(255,255,255,0.94)", border: "1px solid rgba(137,83,209,0.24)", color: PURPLE, fontFamily: "monospace", fontWeight: 700 }}>Lv.{levelAnimated}</div></TooltipWrap>
+      <TooltipWrap content={<><div className="lang-zh">{levelFormula.zh}</div><div className="lang-en" style={{ color: "var(--color-brand)" }}>{levelFormula.en}</div><div style={{ marginTop: 6, color: "var(--color-global-text)" }}>{levelFormula.nextLevel}</div></>} align="center"><div style={{ position: "absolute", left: "50%", bottom: -12, transform: "translateX(-50%)", padding: "4px 14px", borderRadius: 6, background: dark ? "rgba(10,10,18,0.94)" : "rgba(255,255,255,0.94)", border: "1px solid rgba(137,83,209,0.24)", color: PURPLE, fontFamily: "monospace", fontWeight: 700 }}>Lv.{levelAnimated}</div></TooltipWrap>
     </div>
     {/* Center: info */}
     <div>
@@ -465,10 +465,10 @@ const HeroCard = memo(function HeroCard({ dark, rank, level, totalExp, expInLeve
       {/* EXP bar */}
       <div style={{ marginTop: 16, ...stagger(320) }}>
         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, gap: 10, flexWrap: "wrap" }}>
-          <TooltipWrap content={<><div className="lang-zh">{expFormula.zh}</div><div className="lang-en" style={{ color: "#ccb7f7" }}>{expFormula.en}</div></>}><span style={{ color: PURPLE, fontFamily: "monospace", fontWeight: 700, fontSize: 12 }}>TOTAL EXP {expAnimated.toLocaleString()}</span></TooltipWrap>
+          <TooltipWrap content={<><div className="lang-zh">{expFormula.zh}</div><div className="lang-en" style={{ color: "var(--color-brand)" }}>{expFormula.en}</div></>}><span style={{ color: PURPLE, fontFamily: "monospace", fontWeight: 700, fontSize: 12 }}>TOTAL EXP {expAnimated.toLocaleString()}</span></TooltipWrap>
           <span style={{ color: dark ? "#bcb2cb" : "#6f657d", fontFamily: "monospace", fontSize: 12 }}>{expInLevel} / {expNeeded}</span>
         </div>
-        <TooltipWrap content={<><div className="lang-zh">{expFormula.zh}</div><div className="lang-en" style={{ color: "#ccb7f7" }}>{expFormula.en}</div></>}><div style={{ display: "flex", gap: 3 }}>
+        <TooltipWrap content={<><div className="lang-zh">{expFormula.zh}</div><div className="lang-en" style={{ color: "var(--color-brand)" }}>{expFormula.en}</div></>}><div style={{ display: "flex", gap: 3 }}>
           {Array(10).fill(0).map((_, i) => <span key={i} style={{
             flex: 1, height: 16, borderRadius: 3,
             background: i < filledBlocks ? PURPLE : (dark ? "rgba(255,255,255,0.08)" : "rgba(60,20,90,0.08)"),
@@ -565,6 +565,7 @@ const ChapterCarousel = memo(function ChapterCarousel({ chapters, articleMeta, d
 
 const StatRadar = memo(function StatRadar({ stats, statFormulas, dark }: { stats: PlayerStatsProps["stats"]; statFormulas: Record<string, StatFormulaData>; dark: boolean }) {
   const { ref, inView } = useInView<HTMLDivElement>(0.24, false);
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const animatedValues = STAT_META.map(({ key }) => useCountUp(stats[key], 900, inView));
   const size = 396;
   const center = size / 2;
@@ -584,6 +585,7 @@ const StatRadar = memo(function StatRadar({ stats, statFormulas, dark }: { stats
     return { ...meta, angle, value, x, y, lx, ly, labelAlign, labelTranslateX, labelTranslateY, formula: statFormulas[meta.key] };
   });
   const polygon = points.map(point => `${point.x},${point.y}`).join(" ");
+  const activePoint = hoveredKey ? points.find(p => p.key === hoveredKey) ?? null : null;
 
   const ringPolygon = (ratio: number) => STAT_META.map((_, index) => {
     const angle = -Math.PI / 2 + (Math.PI * 2 * index) / STAT_META.length;
@@ -603,13 +605,66 @@ const StatRadar = memo(function StatRadar({ stats, statFormulas, dark }: { stats
           return <line key={index} x1={center} y1={center} x2={x} y2={y} stroke={dark ? "rgba(137,83,209,0.16)" : "rgba(137,83,209,0.12)"} strokeWidth={1} />;
         })}
         <polygon points={polygon} fill="rgba(137,83,209,0.3)" stroke={PURPLE} strokeWidth={2.2} />
-        {points.map(point => <TooltipWrap key={point.key} content={<><div className="lang-zh">{point.formula?.formulaZh ?? `${point.zh} 公式暂缺`}</div><div className="lang-en" style={{ color: "#ccb7f7" }}>{point.formula?.formulaEn ?? `${point.en} formula pending`}</div><div style={{ marginTop: 6, color: "#fff" }}><span className="lang-zh">数据源：Player Stats / 实时聚合</span><span className="lang-en">Source: Player Stats / live aggregate</span></div></>} align="center"><g><circle cx={point.x} cy={point.y} r={6} fill={PURPLE} stroke={dark ? "#110d1b" : "#fff"} strokeWidth={2} /></g></TooltipWrap>)}
+        {points.map(point => (
+          <g
+            key={point.key}
+            role="button"
+            tabIndex={0}
+            aria-label={`${point.en} (${point.zh}): ${Math.round(point.value)}`}
+            style={{ cursor: "pointer", outline: "none" }}
+            onMouseEnter={() => setHoveredKey(point.key)}
+            onMouseLeave={() => setHoveredKey(curr => curr === point.key ? null : curr)}
+            onFocus={() => setHoveredKey(point.key)}
+            onBlur={() => setHoveredKey(curr => curr === point.key ? null : curr)}
+          >
+            <title>{`${point.en} ${Math.round(point.value)} — ${point.formula?.formulaEn ?? ""}`}</title>
+            <circle cx={point.x} cy={point.y} r={14} fill="transparent" />
+            <circle
+              cx={point.x}
+              cy={point.y}
+              r={hoveredKey === point.key ? 7.5 : 6}
+              fill={PURPLE}
+              stroke={dark ? "#110d1b" : "#fff"}
+              strokeWidth={2}
+            />
+          </g>
+        ))}
         <circle cx={center} cy={center} r={4} fill={PURPLE} />
       </svg>
       {points.map(point => <div key={`${point.key}-label`} style={{ position: "absolute", left: point.lx, top: point.ly, transform: `translate(${point.labelTranslateX}, ${point.labelTranslateY})`, textAlign: point.labelAlign === "center" ? "center" : point.labelAlign === "left" ? "left" : "right", minWidth: 110, pointerEvents: "none" }}>
         <div className="lang-zh" style={{ color: dark ? "#f3ebff" : "#261a33", fontSize: 14, fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{point.zh} <span style={{ color: PURPLE, fontFamily: "monospace" }}>{Math.round(point.value)}</span></div>
         <div className="lang-en" style={{ color: dark ? "#c9bddc" : "#7a6d89", fontSize: 12, lineHeight: 1.2, whiteSpace: "nowrap" }}>{point.en} <span style={{ color: PURPLE, fontFamily: "monospace" }}>{Math.round(point.value)}</span></div>
       </div>)}
+      {activePoint && (
+        <div
+          role="tooltip"
+          style={{
+            position: "absolute",
+            left: "50%",
+            bottom: 8,
+            transform: "translateX(-50%)",
+            zIndex: 24,
+            width: "min(320px, calc(100vw - 48px))",
+            padding: "10px 12px",
+            borderRadius: 12,
+            border: "1px solid var(--color-border-subtle)",
+            background: "var(--color-surface-elevated)",
+            color: "var(--color-global-text)",
+            fontFamily: "monospace",
+            fontSize: 11,
+            lineHeight: 1.55,
+            pointerEvents: "none",
+            boxShadow: "0 10px 24px color-mix(in srgb, var(--color-global-text) 14%, transparent)",
+          }}
+        >
+          <div className="lang-zh">{activePoint.formula?.formulaZh ?? `${activePoint.zh} 公式暂缺`}</div>
+          <div className="lang-en" style={{ color: "var(--color-brand)" }}>{activePoint.formula?.formulaEn ?? `${activePoint.en} formula pending`}</div>
+          <div style={{ marginTop: 6, color: "var(--color-muted)" }}>
+            <span className="lang-zh">数据源：Player Stats / 实时聚合</span>
+            <span className="lang-en">Source: Player Stats / live aggregate</span>
+          </div>
+        </div>
+      )}
     </div>
   </div>;
 });
@@ -683,14 +738,14 @@ const EquipmentRing = memo(function EquipmentRing({ equipment, dark }: { equipme
         const card = <div className="equipment-floating" style={{ width: 196, borderRadius: 20, padding: 14, border: `1px solid ${dark ? "rgba(137,83,209,0.18)" : "rgba(137,83,209,0.12)"}`, background: dark ? "rgba(23,23,23,0.98)" : "rgba(255,255,255,0.94)", boxShadow: "0 8px 18px rgba(137,83,209,0.08)", position: "relative", zIndex: 2, willChange: "transform", "--float-delay": `${i * 0.6}s` } as CSSProperties}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center" }}><span style={{ color: PURPLE, fontSize: 11, fontFamily: "monospace", padding: "4px 8px", borderRadius: 999, border: "1px solid rgba(137,83,209,0.18)" }}><span className="lang-zh">{item.slotCN}</span><span className="lang-en">{item.slotEN}</span></span><span style={{ color: dark ? "#ac9fbe" : "#8b7a98", fontFamily: "monospace", fontSize: 10 }}>{item.acquired}</span></div>
           <div style={{ marginTop: 10, color: dark ? "#fff" : "#261a33", fontWeight: 700, fontFamily: "Georgia, Cambria, serif" }}><span className="lang-zh">{item.nameCN}</span><span className="lang-en">{item.nameEN}</span></div>
-          <TooltipWrap content={<><div className="lang-zh">{item.effectCN}</div><div className="lang-en" style={{ color: "#ccb7f7" }}>{item.effectEN}</div></>}><div style={{ marginTop: 8, color: dark ? "#d6cdf0" : "#6f46a3", fontSize: 12 }}><span className="lang-zh">{item.effectCN}</span><span className="lang-en">{item.effectEN}</span></div></TooltipWrap>
+          <TooltipWrap content={<><div className="lang-zh">{item.effectCN}</div><div className="lang-en" style={{ color: "var(--color-brand)" }}>{item.effectEN}</div></>}><div style={{ marginTop: 8, color: dark ? "#d6cdf0" : "#6f46a3", fontSize: 12 }}><span className="lang-zh">{item.effectCN}</span><span className="lang-en">{item.effectEN}</span></div></TooltipWrap>
         </div>;
         const wrapped = item.article ? <a href={`/posts/${item.article}/`} style={{ textDecoration: "none" }}>{card}</a> : card;
         return <div key={item.id} style={{ position: "absolute", ...positions[i] }}>{wrapped}</div>;
       })}
     </div>
     <div className="equipment-mobile-grid" style={{ display: "none", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
-      {equipment.map(item => <TooltipWrap key={item.id} content={<><div className="lang-zh">{item.effectCN}</div><div className="lang-en" style={{ color: "#ccb7f7" }}>{item.effectEN}</div></>}><a href={item.article ? `/posts/${item.article}/` : undefined} style={{ textDecoration: "none" }}><div style={{ borderRadius: 16, padding: 14, border: `1px solid ${dark ? "rgba(137,83,209,0.18)" : "rgba(137,83,209,0.12)"}`, background: dark ? "rgba(23,23,23,0.98)" : "rgba(255,255,255,0.94)" }}><div style={{ color: PURPLE, fontFamily: "monospace", fontSize: 11 }}><span className="lang-zh">{item.slotCN}</span><span className="lang-en">{item.slotEN}</span></div><div style={{ marginTop: 8, color: dark ? "#fff" : "#261a33", fontWeight: 700 }}><span className="lang-zh">{item.nameCN}</span><span className="lang-en">{item.nameEN}</span></div><div style={{ marginTop: 8, color: dark ? "#d6cdf0" : "#6f46a3", fontSize: 12 }}><span className="lang-zh">{item.effectCN}</span><span className="lang-en">{item.effectEN}</span></div></div></a></TooltipWrap>)}
+      {equipment.map(item => <TooltipWrap key={item.id} content={<><div className="lang-zh">{item.effectCN}</div><div className="lang-en" style={{ color: "var(--color-brand)" }}>{item.effectEN}</div></>}><a href={item.article ? `/posts/${item.article}/` : undefined} style={{ textDecoration: "none" }}><div style={{ borderRadius: 16, padding: 14, border: `1px solid ${dark ? "rgba(137,83,209,0.18)" : "rgba(137,83,209,0.12)"}`, background: dark ? "rgba(23,23,23,0.98)" : "rgba(255,255,255,0.94)" }}><div style={{ color: PURPLE, fontFamily: "monospace", fontSize: 11 }}><span className="lang-zh">{item.slotCN}</span><span className="lang-en">{item.slotEN}</span></div><div style={{ marginTop: 8, color: dark ? "#fff" : "#261a33", fontWeight: 700 }}><span className="lang-zh">{item.nameCN}</span><span className="lang-en">{item.nameEN}</span></div><div style={{ marginTop: 8, color: dark ? "#d6cdf0" : "#6f46a3", fontSize: 12 }}><span className="lang-zh">{item.effectCN}</span><span className="lang-en">{item.effectEN}</span></div></div></a></TooltipWrap>)}
     </div>
   </>;
 });

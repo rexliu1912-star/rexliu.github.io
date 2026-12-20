@@ -3,291 +3,291 @@ import PageLayout from "@/layouts/Base.astro";
 import VisualExperiments from "@/components/lab/VisualExperiments";
 
 const meta = {
-  title: "Visual Thinking — Lab",
-  description: "Rex Liu's way of thinking, visualized through interactive math experiments.",
+	title: "Visual Thinking — Lab",
+	description: "Interactive math experiments illustrating how Rex Liu thinks about cycles, compounding, networks, and uncertainty.",
 };
 ---
 
 <PageLayout meta={meta}>
-  <!-- Hero -->
-  <section class="mb-12">
-    <div class="mb-4">
-      <button
-        onclick="history.back()"
-        class="group flex items-center gap-1 font-serif text-sm text-gray-500 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-        Back
-      </button>
-    </div>
+	<!-- Hero -->
+	<section class="mb-12">
+		<div class="mb-4">
+			<a
+				href="/lab/"
+				class="group inline-flex items-center gap-1 font-serif text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-brand)]"
+			>
+				<svg
+					aria-hidden="true"
+					xmlns="http://www.w3.org/2000/svg"
+					width="16"
+					height="16"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="transition-transform group-hover:-translate-x-1"
+				>
+					<polyline points="15 18 9 12 15 6"></polyline>
+				</svg>
+				<span class="lang-en">Back to Lab</span>
+				<span class="lang-zh">返回 Lab</span>
+			</a>
+		</div>
 
-    <h1 class="hero-reveal-text mb-3 font-serif text-4xl font-bold dark:text-white">
-      <span class="lang-en">Visual Thinking</span>
-      <span class="lang-zh">可视化思维</span>
-    </h1>
+		<h1 class="hero-reveal-text mb-3 font-serif text-4xl font-bold text-[var(--color-accent-2)]">
+			<span class="lang-en">Visual Thinking</span>
+			<span class="lang-zh">可视化思维</span>
+		</h1>
 
-    <p class="hero-reveal-subtitle lang-en max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-      Math is language. Graphics are thinking. Interaction is understanding.<br />
-      Seven experiments — seven ways Rex sees the world.
-    </p>
-    <p class="hero-reveal-subtitle lang-zh max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-      数学是语言，图形是思维，交互是理解。<br />
-      七个实验，七种 Rex 看世界的方式。
-    </p>
+		<p class="hero-reveal-subtitle lang-en max-w-2xl font-serif text-lg leading-relaxed text-[var(--color-muted)]">
+			Math is language. Graphics are thinking. Interaction is understanding.
+		</p>
+		<p class="hero-reveal-subtitle lang-en max-w-2xl font-serif text-lg leading-relaxed text-[var(--color-muted)]">
+			Seven interactive models of cycles, networks, compounding, and noise.
+		</p>
+		<p class="hero-reveal-subtitle lang-zh max-w-2xl font-serif text-lg leading-relaxed text-[var(--color-muted)]">
+			数学是语言，图形是思维，交互是理解。
+		</p>
+		<p class="hero-reveal-subtitle lang-zh max-w-2xl font-serif text-lg leading-relaxed text-[var(--color-muted)]">
+			七个交互实验，可视化周期、网络、复利与噪声。
+		</p>
+	</section>
 
+	<!-- React Island -->
+	<VisualExperiments client:only="react" />
 
-  </section>
-
-  <!-- React Islands -->
-  <VisualExperiments client:only="react" />
-
-  <!-- Footer note -->
-  <section class="mt-16 border-t border-gray-100 pt-8 dark:border-gray-800">
-    <p class="font-serif text-sm text-gray-400 dark:text-gray-500">
-      <span class="lang-en">These animations first appeared as tag decorations in Rex's articles. v1 · static · no real-time data.</span>
-      <span class="lang-zh">这些动画最初出现在 Rex 文章的 tag 标注中。v1 · 静态 · 无实时数据。</span>
-    </p>
-    <div class="mt-3">
-      <a href="/lab/" class="font-serif text-sm text-gray-400 transition-colors hover:text-[#8953d1] dark:text-gray-500 dark:hover:text-[#a175e8]">
-        <span class="lang-en">← Back to Lab</span>
-        <span class="lang-zh">← 返回 Lab</span>
-      </a>
-    </div>
-  </section>
+	<!-- Footer colophon -->
+	<section class="mt-16 border-t border-[var(--color-border-subtle)] pt-8">
+		<p class="font-serif text-sm text-[var(--color-muted)]">
+			<span class="lang-en">Interactive models built from recurring themes in Rex's essays. Runs locally in your browser.</span>
+			<span class="lang-zh">源自 Rex 文章中反复出现的思维模型，全部在本地浏览器实时计算。</span>
+		</p>
+		<div class="mt-3">
+			<a href="/lab/" class="font-serif text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-brand)]">
+				<span class="lang-en">← Back to Lab</span>
+				<span class="lang-zh">← 返回 Lab</span>
+			</a>
+		</div>
+	</section>
 </PageLayout>
 
 <style is:global>
-  /* ====== Experiment Card ====== */
-  .visual-experiments {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-  }
+	/* ====== Experiment Card (warm-paper / dark / rainy semantic tokens) ====== */
+	.visual-experiments {
+		display: flex;
+		flex-direction: column;
+		gap: 2.5rem;
+	}
 
-  .experiment-card {
-    border: 1px solid rgba(137, 83, 209, 0.15);
-    border-radius: 1rem;
-    overflow: hidden;
-    background: var(--color-global-bg);
-    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  :global(html[data-theme="dark"]) .experiment-card {
-    background: #1a1a24;
-    border-color: rgba(137, 83, 209, 0.2);
-    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
-  }
-  .experiment-card:hover {
-    border-color: rgba(137, 83, 209, 0.45);
-    box-shadow: 0 4px 20px rgba(137,83,209,0.12);
-  }
+	.experiment-card {
+		border: 1px solid var(--color-border-subtle);
+		border-radius: 1rem;
+		overflow: hidden;
+		background: var(--color-surface);
+		box-shadow: 0 1px 8px color-mix(in srgb, var(--color-global-text) 5%, transparent);
+		transition: border-color 0.25s ease, box-shadow 0.25s ease;
+	}
 
-  /* ====== Header ====== */
-  .exp-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem 1rem;
-    border-bottom: 1px solid rgba(137,83,209,0.1);
-  }
+	.experiment-card:hover {
+		border-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+		box-shadow: 0 6px 20px color-mix(in srgb, var(--color-brand) 10%, transparent);
+	}
 
-  .exp-num {
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #8953d1;
-    letter-spacing: 0.05em;
-    padding-top: 0.25rem;
-    min-width: 2rem;
-  }
+	/* ====== Header ====== */
+	.exp-header {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		padding: 1.25rem 1.5rem 1rem;
+		border-bottom: 1px solid var(--color-border-subtle);
+	}
 
-  .exp-title {
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #111;
-    margin: 0 0 0.2rem;
-  }
-  :global(html[data-theme="dark"]) .exp-title {
-    color: #ffffff !important;
-  }
+	.exp-num {
+		font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: var(--color-brand);
+		letter-spacing: 0.05em;
+		padding-top: 0.25rem;
+		min-width: 2rem;
+	}
 
-  .exp-subtitle {
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-    font-size: 0.85rem;
-    color: #777;
-    margin: 0;
-    line-height: 1.5;
-  }
-  :global(html[data-theme="dark"]) .exp-subtitle {
-    color: #aaa !important;
-  }
+	.exp-title {
+		font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: var(--color-accent-2);
+		margin: 0 0 0.2rem;
+	}
 
-  .exp-tag {
-    margin-left: auto;
-    font-size: 0.7rem;
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-    color: #a175e8;
-    border: 1px solid rgba(161,117,232,0.4);
-    border-radius: 999px;
-    padding: 0.2rem 0.6rem;
-    white-space: nowrap;
-    align-self: flex-start;
-    margin-top: 0.2rem;
-  }
+	.exp-subtitle {
+		font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+		font-size: 0.875rem;
+		color: var(--color-muted);
+		margin: 0;
+		line-height: 1.5;
+	}
 
-  /* ====== Canvas ====== */
-  .exp-canvas {
-    display: block;
-    width: 100%;
-    background: #f5f0ff;
-  }
-  :global(html[data-theme="dark"]) .exp-canvas {
-    background: #0d0d14;
-  }
+	.exp-tag {
+		margin-left: auto;
+		font-size: 0.72rem;
+		font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+		color: var(--color-brand);
+		border: 1px solid color-mix(in srgb, var(--color-brand) 35%, transparent);
+		border-radius: 999px;
+		padding: 0.2rem 0.6rem;
+		white-space: nowrap;
+		align-self: flex-start;
+		margin-top: 0.2rem;
+	}
 
-  /* ====== Controls ====== */
-  .exp-controls {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid rgba(137,83,209,0.08);
-  }
+	/* ====== Canvas ====== */
+	.exp-canvas {
+		display: block;
+		width: 100%;
+		background: var(--color-surface-elevated);
+	}
 
-  .control-group label {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-    font-size: 0.8rem;
-    color: #666;
-    margin-bottom: 0.4rem;
-  }
-  :global(html[data-theme="dark"]) .control-group label {
-    color: #aaa;
-  }
+	/* ====== Controls ====== */
+	.exp-controls {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+		gap: 1rem;
+		padding: 1.25rem 1.5rem;
+		border-bottom: 1px solid var(--color-border-subtle);
+	}
 
-  .control-val {
-    margin-left: auto;
-    color: #8953d1;
-    font-weight: 600;
-    font-size: 0.8rem;
-  }
+	.control-group label {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+		font-size: 0.8rem;
+		color: var(--color-muted);
+		margin-bottom: 0.4rem;
+	}
 
-  .control-group input[type="range"] {
-    width: 100%;
-    accent-color: #8953d1;
-    cursor: pointer;
-  }
+	.control-val {
+		margin-left: auto;
+		color: var(--color-brand);
+		font-weight: 600;
+		font-size: 0.8rem;
+	}
 
-  /* ====== Result display ====== */
-  .exp-result {
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid rgba(137,83,209,0.08);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
+	.control-group input[type="range"] {
+		width: 100%;
+		accent-color: var(--color-brand);
+		cursor: pointer;
+	}
 
-  .result-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-    font-size: 0.85rem;
-  }
+	/* ====== Result display ====== */
+	.exp-result {
+		padding: 1rem 1.5rem;
+		border-bottom: 1px solid var(--color-border-subtle);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
 
-  .result-label {
-    color: #999;
-  }
+	.result-row {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+		font-size: 0.85rem;
+	}
 
-  .result-val {
-    font-weight: 700;
-    color: #8953d1;
-  }
+	.result-label {
+		color: var(--color-muted);
+	}
 
-  .result-diff .result-val {
-    color: #a175e8;
-  }
+	.result-val {
+		font-weight: 700;
+		color: var(--color-brand);
+	}
 
-  /* ====== Formula ====== */
-  .exp-formula {
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid rgba(137,83,209,0.08);
-    background: rgba(137,83,209,0.03);
-  }
-  :global(html[data-theme="dark"]) .exp-formula {
-    background: rgba(137,83,209,0.06);
-  }
+	.result-diff .result-val {
+		color: var(--color-brand-hover);
+	}
 
-  .exp-formula pre {
-    margin: 0;
-    font-family: "JetBrains Mono", "Fira Code", "Courier New", monospace;
-    font-size: 0.8rem;
-    color: #a175e8;
-    line-height: 1.7;
-    white-space: pre-wrap;
-  }
+	/* ====== Formula ====== */
+	.exp-formula {
+		padding: 1rem 1.5rem;
+		border-bottom: 1px solid var(--color-border-subtle);
+		background: color-mix(in srgb, var(--color-brand) 4%, var(--color-surface));
+	}
 
-  /* ====== Math Explanation ====== */
-  .exp-explain {
-    padding: 0.75rem 1.5rem;
-    border-bottom: 1px solid rgba(137,83,209,0.08);
-  }
-  .exp-explain p {
-    margin: 0;
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-    font-size: 0.875rem;
-    line-height: 1.7;
-    color: #555;
-  }
-  :global(html[data-theme="dark"]) .exp-explain p {
-    color: #aaa;
-  }
+	.exp-formula pre {
+		margin: 0;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.8rem;
+		color: var(--color-brand-hover);
+		line-height: 1.7;
+		white-space: pre-wrap;
+	}
 
-  /* ====== Quote ====== */
-  .exp-quote {
-    padding: 1rem 1.5rem;
-  }
+	:global(html[data-theme="dark"]) .exp-formula pre {
+		color: var(--color-brand);
+	}
 
-  .exp-quote blockquote {
-    margin: 0;
-    padding-left: 1rem;
-    border-left: 3px solid #8953d1;
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-    font-style: italic;
-    font-size: 0.9rem;
-    color: #8953d1;
-    line-height: 1.6;
-  }
-  :global(html[data-theme="dark"]) .exp-quote blockquote {
-    color: #a175e8;
-  }
+	/* ====== Math Explanation ====== */
+	.exp-explain {
+		padding: 0.9rem 1.5rem;
+		border-bottom: 1px solid var(--color-border-subtle);
+	}
 
-  /* ====== Hint ====== */
-  .exp-hint {
-    padding: 0.6rem 1.5rem;
-    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-    font-size: 0.8rem;
-    color: #a175e8;
-    opacity: 0.7;
-    margin: 0;
-    border-bottom: 1px solid rgba(137,83,209,0.08);
-  }
+	.exp-explain p {
+		margin: 0;
+		font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+		font-size: 0.9rem;
+		line-height: 1.7;
+		color: var(--color-global-text);
+	}
 
-  /* ====== Mobile ====== */
-  @media (max-width: 640px) {
-    .exp-header {
-      flex-wrap: wrap;
-    }
-    .exp-tag {
-      margin-left: 0;
-    }
-    .exp-controls {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
+	/* ====== Quote ====== */
+	.exp-quote {
+		padding: 1rem 1.5rem;
+	}
+
+	.exp-quote blockquote {
+		margin: 0;
+		padding-left: 1rem;
+		border-left: 3px solid var(--color-brand);
+		font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+		font-style: italic;
+		font-size: 0.9rem;
+		color: var(--color-brand);
+		line-height: 1.6;
+	}
+
+	/* ====== Hint ====== */
+	.exp-hint {
+		padding: 0.6rem 1.5rem;
+		font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+		font-size: 0.8rem;
+		color: var(--color-muted);
+		margin: 0;
+		border-bottom: 1px solid var(--color-border-subtle);
+	}
+
+	/* ====== Mobile ====== */
+	@media (max-width: 640px) {
+		.exp-header {
+			flex-wrap: wrap;
+		}
+		.exp-tag {
+			margin-left: 0;
+		}
+		.exp-controls {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.experiment-card {
+			transition: none;
+		}
+	}
 </style>

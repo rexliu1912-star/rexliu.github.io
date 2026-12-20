@@ -1,10 +1,10 @@
 ---
 title: "X Growth"
-description: "A live public dashboard tracking audience growth, reach, and content momentum on X."
+description: "Investing · Wealth · Life OS — public audience metrics tracked directly from weekly X exports."
 title_zh: "X 增长面板"
-description_zh: "公开的推特增长数据面板 — 粉丝曲线、触达、内容动能实时展示。"
+description_zh: "投资 · 财富 · 人生操作系统——来自每周导出数据的公开记录。"
 status: "running"
 icon: "📈"
-url: "/x-growth"
+url: "/x-growth/"
 order: 2
 ---

@@ -1,7 +1,8 @@
 ---
-import PageLayout from "@/layouts/Base.astro";
-import PlayerStats from "@/components/lab/PlayerStats";
 import { getCollection } from "astro:content";
+import PlayerStats from "@/components/lab/PlayerStats";
+import { getAllPosts } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
 import travelData from "../../../public/data/travel.json";
 import mediaData from "../../data/media.json";
 import agentWorkload from "../../../public/data/agent-workload.json";
@@ -9,7 +10,7 @@ import journeyData from "../../../public/data/journey.json";
 import dashboardData from "../../../public/data/dashboard.json";
 import booksData from "../../data/books.json";
 
-const posts = await getCollection("post");
+const posts = await getAllPosts();
 const builderLogs = await getCollection("builder-log");
 const projects = await getCollection("projects");
 
@@ -29,13 +30,31 @@ for (const post of posts) {
   }
 }
 
+const agentMeta: Record<string, { emoji: string; titleZh: string; titleEn: string; sprite: string }> = {
+  main:       { emoji: "🧡", titleZh: "军师", titleEn: "Strategist", sprite: "/assets/pixel-office/avatars/avatar_0.png" },
+  writer:     { emoji: "🐍", titleZh: "剑侠", titleEn: "Swordsman", sprite: "/assets/pixel-office/avatars/avatar_1.png" },
+  researcher: { emoji: "👁️", titleZh: "斥候", titleEn: "Scout", sprite: "/assets/pixel-office/avatars/avatar_2.png" },
+  coder:      { emoji: "⚙️", titleZh: "铸剑师", titleEn: "Swordsmith", sprite: "/assets/pixel-office/avatars/avatar_3.png" },
+  designer:   { emoji: "🎨", titleZh: "丹青", titleEn: "Painter", sprite: "/assets/pixel-office/avatars/avatar_4.png" },
+  artist:     { emoji: "🎨", titleZh: "丹青", titleEn: "Painter", sprite: "/assets/pixel-office/avatars/avatar_4.png" },
+  analyst:    { emoji: "📊", titleZh: "账房", titleEn: "Keeper", sprite: "/assets/pixel-office/avatars/avatar_5.png" },
+};
+
+const rawAgents = ((agentWorkload as any).agents ?? []) as Array<{ id: string; name: string; tokens: number; sessions: number; model: string }>;
+
+const retainers = rawAgents.map(a => {
+  const meta = agentMeta[a.id] ?? { emoji: "🤖", titleZh: "门客", titleEn: "Retainer", sprite: "/assets/pixel-office/characters/char_0.png" };
+  const agentLevel = sessionToLevel(a.sessions);
+  return { id: a.id, name: a.name, emoji: meta.emoji, titleZh: meta.titleZh, titleEn: meta.titleEn, sprite: meta.sprite, level: agentLevel, sessions: a.sessions, tokens: a.tokens, model: a.model };
+});
+
 const postCount = posts.length;
 const builderLogCount = builderLogs.length;
 const projectCount = projects.length;
 const libraryCount = (mediaData as any[]).length;
 const bookCount = (booksData as any[]).length;
 const cityCount = cities.length;
-const agents = 6;
+const agents = retainers.length;
 const followers = Number((dashboardData as any).heroStats?.currentFollowers ?? 0);
 
 // EXP 体系：高心力（需要人学习/思考/经历）> 低心力（AI 可辅助生成）
@@ -165,7 +184,7 @@ const achievements: AchievementItem[] = [
   ach({ id: "coastal", icon: "🌊", nameZh: "临海听潮", nameEn: "Coastal Walk", descZh: "游历厦门+福州+泉州", descEn: "Visit Xiamen + Fuzhou + Quanzhou", unlocked: hasCoastalCities >= 3, category: "jianghu", ...(hasCoastalCities >= 3 ? { unlockedDate: "2026-02" } : { progress: hasCoastalCities, max: 3 }) }),
   ach({ id: "family-nomad", icon: "👨‍👩‍👦", nameZh: "携眷同游", nameEn: "Family Nomad", descZh: "带家人旅居 10 城（停留 3 天+）", descEn: "Family stays in 10 cities (3+ days)", unlocked: familyNomadCount >= 10, category: "jianghu", ...(familyNomadCount >= 10 ? { unlockedDate: "2026" } : { progress: familyNomadCount, max: 10 }) }),
   ach({ id: "100-days", icon: "📅", nameZh: "百日行脚", nameEn: "100 Days Nomad", descZh: "数字游牧累计 100 天", descEn: "100 days of digital nomadism", unlocked: travelDays >= 100, category: "jianghu", ...(travelDays >= 100 ? { unlockedDate: "2026-03" } : { progress: travelDays, max: 100 }) }),
-  ach({ id: "agent-commander", icon: "🤖", nameZh: "六门同启", nameEn: "Agent Commander", descZh: "统御 6 位 AI 门客", descEn: "Command 6 AI agents", unlocked: agents >= 6, category: "command", unlockedDate: "2026-02" }),
+  ach({ id: "agent-commander", icon: "🤖", nameZh: "分域协作", nameEn: "Domain Agents", descZh: "协作运行多个分域 AI 智能体", descEn: "Run domain-specialized AI agents", unlocked: agents >= 2, category: "command", unlockedDate: "2026-02" }),
   ach({ id: "midnight-builder", icon: "🌙", nameZh: "子夜铸阵", nameEn: "Midnight Builder", descZh: "造物日志 20+", descEn: "20+ builder logs", unlocked: builderLogCount >= 20, category: "command", unlockedDate: "2026-03" }),
   ach({ id: "hundred-crons", icon: "⚡", nameZh: "百阵运转", nameEn: "Hundred Crons", descZh: "cron 累计成功 100 次", descEn: "100 successful cron runs", unlocked: false, category: "command", progress: 46, max: 100 }),
   ach({ id: "first-pr", icon: "🔀", nameZh: "初次破局", nameEn: "First PR", descZh: "第一个 PR 合并", descEn: "First PR merged", unlocked: true, category: "command", unlockedDate: "2025" }),
@@ -185,29 +204,6 @@ const achievements: AchievementItem[] = [
   ach({ id: "serendipity", icon: "✨", nameZh: "机缘天降", nameEn: "Serendipity", descZh: "单推文曝光超均值 10x", descEn: "Single tweet with 10x avg impressions", unlocked: false, category: "hidden", hidden: true }),
   ach({ id: "10k-club", icon: "🚀", nameZh: "名动九州", nameEn: "10K Club", descZh: "X 10,000 关注者", descEn: "X 10,000 followers", unlocked: followers >= 10000, category: "hidden", hidden: true, ...(followers >= 10000 ? { unlockedDate: "2026" } : { progress: followers, max: 10000 }) }),
 ];
-
-const agentMeta: Record<string, { emoji: string; titleZh: string; titleEn: string; sprite: string }> = {
-  main:       { emoji: "🧡", titleZh: "军师", titleEn: "Strategist", sprite: "/assets/pixel-office/avatars/avatar_0.png" },
-  writer:     { emoji: "🐍", titleZh: "剑侠", titleEn: "Swordsman", sprite: "/assets/pixel-office/avatars/avatar_1.png" },
-  researcher: { emoji: "👁️", titleZh: "斥候", titleEn: "Scout", sprite: "/assets/pixel-office/avatars/avatar_2.png" },
-  coder:      { emoji: "⚙️", titleZh: "铸剑师", titleEn: "Swordsmith", sprite: "/assets/pixel-office/avatars/avatar_3.png" },
-  designer:   { emoji: "🎨", titleZh: "丹青", titleEn: "Painter", sprite: "/assets/pixel-office/avatars/avatar_4.png" },
-  artist:     { emoji: "🎨", titleZh: "丹青", titleEn: "Painter", sprite: "/assets/pixel-office/avatars/avatar_4.png" },
-  analyst:    { emoji: "📊", titleZh: "账房", titleEn: "Keeper", sprite: "/assets/pixel-office/avatars/avatar_5.png" },
-};
-
-const rawAgents = (agentWorkload as any).agents as Array<{ id: string; name: string; tokens: number; sessions: number; model: string }>;
-const agentIds = new Set(rawAgents.map(a => a.id));
-const allAgents = [...rawAgents];
-// Deduplicate: Shuri appears as "designer" in agentWorkload.json, skip the duplicate "artist" entry
-const hasShuri = rawAgents.some(a => a.name === "Shuri");
-if (!agentIds.has("artist") && !hasShuri) allAgents.push({ id: "artist", name: "Shuri", tokens: 0, sessions: 0, model: "Gemini 2.5" });
-
-const retainers = allAgents.map(a => {
-  const meta = agentMeta[a.id] ?? { emoji: "🤖", titleZh: "门客", titleEn: "Retainer", sprite: "/assets/pixel-office/characters/char_0.png" };
-  const agentLevel = sessionToLevel(a.sessions);
-  return { id: a.id, name: a.name, emoji: meta.emoji, titleZh: meta.titleZh, titleEn: meta.titleEn, sprite: meta.sprite, level: agentLevel, sessions: a.sessions, tokens: a.tokens, model: a.model };
-});
 
 type ActivityItem = { dateRaw: Date; dateEn: string; dateZh: string; icon: string; statZh: string; statEn: string; exp: number; descZh: string; descEn: string; type: string; link?: string };
 const allActivity: ActivityItem[] = [];

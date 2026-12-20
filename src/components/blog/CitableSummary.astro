@@ -9,32 +9,46 @@ interface Props {
 const { summary, faq = [] } = Astro.props;
 ---
 
-<aside
-	class="citable-block not-prose mb-8 border-s-2 border-[#8953d1] py-1 ps-4 dark:border-[#a175e8]"
+<section
+	class="citable-block not-prose mb-8 border-s-2 border-[var(--color-brand,#8953d1)] py-1 ps-4"
 	aria-labelledby="citable-summary-label"
+	data-citable-summary
 >
-	<p
-		id="citable-summary-label"
-		class="mb-2 font-serif text-xs text-[#8953d1] dark:text-[#a175e8]"
-	>
-		<span class="lang-en">Citable summary</span>
-		<span class="lang-zh">可引用摘要</span>
+	<div class="mb-2 flex items-center justify-between gap-3">
+		<h2
+			id="citable-summary-label"
+			class="font-serif text-xs font-medium tracking-wider text-[var(--color-brand,#8953d1)] uppercase"
+		>
+			<span class="lang-en">Citable summary</span>
+			<span class="lang-zh">可引用摘要</span>
+		</h2>
+		<button
+			type="button"
+			data-copy-citation
+			class="cursor-pointer font-serif text-xs text-[var(--color-muted,#666)] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
+			aria-label="Copy summary with source URL"
+		>
+			<span class="js-cite-label lang-en">Copy cite</span>
+			<span class="js-cite-label-zh lang-zh">复制引用</span>
+		</button>
+	</div>
+	<p class="js-citable-text font-serif text-base leading-relaxed text-[var(--color-global-text,#333)]">
+		{summary}
 	</p>
-	<p class="font-serif text-base leading-relaxed text-gray-700 dark:text-gray-300">{summary}</p>
 	{
 		faq.length > 0 && (
 			<div class="mt-4">
-				<p class="mb-2 font-serif text-xs text-[#8953d1] dark:text-[#a175e8]">
+				<h3 class="mb-2 font-serif text-xs font-medium tracking-wider text-[var(--color-brand,#8953d1)] uppercase">
 					<span class="lang-en">FAQ</span>
 					<span class="lang-zh">问答</span>
-				</p>
+				</h3>
 				<dl class="flex flex-col gap-3">
 					{faq.map((item) => (
 						<div>
 							<dt class="font-serif text-sm font-semibold text-black dark:text-white">
 								{item.question}
 							</dt>
-							<dd class="mt-1 font-serif text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+							<dd class="mt-1 font-serif text-sm leading-relaxed text-[var(--color-muted,#555)]">
 								{item.answer}
 							</dd>
 						</div>
@@ -43,4 +57,33 @@ const { summary, faq = [] } = Astro.props;
 			</div>
 		)
 	}
-</aside>
+</section>
+
+<script>
+	document.addEventListener("astro:page-load", () => {
+		document.querySelectorAll<HTMLElement>("[data-citable-summary]").forEach((root) => {
+			const btn = root.querySelector<HTMLButtonElement>("[data-copy-citation]");
+			const textEl = root.querySelector<HTMLElement>(".js-citable-text");
+			if (!btn || !textEl || btn.dataset.bound === "true") return;
+			btn.dataset.bound = "true";
+
+			btn.addEventListener("click", async () => {
+				const summaryText = textEl.textContent?.replace(/\s+/g, " ").trim() || "";
+				const citation = `${summaryText}\n\nSource: ${window.location.href}`;
+				const enLabel = btn.querySelector<HTMLElement>(".js-cite-label");
+				const zhLabel = btn.querySelector<HTMLElement>(".js-cite-label-zh");
+				try {
+					await navigator.clipboard.writeText(citation);
+					if (enLabel) enLabel.textContent = "Copied";
+					if (zhLabel) zhLabel.textContent = "已复制";
+					window.setTimeout(() => {
+						if (enLabel) enLabel.textContent = "Copy cite";
+						if (zhLabel) zhLabel.textContent = "复制引用";
+					}, 2000);
+				} catch {
+					// leave default label if clipboard unavailable
+				}
+			});
+		});
+	});
+</script>
