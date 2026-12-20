@@ -16,7 +16,8 @@ export const siteConfig: SiteConfig = {
 		},
 	},
 	// 核心修改：决定分享时的描述文字
-	description: "Be The Sovereign Individual You Want To See In The World",
+	description:
+		"Investing across cycles since 2017. Data charts & frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold & cash.",
 	// HTML lang aligned with client default (localStorage rex-lang || "en")
 	lang: "en",
 	// OG locale aligned with default English content signal
@@ -32,16 +33,46 @@ export const siteConfig: SiteConfig = {
 	sameAs: ["https://x.com/rexliu", "https://github.com/rexliu1912-star"],
 };
 
-// 后续菜单和代码块配置保持不变...
-export const menuLinks: { path: string; title: string }[] = [
-	{
-		path: "/",
-		title: "Home",
-	},
+export interface NavLink {
+	path: string;
+	title: string;
+	titleZh: string;
+}
+
+export const socialLinks = {
+	twitter: "https://x.com/rexliu",
+	github: "https://github.com/rexliu1912-star",
+	telegram: "https://t.me/rexlab2026",
+	rss: "/rss.xml",
+} as const;
+
+export const menuLinks: NavLink[] = [
 	{
 		path: "/posts/",
-		title: "Blog",
+		title: "Archive",
+		titleZh: "文章",
 	},
+	{
+		path: "/lab/",
+		title: "Lab",
+		titleZh: "Lab",
+	},
+	{
+		path: "/os/",
+		title: "OS",
+		titleZh: "OS",
+	},
+];
+
+export const footerLinks: NavLink[] = [
+	{ path: "/posts/", title: "Archive", titleZh: "文章" },
+	{ path: "/lab/", title: "Lab", titleZh: "Lab" },
+	{ path: "/os/", title: "OS", titleZh: "OS" },
+	{ path: "/library/", title: "Library", titleZh: "书影音" },
+	{ path: "/portfolio/", title: "Portfolio", titleZh: "持仓" },
+	{ path: "/travel/", title: "Travel", titleZh: "旅途" },
+	{ path: "/x-growth/", title: "X Growth", titleZh: "X 增长" },
+	{ path: "/tags/", title: "Tags", titleZh: "标签" },
 ];
 
 export const expressiveCodeOptions: AstroExpressiveCodeOptions = {

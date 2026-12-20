@@ -2,50 +2,79 @@
 // Heavy inspiration taken from Astro Starlight -> https://github.com/withastro/starlight/blob/main/packages/starlight/components/Search.astro
 
 import "@/styles/blocks/search.css";
+
+const quickLinks = [
+	{ href: "/posts/", en: "Archive", zh: "文章归档", metaEn: "All essays", metaZh: "全部文章" },
+	{ href: "/lab/", en: "Lab", zh: "Lab", metaEn: "Tools & build log", metaZh: "工具与造物日志" },
+	{ href: "/os/", en: "OS", zh: "OS", metaEn: "How I think", metaZh: "思考框架" },
+	{ href: "/library/", en: "Library", zh: "书影音", metaEn: "Books & films", metaZh: "阅读与观影" },
+	{ href: "/portfolio/", en: "Portfolio", zh: "持仓", metaEn: "Thesis & regime", metaZh: "逻辑与宏观温度" },
+	{ href: "/travel/", en: "Travel", zh: "旅途", metaEn: "Nomad atlas", metaZh: "游牧地图" },
+	{ href: "/x-growth/", en: "X Growth", zh: "X 增长", metaEn: "Public metrics", metaZh: "公开数据" },
+	{ href: "/tags/", en: "Tags", zh: "标签", metaEn: "All topics", metaZh: "全部主题" },
+];
 ---
 
 <site-search class="ms-auto" id="search">
 	<button
-		class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
-		aria-keyshortcuts="Control+K Meta+K"
+		type="button"
+		class="relative inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]"
+		aria-keyshortcuts="Control+K Meta+K /"
 		data-open-modal
 		disabled
-		title="Search"
-		aria-label="Search"
+		title="Search (⌘K or /)"
+		aria-label="Search (⌘K or /)"
 	>
 		<svg
 			aria-hidden="true"
-			class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+			class="h-[18px] w-[18px] shrink-0"
 			fill="none"
-			height="16"
+			height="18"
 			stroke="currentColor"
 			stroke-linecap="round"
 			stroke-linejoin="round"
 			stroke-width="1.5"
 			viewBox="0 0 24 24"
-			width="16"
+			width="18"
 			xmlns="http://www.w3.org/2000/svg"
 		>
 			<path d="M0 0h24v24H0z" stroke="none"></path>
 			<path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6"></path>
 		</svg>
+		<kbd
+			aria-hidden="true"
+			class="hidden rounded border border-[var(--color-border-subtle,rgba(0,0,0,0.12))] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--color-muted,#5f5a52)] sm:inline-block dark:border-white/15"
+		>
+			⌘K
+		</kbd>
 		<span class="sr-only">Open Search</span>
 	</button>
 	<dialog
-		aria-label="search"
-		class="bg-global-bg h-full max-h-full w-full max-w-full border border-gray-200 shadow-sm backdrop:backdrop-blur-sm open:flex dark:border-gray-700 sm:mx-auto sm:mt-16 sm:mb-auto sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md"
+		aria-label="Search site"
+		class="bg-global-bg h-full max-h-full w-full max-w-full border border-[var(--color-border-subtle,rgba(0,0,0,0.12))] shadow-sm backdrop:backdrop-blur-sm open:flex sm:mx-auto sm:mt-16 sm:mb-auto sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md dark:border-white/12"
 	>
-		<div class="dialog-frame flex grow flex-col gap-4 p-6 pt-12 sm:pt-6">
-			<button
-				class="ms-auto cursor-pointer rounded-md px-2 py-1 font-serif text-sm text-gray-400 transition-colors hover:text-[#8953d1] dark:text-gray-500 dark:hover:text-[#a175e8]"
-				data-close-modal>Close</button
-			>
+		<div class="dialog-frame flex grow flex-col gap-4 overflow-y-auto p-6 pt-10 sm:pt-6">
+			<div class="flex items-center justify-between gap-2">
+				<span class="font-serif text-xs tracking-widest text-[var(--color-muted,#5f5a52)] uppercase">
+					<span class="lang-en">Search · ⌘K or /</span>
+					<span class="lang-zh">搜索 · ⌘K 或 /</span>
+				</span>
+				<button
+					type="button"
+					class="cursor-pointer rounded-md px-2 py-1 font-serif text-sm text-[var(--color-muted,#5f5a52)] transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]"
+					data-close-modal
+				>
+					<span class="lang-en">Close</span>
+					<span class="lang-zh">关闭</span>
+				</button>
+			</div>
+
 			{
 				import.meta.env.DEV ? (
-					<div class="mx-auto text-center">
+					<div class="mx-auto py-4 text-center font-serif text-sm text-[var(--color-muted,#5f5a52)]">
 						<p>
-							Search is only available in production builds. <br />
-							Try building and previewing the site to test it out locally.
+							Search index is built in production builds. <br />
+							Use Quick Jump below or run <code>pnpm build &amp;&amp; pnpm preview</code>.
 						</p>
 					</div>
 				) : (
@@ -54,6 +83,38 @@ import "@/styles/blocks/search.css";
 					</div>
 				)
 			}
+
+			<div
+				data-quick-jump
+				class="border-t border-[var(--color-border-subtle,rgba(0,0,0,0.08))] pt-4 dark:border-white/10"
+			>
+				<p class="mb-3 font-serif text-[11px] font-bold tracking-widest text-[var(--color-muted,#5f5a52)] uppercase">
+					<span class="lang-en">Quick Jump</span>
+					<span class="lang-zh">快速跳转</span>
+				</p>
+				<ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+					{
+						quickLinks.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									data-quick-jump-link
+									class="group flex flex-col rounded-md border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] px-3 py-2 font-serif transition-colors hover:border-[var(--color-brand,#8953d1)]/50 hover:bg-[var(--color-brand,#8953d1)]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] dark:border-white/10"
+								>
+									<span class="text-sm font-medium text-black group-hover:text-[var(--color-brand,#8953d1)] dark:text-white dark:group-hover:text-[#a175e8]">
+										<span class="lang-en">{item.en}</span>
+										<span class="lang-zh">{item.zh}</span>
+									</span>
+									<span class="text-[11px] text-[var(--color-muted,#5f5a52)]">
+										<span class="lang-en">{item.metaEn}</span>
+										<span class="lang-zh">{item.metaZh}</span>
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
 		</div>
 	</dialog>
 </site-search>
@@ -64,10 +125,12 @@ import "@/styles/blocks/search.css";
 		#dialog: HTMLDialogElement | null;
 		#dialogFrame: HTMLDivElement | null;
 		#openBtn: HTMLButtonElement | null;
+		#quickJump: HTMLElement | null;
 		#controller: AbortController;
-		#pagefindUi: any = null;
-		#pagefindCtor: any = null;
+		#pagefindUi: unknown = null;
+		#pagefindCtor: (new (opts: Record<string, unknown>) => unknown) | null = null;
 		#uiLang: string | null = null;
+		#observer: MutationObserver | null = null;
 
 		constructor() {
 			super();
@@ -75,25 +138,38 @@ import "@/styles/blocks/search.css";
 			this.#closeBtn = this.querySelector<HTMLButtonElement>("button[data-close-modal]");
 			this.#dialog = this.querySelector<HTMLDialogElement>("dialog");
 			this.#dialogFrame = this.querySelector(".dialog-frame");
+			this.#quickJump = this.querySelector<HTMLElement>("[data-quick-jump]");
 			this.#controller = new AbortController();
 
 			if (this.#openBtn) {
-				this.#openBtn.addEventListener("click", this.openModal);
+				this.#openBtn.addEventListener("click", this.openModal, {
+					signal: this.#controller.signal,
+				});
 				this.#openBtn.disabled = false;
 			}
 
 			if (this.#closeBtn) {
-				this.#closeBtn.addEventListener("click", this.closeModal);
-			}
-
-			if (this.#dialog) {
-				this.#dialog.addEventListener("close", () => {
-					window.removeEventListener("click", this.onWindowClick);
+				this.#closeBtn.addEventListener("click", this.closeModal, {
+					signal: this.#controller.signal,
 				});
 			}
 
+			this.querySelectorAll<HTMLAnchorElement>("[data-quick-jump-link]").forEach((link) => {
+				link.addEventListener("click", this.closeModal, { signal: this.#controller.signal });
+			});
+
+			if (this.#dialog) {
+				this.#dialog.addEventListener(
+					"close",
+					() => {
+						window.removeEventListener("click", this.onWindowClick);
+					},
+					{ signal: this.#controller.signal },
+				);
+			}
+
 			if (import.meta.env.DEV) return;
-			const onIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1));
+			const onIdle = window.requestIdleCallback || ((cb: () => void) => setTimeout(cb, 1));
 			onIdle(async () => {
 				const mod = await import("@pagefind/default-ui");
 				this.#pagefindCtor = mod.PagefindUI;
@@ -103,44 +179,76 @@ import "@/styles/blocks/search.css";
 
 		getLang = () => {
 			try {
-				return localStorage.getItem("rex-lang") || document.documentElement.getAttribute("data-lang") || "en";
+				return (
+					localStorage.getItem("rex-lang") ||
+					document.documentElement.getAttribute("data-lang") ||
+					"en"
+				);
 			} catch {
 				return document.documentElement.getAttribute("data-lang") || "en";
 			}
 		};
 
-		getTranslations = (lang: string) => lang === "zh"
-			? {
-				search_label: "搜索",
-				placeholder: "搜索 Lab 内容",
-				clear_search: "清除",
-				load_more: "加载更多",
-				zero_results: "没有找到结果",
-				many_results: "[COUNT] 个结果",
-				one_result: "[COUNT] 个结果",
-				alt_search: "搜索",
-			}
-			: {
-				search_label: "Search",
-				placeholder: "Search the Lab",
-				clear_search: "Clear",
-				load_more: "Load more",
-				zero_results: "No results found",
-				many_results: "[COUNT] results",
-				one_result: "[COUNT] result",
-				alt_search: "Search",
-			};
+		getTranslations = (lang: string) =>
+			lang === "zh"
+				? {
+						search_label: "搜索",
+						placeholder: "搜索文章、日志与页面…",
+						clear_search: "清除",
+						load_more: "加载更多",
+						zero_results: "没有找到结果",
+						many_results: "[COUNT] 个结果",
+						one_result: "[COUNT] 个结果",
+						alt_search: "搜索",
+					}
+				: {
+						search_label: "Search",
+						placeholder: "Search essays, logs & pages…",
+						clear_search: "Clear",
+						load_more: "Load more",
+						zero_results: "No results found",
+						many_results: "[COUNT] results",
+						one_result: "[COUNT] result",
+						alt_search: "Search",
+					};
 
 		getSectionInfo = (url: string, lang: string): { label: string; cls: string } | null => {
-			if (url.includes("/lab/builder-log/"))  return { label: lang === "zh" ? "Builder's Log" : "Builder's Log", cls: "badge-builder" };
-		if (url.includes("/lab/"))              return { label: "Lab",                                           cls: "badge-lab" };
-			if (url.includes("/posts/"))            return { label: lang === "zh" ? "文章"         : "Posts",        cls: "badge-posts" };
+			if (url.includes("/lab/builder-log/")) {
+				return { label: "Builder's Log", cls: "badge-builder" };
+			}
+			if (url.includes("/lab/")) return { label: "Lab", cls: "badge-lab" };
+			if (url.includes("/posts/")) {
+				return { label: lang === "zh" ? "文章" : "Essay", cls: "badge-posts" };
+			}
+			if (url.includes("/os/")) return { label: "OS", cls: "badge-lab" };
+			if (url.includes("/library/")) {
+				return { label: lang === "zh" ? "书影音" : "Library", cls: "badge-lab" };
+			}
+			if (url.includes("/portfolio/")) {
+				return { label: lang === "zh" ? "持仓" : "Portfolio", cls: "badge-lab" };
+			}
+			if (url.includes("/travel/")) {
+				return { label: lang === "zh" ? "旅途" : "Travel", cls: "badge-lab" };
+			}
+			if (url.includes("/x-growth/")) return { label: "X Growth", cls: "badge-lab" };
+			if (url.includes("/tags/")) {
+				return { label: lang === "zh" ? "标签" : "Tag", cls: "badge-posts" };
+			}
 			return null;
+		};
+
+		syncQuickJumpVisibility = () => {
+			if (!this.#quickJump) return;
+			const input = this.querySelector<HTMLInputElement>(".pagefind-ui__search-input");
+			const hasQuery = !!input?.value.trim();
+			this.#quickJump.style.display = hasQuery ? "none" : "";
 		};
 
 		labelResults = () => {
 			const lang = this.getLang();
-			const results = this.querySelectorAll<HTMLElement>(".pagefind-ui__result:not([data-labeled])");
+			const results = this.querySelectorAll<HTMLElement>(
+				".pagefind-ui__result:not([data-labeled])",
+			);
 			results.forEach((result) => {
 				result.dataset.labeled = "1";
 				const link = result.querySelector<HTMLAnchorElement>(".pagefind-ui__result-link");
@@ -153,6 +261,7 @@ import "@/styles/blocks/search.css";
 				badge.textContent = info.label;
 				titleEl.insertBefore(badge, titleEl.firstChild);
 			});
+			this.syncQuickJumpVisibility();
 		};
 
 		buildUi = async () => {
@@ -161,43 +270,74 @@ import "@/styles/blocks/search.css";
 			const mount = this.querySelector("#cactus__search");
 			if (!mount) return;
 			if (this.#pagefindUi && this.#uiLang === lang) return;
+
+			if (this.#observer) {
+				this.#observer.disconnect();
+				this.#observer = null;
+			}
+
 			mount.innerHTML = "";
 			this.#uiLang = lang;
 			this.#pagefindUi = new this.#pagefindCtor({
 				baseUrl: import.meta.env.BASE_URL,
-				bundlePath: import.meta.env.BASE_URL.replace(/\/$/, "") + "/pagefind/",
+				bundlePath: `${import.meta.env.BASE_URL.replace(/\/$/, "")}/pagefind/`,
 				element: "#cactus__search",
 				showImages: false,
 				showSubResults: false,
 				excerptLength: 18,
 				translations: this.getTranslations(lang),
 			});
-			// Watch for results being injected by Pagefind
-			const observer = new MutationObserver(() => this.labelResults());
-			observer.observe(mount, { childList: true, subtree: true });
+
+			const input = mount.querySelector<HTMLInputElement>(".pagefind-ui__search-input");
+			if (input) {
+				input.addEventListener("input", this.syncQuickJumpVisibility, {
+					signal: this.#controller.signal,
+				});
+			}
+
+			this.#observer = new MutationObserver(() => this.labelResults());
+			this.#observer.observe(mount, { childList: true, subtree: true });
+			this.syncQuickJumpVisibility();
 		};
 
 		connectedCallback() {
-			window.addEventListener("keydown", this.onWindowKeydown, { signal: this.#controller.signal });
-			window.addEventListener("storage", this.onLangMaybeChanged, { signal: this.#controller.signal });
-			document.addEventListener("astro:after-swap", this.onLangMaybeChanged, { signal: this.#controller.signal });
-			document.addEventListener("click", this.onLangMaybeChanged, { signal: this.#controller.signal });
+			window.addEventListener("keydown", this.onWindowKeydown, {
+				signal: this.#controller.signal,
+			});
+			window.addEventListener("storage", this.onLangMaybeChanged, {
+				signal: this.#controller.signal,
+			});
+			window.addEventListener("rex-lang-change", this.onLangMaybeChanged, {
+				signal: this.#controller.signal,
+			});
+			document.addEventListener("astro:after-swap", this.onLangMaybeChanged, {
+				signal: this.#controller.signal,
+			});
 		}
 
 		disconnectedCallback() {
+			if (this.#observer) {
+				this.#observer.disconnect();
+				this.#observer = null;
+			}
 			this.#controller.abort();
 		}
 
 		openModal = async (event?: MouseEvent) => {
 			if (!this.#dialog) return;
 			await this.buildUi();
-			this.#dialog.showModal();
-			setTimeout(() => this.querySelector("input")?.focus(), 30);
+			if (!this.#dialog.open) {
+				this.#dialog.showModal();
+			}
+			this.syncQuickJumpVisibility();
+			setTimeout(() => this.querySelector<HTMLInputElement>("input")?.focus(), 30);
 			event?.stopPropagation();
 			window.addEventListener("click", this.onWindowClick, { signal: this.#controller.signal });
 		};
 
-		closeModal = () => this.#dialog?.close();
+		closeModal = () => {
+			this.#dialog?.close();
+		};
 
 		onLangMaybeChanged = async () => {
 			const nextLang = this.getLang();
@@ -205,30 +345,42 @@ import "@/styles/blocks/search.css";
 		};
 
 		onWindowClick = (event: MouseEvent) => {
-			// check if it's a link
-			const isLink = "href" in (event.target || {});
-			// make sure the click is either a link or outside of the dialog
+			const target = event.target as HTMLElement | null;
 			if (
-				isLink ||
-				(document.body.contains(event.target as Node) &&
-					!this.#dialogFrame?.contains(event.target as Node))
+				target &&
+				document.body.contains(target) &&
+				!this.#dialogFrame?.contains(target) &&
+				!this.#openBtn?.contains(target)
 			) {
 				this.closeModal();
 			}
 		};
 
 		onWindowKeydown = (e: KeyboardEvent) => {
-			if (!this.#dialog) {
-				console.warn("Dialog not found");
+			if (!this.#dialog) return;
+			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+				e.preventDefault();
+				this.#dialog.open ? this.closeModal() : this.openModal();
 				return;
 			}
-			// check if it's the Control+K or ⌘+K shortcut
-			if ((e.metaKey === true || e.ctrlKey === true) && e.key === "k") {
-				this.#dialog.open ? this.closeModal() : this.openModal();
+			if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !this.#dialog.open) {
+				const target = e.target as HTMLElement | null;
+				const tag = target?.tagName;
+				if (
+					tag === "INPUT" ||
+					tag === "TEXTAREA" ||
+					tag === "SELECT" ||
+					target?.isContentEditable
+				) {
+					return;
+				}
 				e.preventDefault();
+				this.openModal();
 			}
 		};
 	}
 
-	customElements.define("site-search", SiteSearch);
+	if (!customElements.get("site-search")) {
+		customElements.define("site-search", SiteSearch);
+	}
 </script>

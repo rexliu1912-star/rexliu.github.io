@@ -10,14 +10,16 @@ const {
 } = Astro.props;
 ---
 
-<li class={`${depth > 2 ? "ms-2" : ""}`}>
+<li class={depth > 2 ? "ms-2.5" : ""}>
 	<a
-		class={`line-clamp-2 hover:text-accent ${depth <= 2 ? "mt-3" : "mt-2 text-xs"}`}
-		href={`#${slug}`}><span aria-hidden="true" class="me-0.5">#</span>{text}</a
+		class={`toc-link line-clamp-2 block border-s-2 border-transparent ps-2 font-serif leading-snug transition-colors hover:text-[var(--color-brand)] ${depth <= 2 ? "mt-2 text-xs text-[var(--color-global-text)]" : "mt-1.5 text-[11px] text-[var(--color-muted)]"}`}
+		href={`#${slug}`}
 	>
+		{text}
+	</a>
 	{
 		!!children.length && (
-			<ol>
+			<ol class="space-y-0.5">
 				{children.map((subheading) => (
 					<Astro.self heading={subheading} />
 				))}
@@ -25,3 +27,11 @@ const {
 		)
 	}
 </li>
+
+<style>
+	.toc-link.is-active {
+		border-inline-start-color: var(--color-brand);
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+</style>

@@ -1,10 +1,10 @@
 ---
-import { getCollection } from "astro:content";
-import PageLayout from "@/layouts/Base.astro";
 import booksData from "@/data/books.json";
+import { getAllPosts } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
 
-// Fetch essays for cross-links
-const allPosts = await getCollection("post");
+// Fetch published essays for cross-links (draft-safe)
+const allPosts = await getAllPosts();
 const sortedPosts = allPosts.sort(
   (a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf(),
 );
@@ -81,17 +81,45 @@ const investmentPhilosophies = [
 ];
 
 const contentPillars = [
-  { en: "AI & Vibe Coding", zh: "AI & Vibe Coding", desc_en: "Building in public with AI tools", desc_zh: "用 AI 工具公开创造", posts: ["2026-04-07-losing-claude-on-openclaw", "2026-03-19-stay-human-01-ai-coding-is-gambling", "obsidian-openclaw-knowledge-system"] },
-  { en: "Crypto Analysis", zh: "加密分析", desc_en: "On-chain data, macro cycles, pattern recognition", desc_zh: "链上数据、宏观周期、模式识别", posts: ["2026-02-25-alpha-radar-framework", "hype-investment-thesis", "kol-stance-tracker"] },
-  { en: "Investment Philosophy", zh: "投资哲学", desc_en: "Frameworks over predictions", desc_zh: "框架大于预测", posts: ["gold-etf-trade-review", "2026-wealth-strategy", "xifeng-reading-reflection"] },
-  { en: "Lifestyle", zh: "生活方式", desc_en: "Digital nomad life, family, travel", desc_zh: "数字游民、家庭、旅行", posts: ["travel-in-dali", "2026-02-15-watching-mother-fade", "12-years-annual-review-ai"] },
-  { en: "X Growth", zh: "X 增长", desc_en: "What works, what doesn't, transparent metrics", desc_zh: "有用无用皆有、透明数据", posts: ["how-I-hit-5-million-impressions-in-24-hours", "my-x-growth"] },
+  {
+    code: "A",
+    en: "Wealth Ladder",
+    zh: "财富阶梯",
+    desc_en: "How asset allocation shifts across net-worth rungs.",
+    desc_zh: "资产配置如何随净值阶梯切换。",
+    posts: ["wealth-ladder-four-rungs-lived", "2026-wealth-strategy", "how-I-got-rekt-in-crypto", "how-I-got-lucky-in-crypto"],
+  },
+  {
+    code: "B",
+    en: "Cross-Asset Chartbook",
+    zh: "跨资产数据图册",
+    desc_en: "Historical drawdown and return data across equities, BTC, gold & cash.",
+    desc_zh: "美股、BTC、黄金与现金的跨周期回撤与收益数据。",
+    posts: ["the-2027-sp500-target-trap", "which-bitcoin-dip-is-a-trap-2014-2026", "cross-asset-drawdown-2017-2026", "gold-etf-trade-review"],
+  },
+  {
+    code: "C",
+    en: "Authority Distilled",
+    zh: "经典与研究提炼",
+    desc_en: "Research memos, master interviews, and books worth re-reading.",
+    desc_zh: "研究备忘、大师访谈与值得重读的经典书目。",
+    posts: ["warren-buffett", "xifeng-reading-reflection", "2026-04-04-stay-human-02-long-term-money", "book-review-details"],
+  },
+  {
+    code: "D",
+    en: "Balance Sheet & Life Choices",
+    zh: "资产负债表与人生选择",
+    desc_en: "Freedom, cycle discipline, and honest annual reviews.",
+    desc_zh: "自由、周期纪律与不加滤镜的年度复盘。",
+    posts: ["2026-a-year-in-review", "2026-10-22-the-driving-test-that-fixed-my-trading", "12-years-annual-review-ai", "travel-in-dali"],
+  },
 ];
 
 const writingRules = [
-  { en: "Data from real experience only. Never fabricate.", zh: "数据只用真实经历，不编造。" },
-  { en: "Build in public — name the tools, show the process.", zh: "Build in Public——点名工具和项目，不藏着。" },
-  { en: "Direct over literary. Cut anything that sounds clever but says nothing.", zh: "直接大于词藻。砍掉一切听起来聪明但没内容的话。" },
+  { en: "Lived experience and verifiable data only. No fabricated benchmarks or borrowed conviction.", zh: "只写亲身经历与可核查数据，不编造口径，不借别人的结论充当信念。" },
+  { en: "No cold originals without a spark — every essay starts from a real decision, chart, or mistake.", zh: "没有真实触发点不开篇——每篇文章都从一次真实决策、一张图或一次失误出发。" },
+  { en: "Direct over decorative. Cut filler, hype, and anything that sounds clever while saying little.", zh: "直接胜过修饰。删掉套话、煽动和听起来聪明却没信息量的句子。" },
+  { en: "Anti-sycophancy review gate — drafts face skeptical questioning before publication.", zh: "反迎合审稿机制——草稿发布前先过一道冷静的质疑与事实核验。" },
 ];
 
 const lifeQuestions = [
@@ -108,17 +136,16 @@ const relationshipPoints = [
 ];
 
 const stackGroups = [
-  { label_en: "AI Team", label_zh: "AI 团队", value_en: "6 specialized agents — writing, research, code, design, data, coordination", value_zh: "6 个专职 Agent — 写作、研究、开发、设计、数据、协调" },
-  { label_en: "Writing", label_zh: "写作", value_en: "AI Agent team (Loki) + Rex Ink voice system", value_zh: "AI Agent 团队（Loki）+ Rex Ink 系统" },
-  { label_en: "Research", label_zh: "研究", value_en: "Alpha Radar + KOL tracking + 6551 API", value_zh: "Alpha Radar + KOL 追踪 + 6551 API" },
-  { label_en: "Building", label_zh: "架构", value_en: "Astro + Tailwind + Cloudflare (Pages, R2, Workers)", value_zh: "Astro + Tailwind + Cloudflare（Pages, R2, Workers）" },
-  { label_en: "Operations", label_zh: "运营", value_en: "Hermes + 30+ automated cron jobs", value_zh: "Hermes + 30+ 自动化定时任务", link: "/lab/builder-log/", linkEn: "See the build log →", linkZh: "查看构建日志 →" },
-  { label_en: "Finance", label_zh: "理财", value_en: "Multi-exchange portfolio sync", value_zh: "多交易所组合同步" },
+  { label_en: "Agents", label_zh: "智能体", value_en: "Hermes domain-specialized agents — Research, Investing, Writing, Knowledge & Operations", value_zh: "Hermes 分域 Agent 协作——研究、投资、写作、知识管理与日常运维" },
+  { label_en: "Sources", label_zh: "信源", value_en: "19 tracked authority sources (Howard Marks, Nick Maggiulli, Charlie Bilello, Michael Mauboussin, Morgan Housel, Lyn Alden, J.P. Morgan & more)", value_zh: "19 个长期追踪的权威信源（Howard Marks、Nick Maggiulli、Charlie Bilello、Michael Mauboussin、Morgan Housel、Lyn Alden、J.P. Morgan 等）" },
+  { label_en: "Voice", label_zh: "声音层", value_en: "Rex Ink voice kernel — anti-sycophancy review gate, grounded in lived experience", value_zh: "Rex Ink 声音内核——反迎合审稿门禁，只保留亲身验证过的表达" },
+  { label_en: "Publishing", label_zh: "发布管线", value_en: "Research Monograph & E1 chart pipeline — Astro 7 + Tailwind v4 + Cloudflare Pages/R2", value_zh: "深度研究与 E1 图表管线——Astro 7 + Tailwind v4 + Cloudflare Pages/R2" },
+  { label_en: "Sync & Ops", label_zh: "同步与运维", value_en: "Convex live state + WeRead reading sync + automated build logs", value_zh: "Convex 实时状态 + 微信读书同步 + 自动化造物日志", link: "/lab/builder-log/", linkEn: "See the build log →", linkZh: "查看构建日志 →" },
 ];
 
 const meta = {
   title: "Operating System — Rex Liu",
-  description: "How Rex thinks about investing, content, and life.",
+  description: "Investing · Wealth · Life OS — how Rex thinks about cycles, asset allocation, writing, and living freely.",
 };
 
 // Build post lookup for content pillar links
@@ -133,17 +160,17 @@ const recentBooks = (booksData as any[])
 
 <PageLayout meta={meta}>
   <section class="mb-12">
+    <p class="mb-3 font-serif text-xs font-bold tracking-[0.2em] text-[var(--color-brand,#8953d1)] uppercase dark:text-[#a175e8]">
+      <span class="lang-en">Stay Invested in the Game</span>
+      <span class="lang-zh">留在牌桌上</span>
+    </p>
     <h1 class="hero-reveal-text mb-4 font-serif text-4xl font-bold dark:text-white">
       <span class="lang-en">Operating System</span>
       <span class="lang-zh">操作系统</span>
     </h1>
     <p class="hero-reveal-subtitle max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-      <span class="lang-en">This is not an about page. It's how I think.</span>
-      <span class="lang-zh">不为「关于」，只为「思考」。</span>
-    </p>
-    <p class="hero-reveal-subtitle max-w-2xl font-serif text-base leading-relaxed text-gray-500 dark:text-gray-400">
-      <span class="lang-en">Investing, content, life, and the stack behind all of it — reduced into a system I can repeat.</span>
-      <span class="lang-zh">投资、内容、人生，以及支撑它们运转的工具栈——被我压缩成一套可以重复运行的系统。</span>
+      <span class="lang-en">How I think about cycles, asset allocation, writing, and living — distilled into rules I can repeat.</span>
+      <span class="lang-zh">关于周期、资产配置、写作与生活——被我压缩成一套可以重复执行的规则。</span>
     </p>
   </section>
 
@@ -196,16 +223,16 @@ const recentBooks = (booksData as any[])
       </div>
     )}
 
-    <div class="fade-in-up mt-8 rounded-xl border border-gray-200/60 bg-gray-50/50 p-6 dark:border-gray-700/40 dark:bg-[#151515]" style="--delay: 550ms">
+    <div class="fade-in-up mt-8 rounded-xl border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] bg-[var(--color-surface,#fffaef)] p-6 dark:border-white/10 dark:bg-[var(--color-surface,#181818)]" style="--delay: 550ms">
       <a href="/portfolio/" class="group flex items-center justify-between font-serif">
         <div>
-          <p class="mb-1 text-xs font-bold tracking-widest text-[#8953d1] uppercase dark:text-[#a175e8]">
-            <span class="lang-en">Live Portfolio</span>
-            <span class="lang-zh">实盘持仓</span>
+          <p class="mb-1 text-xs font-bold tracking-widest text-[var(--color-brand,#8953d1)] uppercase dark:text-[#a175e8]">
+            <span class="lang-en">Portfolio Framework</span>
+            <span class="lang-zh">配置框架</span>
           </p>
-          <p class="text-sm text-gray-600 dark:text-gray-400">
-            <span class="lang-en">See how these frameworks play out in real positions →</span>
-            <span class="lang-zh">看看这些框架在真实持仓中如何运作 →</span>
+          <p class="text-sm text-[var(--color-muted,#5f5a52)] dark:text-gray-400">
+            <span class="lang-en">Asset buckets, regime model &amp; conviction theses — no amounts →</span>
+            <span class="lang-zh">资产桶位、宏观温度计与持仓逻辑——不公开金额 →</span>
           </p>
         </div>
         <span class="text-2xl text-gray-300 transition-transform group-hover:translate-x-1 dark:text-gray-600">→</span>
@@ -225,21 +252,21 @@ const recentBooks = (booksData as any[])
     </p>
 
     <div class="fade-in-up mb-10" style="--delay: 180ms">
-      <h3 class="mb-4 font-serif text-sm font-bold tracking-wide text-gray-500 uppercase dark:text-gray-400">
-        <span class="lang-en">5 Pillars</span>
-        <span class="lang-zh">五大支柱</span>
+      <h3 class="mb-4 font-serif text-sm font-bold tracking-wide text-[var(--color-muted,#5f5a52)] uppercase dark:text-gray-400">
+        <span class="lang-en">4 Evergreen Pillars</span>
+        <span class="lang-zh">四大常青支柱</span>
       </h3>
       <div class="space-y-6">
         {contentPillars.map((pillar, index) => (
           <div class="fade-in-up" style={`--delay: ${220 + index * 40}ms`}>
             <div class="flex items-baseline gap-3 font-serif">
-              <span class="text-xs text-gray-400 dark:text-gray-500">0{index + 1}</span>
+              <span class="font-mono text-xs text-[var(--color-brand,#8953d1)] dark:text-[#a175e8]">{pillar.code}</span>
               <div>
                 <span class="font-medium dark:text-white">
                   <span class="lang-en">{pillar.en}</span>
                   <span class="lang-zh">{pillar.zh}</span>
                 </span>
-                <span class="text-gray-500 dark:text-gray-400">
+                <span class="text-[var(--color-muted,#5f5a52)] dark:text-gray-400">
                   {" — "}
                   <span class="lang-en">{pillar.desc_en}</span>
                   <span class="lang-zh">{pillar.desc_zh}</span>
@@ -251,7 +278,7 @@ const recentBooks = (booksData as any[])
                 {pillar.posts.map((slug: string) => {
                   const p = postMap.get(slug);
                   return p ? (
-                    <a href={`/posts/${p.id}/`} class="font-serif text-xs text-gray-400 transition-colors hover:text-[#8953d1] dark:text-gray-500 dark:hover:text-[#a175e8]">
+                    <a href={`/posts/${p.id}/`} class="font-serif text-xs text-[var(--color-muted,#5f5a52)] transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:text-gray-400 dark:hover:text-[#a175e8]">
                       {p.data.title}
                     </a>
                   ) : null;
@@ -282,22 +309,18 @@ const recentBooks = (booksData as any[])
     </div>
 
     <div class="fade-in-up" style="--delay: 340ms">
-      <h3 class="mb-4 font-serif text-sm font-bold tracking-wide text-gray-500 uppercase dark:text-gray-400">
-        <span class="lang-en">The Team</span>
-        <span class="lang-zh">团队</span>
+      <h3 class="mb-4 font-serif text-sm font-bold tracking-wide text-[var(--color-muted,#5f5a52)] uppercase dark:text-gray-400">
+        <span class="lang-en">Agent Workflow</span>
+        <span class="lang-zh">智能体协作</span>
       </h3>
       <div class="font-serif text-base leading-relaxed text-gray-600 dark:text-gray-400">
         <p class="mb-3">
-          <span class="lang-en">I run a 6-agent AI team. They write drafts, track KOLs, analyze data, design images, and manage operations — 24/7.</span>
-          <span class="lang-zh">我有一个 6 人 AI Agent 团队。他们写草稿、追踪 KOL、分析数据、设计配图、管理运营——全天候运行。</span>
-        </p>
-        <p class="mb-3 font-medium text-gray-700 dark:text-gray-300">
-          <span class="lang-en">Samantha (brain) · Loki (writer) · Vision (researcher) · Jarvis (coder) · Shuri (designer) · Friday (analyst)</span>
-          <span class="lang-zh">Samantha（主脑）· Loki（写手）· Vision（研究员）· Jarvis（程序员）· Shuri（设计师）· Friday（分析师）</span>
+          <span class="lang-en">I run domain-specialized Hermes agents across Research, Investing, Writing, Knowledge, and Operations. They gather data from 19 authority sources, challenge drafts, build charts, and maintain daily build logs.</span>
+          <span class="lang-zh">我用分域设计的 Hermes Agent 协助研究、投资、写作、知识管理与日常运维——从 19 个权威信源汇总信息、对草稿做质疑核验、生成图表并维护每日造物日志。</span>
         </p>
         <p>
-          <span class="lang-en">I make the decisions. They do the work.</span>
-          <span class="lang-zh">我做决策，他们干活。</span>
+          <span class="lang-en">I make the judgments and own every position. The system handles the repetition.</span>
+          <span class="lang-zh">判断与仓位由我本人负责，重复性的整理与验证交给系统。</span>
         </p>
       </div>
     </div>
@@ -379,14 +402,14 @@ const recentBooks = (booksData as any[])
       </div>
     )}
 
-    <div class="fade-in-up mt-8 rounded-xl border border-gray-200/60 bg-gray-50/50 p-6 dark:border-gray-700/40 dark:bg-[#151515]" style="--delay: 360ms">
+    <div class="fade-in-up mt-8 rounded-xl border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] bg-[var(--color-surface,#fffaef)] p-6 dark:border-white/10 dark:bg-[var(--color-surface,#181818)]" style="--delay: 360ms">
       <a href="/travel/" class="group flex items-center justify-between font-serif">
         <div>
-          <p class="mb-1 text-xs font-bold tracking-widest text-[#8953d1] uppercase dark:text-[#a175e8]">
+          <p class="mb-1 text-xs font-bold tracking-widest text-[var(--color-brand,#8953d1)] uppercase dark:text-[#a175e8]">
             <span class="lang-en">Travel Log</span>
             <span class="lang-zh">旅行足迹</span>
           </p>
-          <p class="text-sm text-gray-600 dark:text-gray-400">
+          <p class="text-sm text-[var(--color-muted,#5f5a52)] dark:text-gray-400">
             <span class="lang-en">Dali, Hong Kong, Hulunbuir — where life happens →</span>
             <span class="lang-zh">大理、香港、呼伦贝尔——生活在别处 →</span>
           </p>
@@ -443,7 +466,7 @@ const recentBooks = (booksData as any[])
     {recentBooks.length > 0 && (
       <div class="fade-in-up mb-6 grid grid-cols-3 gap-4 sm:gap-6" style="--delay: 180ms">
         {recentBooks.map((book: any) => (
-          <div class="group overflow-hidden rounded-lg border border-gray-200/60 bg-gray-50/50 dark:border-gray-700/40 dark:bg-[#151515]">
+          <div class="group overflow-hidden rounded-lg border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] bg-[var(--color-surface,#fffaef)] dark:border-white/10 dark:bg-[var(--color-surface,#181818)]">
             {book.cover && (
               <div class="aspect-[3/4] overflow-hidden">
                 <img src={book.cover} alt={book.titleEn || book.title} class="h-full w-full object-cover transition-transform group-hover:scale-105" loading="lazy" />
@@ -478,39 +501,42 @@ const recentBooks = (booksData as any[])
       <span class="lang-zh">继续探索</span>
     </p>
     <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-      <a href="/portfolio/" class="group rounded-xl border border-gray-200/60 p-5 transition-colors hover:border-[#8953d1]/40 dark:border-gray-700/40 dark:hover:border-[#a175e8]/40">
-        <p class="mb-1 font-serif text-sm font-medium dark:text-white">Portfolio</p>
-        <p class="font-serif text-xs text-gray-500 dark:text-gray-400">
-          <span class="lang-en">Live positions & regime tracker</span>
-          <span class="lang-zh">实盘持仓与宏观温度计</span>
-        </p>
-      </a>
-      <a href="/lab/" class="group rounded-xl border border-gray-200/60 p-5 transition-colors hover:border-[#8953d1]/40 dark:border-gray-700/40 dark:hover:border-[#a175e8]/40">
+      <a href="/portfolio/" class="group rounded-xl border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] bg-[var(--color-surface,#fffaef)] p-5 transition-colors hover:border-[var(--color-brand,#8953d1)]/40 dark:border-white/10 dark:bg-[var(--color-surface,#181818)] dark:hover:border-[#a175e8]/40">
         <p class="mb-1 font-serif text-sm font-medium dark:text-white">
-          <span class="lang-en">AI Lab</span>
-          <span class="lang-zh">AI 实验室</span>
+          <span class="lang-en">Portfolio</span>
+          <span class="lang-zh">持仓</span>
         </p>
-        <p class="font-serif text-xs text-gray-500 dark:text-gray-400">
-          <span class="lang-en">Agent team & builder log</span>
-          <span class="lang-zh">Agent 团队与构建日志</span>
+        <p class="font-serif text-xs text-[var(--color-muted,#5f5a52)] dark:text-gray-400">
+          <span class="lang-en">Buckets, theses &amp; regime model</span>
+          <span class="lang-zh">资产桶位、逻辑与宏观温度计</span>
         </p>
       </a>
-      <a href="/posts/" class="group rounded-xl border border-gray-200/60 p-5 transition-colors hover:border-[#8953d1]/40 dark:border-gray-700/40 dark:hover:border-[#a175e8]/40">
+      <a href="/lab/" class="group rounded-xl border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] bg-[var(--color-surface,#fffaef)] p-5 transition-colors hover:border-[var(--color-brand,#8953d1)]/40 dark:border-white/10 dark:bg-[var(--color-surface,#181818)] dark:hover:border-[#a175e8]/40">
         <p class="mb-1 font-serif text-sm font-medium dark:text-white">
-          <span class="lang-en">Blog</span>
-          <span class="lang-zh">博客</span>
+          <span class="lang-en">Lab</span>
+          <span class="lang-zh">Lab</span>
         </p>
-        <p class="font-serif text-xs text-gray-500 dark:text-gray-400">
-          <span class="lang-en">Essays on investing, crypto & life</span>
-          <span class="lang-zh">投资、加密与生活随笔</span>
+        <p class="font-serif text-xs text-[var(--color-muted,#5f5a52)] dark:text-gray-400">
+          <span class="lang-en">Tools &amp; daily builder log</span>
+          <span class="lang-zh">工具与每日造物日志</span>
         </p>
       </a>
-      <a href="/travel/" class="group rounded-xl border border-gray-200/60 p-5 transition-colors hover:border-[#8953d1]/40 dark:border-gray-700/40 dark:hover:border-[#a175e8]/40">
+      <a href="/posts/" class="group rounded-xl border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] bg-[var(--color-surface,#fffaef)] p-5 transition-colors hover:border-[var(--color-brand,#8953d1)]/40 dark:border-white/10 dark:bg-[var(--color-surface,#181818)] dark:hover:border-[#a175e8]/40">
+        <p class="mb-1 font-serif text-sm font-medium dark:text-white">
+          <span class="lang-en">Archive</span>
+          <span class="lang-zh">文章</span>
+        </p>
+        <p class="font-serif text-xs text-[var(--color-muted,#5f5a52)] dark:text-gray-400">
+          <span class="lang-en">Essays, chartbooks &amp; monographs</span>
+          <span class="lang-zh">随笔、图册与研究专论</span>
+        </p>
+      </a>
+      <a href="/travel/" class="group rounded-xl border border-[var(--color-border-subtle,rgba(0,0,0,0.08))] bg-[var(--color-surface,#fffaef)] p-5 transition-colors hover:border-[var(--color-brand,#8953d1)]/40 dark:border-white/10 dark:bg-[var(--color-surface,#181818)] dark:hover:border-[#a175e8]/40">
         <p class="mb-1 font-serif text-sm font-medium dark:text-white">
           <span class="lang-en">Travel</span>
-          <span class="lang-zh">旅行</span>
+          <span class="lang-zh">旅途</span>
         </p>
-        <p class="font-serif text-xs text-gray-500 dark:text-gray-400">
+        <p class="font-serif text-xs text-[var(--color-muted,#5f5a52)] dark:text-gray-400">
           <span class="lang-en">Footnotes from the road</span>
           <span class="lang-zh">路上的故事</span>
         </p>

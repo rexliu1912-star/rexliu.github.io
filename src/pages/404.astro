@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 
 const meta = {
@@ -7,10 +7,9 @@ const meta = {
 	title: "404 - Page Not Found",
 };
 
-// Get popular posts (most recent published posts)
-const allPosts = await getCollection("post");
+// Get most recent published posts (draft-safe)
+const allPosts = await getAllPosts();
 const popularPosts = allPosts
-	.filter((post) => !post.data.draft)
 	.sort((a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf())
 	.slice(0, 5);
 ---

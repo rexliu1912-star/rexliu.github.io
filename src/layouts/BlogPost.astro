@@ -1,31 +1,80 @@
 ---
+import type { MarkdownHeading } from "astro";
 import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
 import CitableSummary from "@/components/blog/CitableSummary.astro";
 import Comments from "@/components/blog/Comments.astro";
+import HighlightQuote from "@/components/blog/HighlightQuote.astro";
+import ImageLightbox from "@/components/blog/ImageLightbox.astro";
 import MagazineView from "@/components/blog/MagazineView";
 import ReadingProgress from "@/components/blog/ReadingProgress.astro";
 import RelatedPosts from "@/components/blog/RelatedPosts.astro";
 import TagAnimation from "@/components/blog/TagAnimation.astro";
-import { getPostOgImageUrl } from "@/utils/og-image";
-import { getRelatedPosts } from "@/utils/post";
+import TOC from "@/components/blog/TOC.astro";
+import { getAllPosts } from "@/data/post";
+import { getPostOgImageUrl, hasCjkCharacters } from "@/utils/og-image";
+import { detectPostLanguage, getRelatedPosts } from "@/utils/post";
 import BaseLayout from "./Base.astro";
 
 interface Props {
 	post: CollectionEntry<"post">;
+	headings?: MarkdownHeading[] | undefined;
 }
 
-const { post } = Astro.props;
+const { post, headings } = Astro.props;
 
-const allPosts = await getCollection("post");
-const relatedPosts = getRelatedPosts(post, allPosts, 3);
+const allPosts = await getAllPosts();
+const sortedPosts = [...allPosts].sort(
+	(a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+);
+const currentIndex = sortedPosts.findIndex((p) => p.id === post.id);
+const newerPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : undefined;
+const olderPost =
+	currentIndex >= 0 && currentIndex < sortedPosts.length - 1
+		? sortedPosts[currentIndex + 1]
+		: undefined;
+
+const relatedPosts = getRelatedPosts(post, sortedPosts, 3);
 const {
-	data: { title, description, publishDate, originalUrl, tags, coverImage, citableSummary, faq },
+	data: {
+		title,
+		description,
+		publishDate,
+		updatedDate,
+		originalUrl,
+		tags,
+		coverImage,
+		citableSummary,
+		faq,
+	},
 } = post;
 
-const ogImage = getPostOgImageUrl(post.id, post.data);
+const customOgImage = getPostOgImageUrl(post.id, post.data);
+const ogImage =
+	customOgImage ?? (!hasCjkCharacters(title) ? `/og-image/${post.id}.png` : undefined);
 const ogImageAlt = coverImage?.alt || title;
 const articleDate = publishDate.toISOString();
+const updatedDateIso = updatedDate?.toISOString();
+
+const rawBody = (post.body ?? "").replace(/```[\s\S]*?```/g, " ");
+const cjkCount = (rawBody.match(/[\u4e00-\u9fff]/g) || []).length;
+const latinWords = (rawBody.replace(/[\u4e00-\u9fff]/g, " ").match(/[A-Za-z0-9']+/g) || [])
+	.length;
+const wordCount = Math.max(1, latinWords + cjkCount);
+const readingMinutes = Math.max(1, Math.round(latinWords / 220 + cjkCount / 380));
+const timeRequired = `PT${readingMinutes}M`;
+const inLanguage = detectPostLanguage(title, rawBody);
+const isZhPost = inLanguage === "zh-CN";
+const showToc =
+	(headings?.filter((h) => h.depth >= 2 && h.depth <= 3).length ?? 0) >= 3 && wordCount >= 600;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareOnXUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(canonicalUrl)}&via=rexliu`;
+
+const breadcrumbs = [
+	{ name: "Home", url: "/" },
+	{ name: "Archive", url: "/posts/" },
+	{ name: title, url: `/posts/${post.id}/` },
+];
 
 const formatCustomDate = (date: Date) => {
 	const day = date.getDate();
@@ -42,17 +91,35 @@ const formatCustomDate = (date: Date) => {
 };
 
 const displayDate = formatCustomDate(publishDate);
+const displayUpdatedDate = updatedDate ? formatCustomDate(updatedDate) : null;
 ---
 
-<BaseLayout meta={{ title, description, articleDate, faq, ogImage, ogImageAlt }}>
+<BaseLayout
+	meta={{
+		title,
+		description,
+		articleDate,
+		updatedDate: updatedDateIso,
+		faq,
+		ogImage, ogImageAlt,
+		inLanguage,
+		wordCount,
+		timeRequired,
+		keywords: tags,
+		articleSection: tags?.[0] || "Essays",
+		breadcrumbs,
+	}}
+>
 	<ReadingProgress />
 	<div class="mb-16 sm:mt-8">
 		<div class="mb-8">
-			<button
-				onclick="history.back()"
-				class="group flex items-center gap-1 font-serif text-sm text-gray-500 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
+			<a
+				href="/posts/"
+				data-safe-back
+				class="group inline-flex items-center gap-1 font-serif text-sm text-[var(--color-muted,#666)] transition-colors hover:text-[var(--color-brand,#8953d1)]"
 			>
 				<svg
+					aria-hidden="true"
 					xmlns="http://www.w3.org/2000/svg"
 					width="16"
 					height="16"
@@ -66,8 +133,9 @@ const displayDate = formatCustomDate(publishDate);
 				>
 					<polyline points="15 18 9 12 15 6"></polyline>
 				</svg>
-				Back
-			</button>
+				<span class="lang-en">Back to Archive</span>
+				<span class="lang-zh">返回归档</span>
+			</a>
 		</div>
 
 		<article class="flex flex-col gap-4" data-view-root data-view="prose">
@@ -81,27 +149,42 @@ const displayDate = formatCustomDate(publishDate);
 
 			{
 				description && (
-					<p class="font-serif text-lg leading-relaxed text-gray-500 dark:text-gray-400">
+					<p class="font-serif text-lg leading-relaxed text-[var(--color-muted,#666)]">
 						{description}
 					</p>
 				)
 			}
 
-			<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 font-serif text-sm text-gray-400">
+			<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 font-serif text-sm text-[var(--color-muted,#666)]">
 				<time datetime={articleDate}>{displayDate}</time>
+				<span aria-hidden="true">·</span>
+				<span>{isZhPost ? `约 ${readingMinutes} 分钟` : `${readingMinutes} min read`}</span>
+
+				{
+					displayUpdatedDate && updatedDateIso && (
+						<>
+							<span aria-hidden="true">·</span>
+							<span>
+								{isZhPost ? "更新 " : "Updated "}
+								<time datetime={updatedDateIso}>{displayUpdatedDate}</time>
+							</span>
+						</>
+					)
+				}
 
 				{
 					originalUrl && (
 						<>
-							<span>·</span>
+							<span aria-hidden="true">·</span>
 							<a
 								href={originalUrl}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="inline-flex items-center gap-1 font-serif underline decoration-dotted underline-offset-4 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
+								class="inline-flex items-center gap-1 font-serif underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
 							>
 								Original Link
 								<svg
+									aria-hidden="true"
 									xmlns="http://www.w3.org/2000/svg"
 									width="14"
 									height="14"
@@ -124,12 +207,12 @@ const displayDate = formatCustomDate(publishDate);
 				{
 					tags && tags.length > 0 && (
 						<>
-							<span>·</span>
-							<div class="flex items-center gap-3">
+							<span aria-hidden="true">·</span>
+							<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
 								{tags.map((tag: string) => (
 									<a
 										href={`/tags/${tag}/`}
-										class="capitalize transition-colors before:content-['#'] hover:text-[#8953d1] hover:underline hover:decoration-dotted hover:underline-offset-4 dark:hover:text-[#a175e8]"
+										class="capitalize transition-colors before:content-['#'] hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-dotted hover:underline-offset-4"
 									>
 										{tag}
 									</a>
@@ -138,25 +221,79 @@ const displayDate = formatCustomDate(publishDate);
 						</>
 					)
 				}
-				{/* Copy link — after tags, matching digest style */}
-				<span>·</span>
-				<button
-					id="share-btn"
-					class="inline-flex items-center text-gray-400 transition-colors hover:text-[#8953d1] dark:hover:text-[#a175e8]"
-					title="Copy link"
-				>
-					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-				</button>
-				<span id="share-toast" class="font-serif text-xs text-[#8953d1] opacity-0 transition-opacity duration-300">✓</span>
+
+				{/* Share actions: Copy link + Share on X */}
+				<span aria-hidden="true">·</span>
+				<div class="inline-flex items-center gap-2">
+					<button
+						id="share-btn"
+						type="button"
+						class="inline-flex items-center gap-1 text-[var(--color-muted,#666)] transition-colors hover:text-[var(--color-brand,#8953d1)]"
+						title="Copy link"
+						aria-label="Copy article link"
+					>
+						<svg
+							aria-hidden="true"
+							xmlns="http://www.w3.org/2000/svg"
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+							<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+						</svg>
+					</button>
+					<a
+						href={shareOnXUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center text-[var(--color-muted,#666)] transition-colors hover:text-[var(--color-brand,#8953d1)]"
+						title="Share on X"
+						aria-label="Share this article on X"
+					>
+						<svg
+							aria-hidden="true"
+							width="13"
+							height="13"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+						</svg>
+					</a>
+					<span
+						id="share-toast"
+						role="status"
+						aria-live="polite"
+						class="font-serif text-xs text-[var(--color-brand,#8953d1)] opacity-0 transition-opacity duration-300"
+					></span>
+				</div>
 
 				{/* Magazine toggle — right-aligned */}
 				<button
 					type="button"
 					data-view-option="toggle"
-					class="ml-auto flex items-center gap-1 text-gray-400 transition-colors hover:text-[#8953d1] dark:text-gray-500 dark:hover:text-[#a175e8]"
+					class="ml-auto flex items-center gap-1 text-[var(--color-muted,#666)] transition-colors hover:text-[var(--color-brand,#8953d1)]"
 					title="Switch to magazine view"
 				>
-					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<svg
+						aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg"
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
 						<rect x="3" y="3" width="7" height="18"></rect>
 						<rect x="14" y="3" width="7" height="18"></rect>
 					</svg>
@@ -164,7 +301,7 @@ const displayDate = formatCustomDate(publishDate);
 				</button>
 			</div>
 
-			<hr class="my-8 border-dashed border-gray-200 dark:border-gray-700" />
+			<hr class="my-8 border-dashed border-[var(--color-border-subtle,#e5e7eb)]" />
 
 			{citableSummary && <CitableSummary summary={citableSummary} faq={faq} />}
 
@@ -177,16 +314,18 @@ const displayDate = formatCustomDate(publishDate);
 								alt={coverImage.alt}
 								class="w-full object-cover"
 								loading="eager"
+								fetchpriority="high"
+								decoding="async"
 							/>
 						</div>
 						{coverImage.caption && (
-							<figcaption class="mt-2.5 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
+							<figcaption class="mt-2.5 text-xs leading-relaxed text-[var(--color-muted,#666)]">
 								{coverImage.creditUrl ? (
 									<a
 										href={coverImage.creditUrl}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="underline decoration-gray-300 underline-offset-2 transition-colors hover:text-gray-700 dark:decoration-gray-600 dark:hover:text-gray-200"
+										class="underline decoration-gray-300 underline-offset-2 transition-colors hover:text-[var(--color-brand,#8953d1)] dark:decoration-gray-600"
 									>
 										{coverImage.caption}
 									</a>
@@ -199,9 +338,11 @@ const displayDate = formatCustomDate(publishDate);
 				)
 			}
 
+			{showToc && headings && <TOC headings={headings} />}
+
 			<div class="relative view-shell">
 				<div id="blog-post-source" class="js-prose-view view-panel transition-all duration-300 ease-out">
-					<div class="prose prose-lg prose-serif dark:prose-invert max-w-none font-serif">
+					<div data-article-prose class="prose prose-lg prose-serif dark:prose-invert max-w-none font-serif">
 						<slot />
 					</div>
 				</div>
@@ -211,32 +352,145 @@ const displayDate = formatCustomDate(publishDate);
 				</div>
 			</div>
 
+			{/* Quiet editorial follow / share strip */}
+			<aside
+				aria-label="Follow and share"
+				class="mt-10 flex flex-col gap-3 rounded-lg border border-dashed border-[var(--color-border-subtle,#d6cfc2)] bg-[var(--color-surface,#fffaef)] px-5 py-4 font-serif text-sm sm:flex-row sm:items-center sm:justify-between"
+			>
+				<p class="leading-relaxed text-[var(--color-muted,#5a554c)]">
+					<span class="lang-en">
+						Field notes on investing, AI, and sovereign living — no spam, no funnel.
+					</span>
+					<span class="lang-zh">
+						记录投资、AI 与主权生活的真实笔记——无广告，无套路。
+					</span>
+				</p>
+				<div class="flex shrink-0 flex-wrap items-center gap-4 text-xs font-medium">
+					<a
+						href={shareOnXUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-[var(--color-brand,#8953d1)] underline decoration-dotted underline-offset-4 transition-colors hover:opacity-80"
+					>
+						<span class="lang-en">Share on X</span>
+						<span class="lang-zh">分享到 X</span>
+					</a>
+					<a
+						href="https://x.com/rexliu"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-[var(--color-global-text,#222)] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
+					>
+						@rexliu
+					</a>
+					<a
+						href="/rss.xml"
+						class="text-[var(--color-global-text,#222)] underline decoration-dotted underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)]"
+					>
+						RSS
+					</a>
+				</div>
+			</aside>
+
+			{/* Chronological Prev / Next post navigation */}
+			{
+				(newerPost || olderPost) && (
+					<nav
+						aria-label="Post navigation"
+						class="mt-8 grid gap-4 border-t border-dashed border-[var(--color-border-subtle,#e5e7eb)] pt-6 font-serif sm:grid-cols-2"
+					>
+						<div class="flex flex-col">
+							{olderPost && (
+								<a
+									href={`/posts/${olderPost.id}/`}
+									class="group flex flex-col gap-1 no-underline"
+								>
+									<span class="text-xs tracking-wider text-[var(--color-muted,#666)] uppercase">
+										<span class="lang-en">← Previous</span>
+										<span class="lang-zh">← 上一篇</span>
+									</span>
+									<span class="text-sm font-medium text-[var(--color-global-text,#1a1a1a)] transition-colors group-hover:text-[var(--color-brand,#8953d1)]">
+										{olderPost.data.title}
+									</span>
+								</a>
+							)}
+						</div>
+						<div class="flex flex-col sm:items-end sm:text-right">
+							{newerPost && (
+								<a
+									href={`/posts/${newerPost.id}/`}
+									class="group flex flex-col gap-1 no-underline"
+								>
+									<span class="text-xs tracking-wider text-[var(--color-muted,#666)] uppercase">
+										<span class="lang-en">Next →</span>
+										<span class="lang-zh">下一篇 →</span>
+									</span>
+									<span class="text-sm font-medium text-[var(--color-global-text,#1a1a1a)] transition-colors group-hover:text-[var(--color-brand,#8953d1)]">
+										{newerPost.data.title}
+									</span>
+								</a>
+							)}
+						</div>
+					</nav>
+				)
+			}
+
 			<Comments slug={post.id} />
 			<RelatedPosts posts={relatedPosts} />
 		</article>
+		<ImageLightbox />
+		<HighlightQuote title={title} url={canonicalUrl} />
 	</div>
 </BaseLayout>
 
 <script>
+	let shareToastTimer: number | undefined;
+
 	document.addEventListener("astro:page-load", () => {
-		// Copy link button (matching digest style)
-		document.getElementById('share-btn')?.addEventListener('click', async () => {
-			try {
-				await navigator.clipboard.writeText(window.location.href);
-			} catch {
-				const input = document.createElement('input');
-				input.value = window.location.href;
-				document.body.appendChild(input);
-				input.select();
-				document.execCommand('copy');
-				document.body.removeChild(input);
-			}
-			const toast = document.getElementById('share-toast');
-			if (toast) {
-				toast.style.opacity = '1';
-				setTimeout(() => { toast.style.opacity = '0'; }, 2000);
-			}
-		});
+		// Safe Back link: only history.back() when arriving from the same origin
+		const backLink = document.querySelector<HTMLAnchorElement>("[data-safe-back]");
+		if (backLink && backLink.dataset.bound !== "true") {
+			backLink.dataset.bound = "true";
+			backLink.addEventListener("click", (event) => {
+				if (document.referrer) {
+					try {
+						const ref = new URL(document.referrer);
+						if (ref.origin === window.location.origin && window.history.length > 1) {
+							event.preventDefault();
+							window.history.back();
+						}
+					} catch {
+						// fall through to /posts/ href
+					}
+				}
+			});
+		}
+
+		// Copy link button with accessible toast feedback
+		const shareBtn = document.getElementById("share-btn");
+		if (shareBtn && shareBtn.dataset.bound !== "true") {
+			shareBtn.dataset.bound = "true";
+			shareBtn.addEventListener("click", async () => {
+				const toast = document.getElementById("share-toast");
+				let copied = false;
+				try {
+					if (navigator.clipboard?.writeText) {
+						await navigator.clipboard.writeText(window.location.href);
+						copied = true;
+					}
+				} catch {
+					copied = false;
+				}
+				if (toast) {
+					toast.textContent = copied ? "Copied" : "Copy URL from bar";
+					toast.style.opacity = "1";
+					if (shareToastTimer) window.clearTimeout(shareToastTimer);
+					shareToastTimer = window.setTimeout(() => {
+						toast.style.opacity = "0";
+					}, 2200);
+				}
+			});
+		}
 
 		const article = document.querySelector<HTMLElement>("[data-view-root]");
 		const options = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-view-option]"));
@@ -288,16 +542,17 @@ const displayDate = formatCustomDate(publishDate);
 		applyView("prose");
 
 		options.forEach((option) => {
+			if (option.dataset.bound === "true") return;
+			option.dataset.bound = "true";
 			option.addEventListener("click", () => {
 				if (option.dataset.viewOption === "toggle") {
-					// Toggle between views
 					const currentView = article.dataset.view || "prose";
 					const nextView = currentView === "prose" ? "magazine" : "prose";
 					applyView(nextView);
-					// Update toggle label
 					const label = option.querySelector(".js-toggle-label");
 					if (label) label.textContent = nextView === "magazine" ? "Standard" : "Magazine";
-					option.title = nextView === "magazine" ? "Switch to standard view" : "Switch to magazine view";
+					option.title =
+						nextView === "magazine" ? "Switch to standard view" : "Switch to magazine view";
 				} else {
 					const nextView = option.dataset.viewOption === "magazine" ? "magazine" : "prose";
 					applyView(nextView);

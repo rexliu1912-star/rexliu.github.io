@@ -79,8 +79,8 @@ test("getPostOgImageUrl returns undefined when post has no image and determinist
 test("renderOgJpeg produces 1200x630 <500KB JPEG for wide 5:2 covers, >5MB PNGs, and 4:3 charts", async () => {
 	const cases = [
 		"images/posts/bitcoin-dip-trap-2014-2026-cover.jpg",
-		"images/posts/2026-04-07-losing-claude-on-openclaw-cover.png",
-		"images/posts/cross-asset-drawdown-2017-2026.png",
+		"images/posts/2026-04-07-losing-claude-on-openclaw-cover.webp",
+		"images/posts/cross-asset-drawdown-2017-2026.webp",
 	];
 
 	for (const rel of cases) {

@@ -5,6 +5,6 @@ title_zh: "成长星图"
 description_zh: "每个里程碑都是一颗星。从出生到第一句主动说出口的英语，滚动星空看成长。"
 status: "running"
 icon: "🌱"
-url: "/lucky"
+url: "/lucky/"
 order: 7
 ---

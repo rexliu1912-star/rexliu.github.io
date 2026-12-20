@@ -4,7 +4,7 @@ description: "Across twenty cities, six AI agents, and three trading accounts, 2
 publishDate: "2026-12-11"
 tags: ["Asset Allocation", "AI", "Life", "Evergreen"]
 coverImage:
-  src: "/images/posts/2026-a-year-in-review-cover.png"
+  src: "/images/posts/2026-a-year-in-review-cover.webp"
   alt: "J.M.W. Turner, The Fighting Temeraire (1839), cropped 5:2 editorial cover for 2026 Year in Review"
 citableSummary: "In 2026, Rex Liu lived across 20 cities in China, ran a six-agent local AI stack on a Mac Mini M4, and finished -7% YTD in a year when Bitcoin fell over 40% thanks to a 70% cash and yield floor. Auditing what broke across markets, AI automation, daily X posting quotas, and nomadic family life led to a 2027 subtraction ledger and a five-question pre-commitment filter."
 pinned: false
@@ -26,7 +26,7 @@ In my [2025 review](/posts/2025-a-year-in-review/), everything felt like expansi
 
 Earlier this week, I published my [10-year cross-asset drawdown study](/posts/cross-asset-drawdown-2017-2026/), and yesterday I shared the [full 5-bucket breakdown on X](https://x.com/rexliu/status/2130984622192259542)—finishing -7% YTD in a year when Bitcoin fell over 40%:
 
-![Surviving a Red Year: -7% vs -42% BTC — 2026 YTD Scoreboard and 5-Bucket Allocation](/images/posts/2026-investing-in-review-e1.png)
+![Surviving a Red Year: -7% vs -42% BTC — 2026 YTD Scoreboard and 5-Bucket Allocation](/images/posts/2026-investing-in-review-e1.webp)
 
 What the numbers hide is the noise behind them.
 
@@ -113,7 +113,7 @@ Instead of vague resolutions, here is the ledger I am holding myself to next yea
 
 Bookmark this five-question filter before letting a new ticker, AI tool, subscription, or daily obligation into your calendar next year:
 
-![Before You Add Anything in 2027 — 5-Question Pre-Commitment Filter](/images/posts/2027-five-question-filter-e1.png)
+![Before You Add Anything in 2027 — 5-Question Pre-Commitment Filter](/images/posts/2027-five-question-filter-e1.webp)
 
 **My 2027 falsification test:** If cutting half this machinery yields weaker essays, worse portfolio decisions, and slower execution than 2026, then complexity was not the villain—lack of edge was. I will find out in twelve months.
 

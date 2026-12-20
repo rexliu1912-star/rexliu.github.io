@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T22:54:37.657Z",
+  "generated_at": "2026-12-20T06:59:34.732Z",
   "regime": {
     "current": {
       "label": "防御期",
@@ -2326,9 +2326,9 @@
           "id": "funds",
           "label_en": "Funds",
           "label_zh": "基金与现金",
-          "target_pct": 31.2,
+          "target_pct": 30.9,
           "current_pct": 34.3,
-          "drift_pp": 3.1,
+          "drift_pp": 3.4,
           "color": "#3b82f6",
           "sub_tags_en": [
             "Cash & Deposits",
@@ -2344,15 +2344,15 @@
           "note_zh": "现金缓冲 + 保守理财 + 专项资金（买房/教育/应收）",
           "expected_return_pct": 3.8,
           "annual_volatility_pct": 3,
-          "model_target_pct": 31.2,
+          "model_target_pct": 30.9,
           "raw_model_target_pct": 30.9,
           "signal_score": 80.8,
           "model_action": "trim",
           "model_rationale_en": "SOFR 4.17% supports conservative cash/fund carry.",
           "model_rationale_zh": "SOFR 4.17%，保守现金/基金仍有持有收益。",
           "model_current_pct": 34.3,
-          "model_drift_pp": 3.1,
-          "gap_amount": -322761
+          "model_drift_pp": 3.4,
+          "gap_amount": -353814
         },
         {
           "id": "gold",
@@ -2446,9 +2446,9 @@
           "id": "crypto",
           "label_en": "Crypto",
           "label_zh": "加密敞口",
-          "target_pct": 7.6,
+          "target_pct": 7.9,
           "current_pct": 4.4,
-          "drift_pp": -3.2,
+          "drift_pp": -3.5,
           "color": "#f59e0b",
           "sub_tags_en": [
             "BTC",
@@ -2462,21 +2462,21 @@
           "note_zh": "不对称下注——长久期、低相关、高波动核心",
           "expected_return_pct": 12.4,
           "annual_volatility_pct": 44,
-          "model_target_pct": 7.6,
+          "model_target_pct": 7.9,
           "raw_model_target_pct": 8,
           "signal_score": 35.2,
           "model_action": "add",
           "model_rationale_en": "Crypto composite 30.2, fear/greed 11; capped at 15%.",
           "model_rationale_zh": "Crypto composite 30.2，恐惧贪婪 11；上限 15%。",
           "model_current_pct": 4.4,
-          "model_drift_pp": -3.2,
-          "gap_amount": 328413
+          "model_drift_pp": -3.5,
+          "gap_amount": 359466
         }
       ],
       "model": {
         "schema": "portfolio-allocation-model/v1",
         "version": "0.1.0",
-        "generated_at": "2026-12-19T22:54:36.774730+00:00",
+        "generated_at": "2026-12-20T06:59:31.979365+00:00",
         "regime": {
           "name": "neutral",
           "score": 55
@@ -2489,7 +2489,7 @@
       },
       "projected_annual_yield": 561818,
       "risk": {
-        "target_vol": 10,
+        "target_vol": 10.1,
         "current_vol": 7,
         "sharpe_target": 0.19,
         "sharpe_current": 0.18,
@@ -2670,6 +2670,58 @@
     }
   ],
   "positions": [
+    {
+      "symbol": "AAPL",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "US Megacap",
+        "Consumer Tech"
+      ],
+      "sector_tags_zh": [
+        "美股大盘",
+        "消费科技"
+      ],
+      "driver_factors_en": [
+        "Free Cash Flow",
+        "USD",
+        "Regulation"
+      ],
+      "driver_factors_zh": [
+        "自由现金流",
+        "美元",
+        "监管"
+      ],
+      "thesis_en": "Cash flow moat + AI on-device optionality + buyback compound. Hold-forever core.",
+      "thesis_zh": "现金流护城河 + 端侧 AI 期权 + 回购复利。永远不卖核心。",
+      "stage": 7,
+      "status_en": "Long · Core",
+      "status_zh": "长期 · 底仓",
+      "conviction": "high",
+      "horizon": "long",
+      "entry_year": 2024,
+      "layer": "L5",
+      "layer_label_en": "AI Compute",
+      "layer_label_zh": "AI 算力",
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "news": {
+        "summary": "What&#x27;s going on at Apple (NASDAQ:AAPL)? Read today&#x27;s AAPL news from trusted media outlets at MarketBeat.",
+        "sentiment": "positive",
+        "items": [
+          {
+            "title": "AAPL News Today | Why did Apple stock go up today? $AAPL",
+            "snippet": "What&#x27;s going on at Apple (NASDAQ:AAPL)? Read today&#x27;s AAPL news from trusted media outlets at MarketBeat."
+          },
+          {
+            "title": "(AAPL.O) | Stock Price &amp; Latest News | Reuters",
+            "snippet": "About Apple Inc (AAPL.O) Company Information Apple Inc. designs, manufactures and markets smartphones, personal computers, tablets, wearables and acce"
+          }
+        ]
+      },
+      "price": 337.76
+    },
     {
       "symbol": "AVGO",
       "market": "us",
@@ -3354,6 +3406,50 @@
       "daily_change_pct": 0
     },
     {
+      "symbol": "XLE",
+      "market": "us",
+      "flag": "🇺🇸",
+      "sector_tags_en": [
+        "Energy",
+        "Oil & Gas",
+        "Inflation Hedge",
+        "Geopolitical Hedge"
+      ],
+      "sector_tags_zh": [
+        "能源",
+        "石油天然气",
+        "通胀对冲",
+        "地缘风险对冲"
+      ],
+      "driver_factors_en": [
+        "Oil Price",
+        "Inflation",
+        "Geopolitical Risk",
+        "Energy Cash Flow"
+      ],
+      "driver_factors_zh": [
+        "油价",
+        "通胀",
+        "地缘风险",
+        "能源现金流"
+      ],
+      "thesis_en": "Small strategic allocation to U.S. integrated energy, filling the equity account’s prior zero-energy exposure. Its job is to hedge oil-price, inflation and geopolitical shocks—not to provide steady growth. A partial position was opened into strength; remaining capital keeps price discipline.",
+      "thesis_zh": "小比例配置美国综合能源，补足股票仓此前为零的能源敞口；主要承担油价、通胀和地缘冲击对冲，不把它当作平稳增长资产。强势中先建立部分仓位，剩余资金继续遵守价格纪律。",
+      "stage": 7,
+      "status_en": "Active",
+      "status_zh": "持有中",
+      "conviction": "medium",
+      "horizon": "long",
+      "entry_year": 2026,
+      "layer": "satellite",
+      "layer_label_en": "Macro Hedge",
+      "layer_label_zh": "宏观对冲",
+      "stop": null,
+      "target": null,
+      "next_event": null,
+      "price": 60.05
+    },
+    {
       "symbol": "513100",
       "market": "cn",
       "flag": "🇨🇳",
@@ -3878,8 +3974,8 @@
         "label_en": "Funds",
         "label_zh": "基金与现金",
         "current_pct": 34.3,
-        "target_pct": 31.2,
-        "drift_pp": 3.1,
+        "target_pct": 30.9,
+        "drift_pp": 3.4,
         "color": "#3b82f6",
         "sub_tags_en": [
           "Cash & Deposits",
@@ -3933,8 +4029,8 @@
         "label_en": "Crypto",
         "label_zh": "加密敞口",
         "current_pct": 4.4,
-        "target_pct": 7.6,
-        "drift_pp": -3.2,
+        "target_pct": 7.9,
+        "drift_pp": -3.5,
         "color": "#f59e0b",
         "sub_tags_en": [
           "BTC",
@@ -4153,7 +4249,7 @@
     }
   ],
   "stats": {
-    "active_positions": 19,
+    "active_positions": 21,
     "markets": 3,
     "tracked_rules": 4,
     "upcoming_events": 0,
@@ -9518,12 +9614,6 @@
   },
   "analytics_history": [
     {
-      "date": "2026-09-19",
-      "health": 3.8,
-      "portfolio_beta": 1.45,
-      "equity_beta": 1.44
-    },
-    {
       "date": "2026-09-20",
       "health": 3.8,
       "portfolio_beta": 1.45,
@@ -10053,6 +10143,12 @@
     },
     {
       "date": "2026-12-19",
+      "health": 3.5,
+      "portfolio_beta": 1.17,
+      "equity_beta": 1.03
+    },
+    {
+      "date": "2026-12-20",
       "health": 3.5,
       "portfolio_beta": 1.17,
       "equity_beta": 1.03
