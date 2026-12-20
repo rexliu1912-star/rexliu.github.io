@@ -16,7 +16,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 	return paginate(allPostsByDate, {
 		pageSize: MAX_POSTS_PER_PAGE,
-		props: { uniqueTagsWithCounts, totalTagsCount, totalPostsCount: allPosts.length },
+		props: { uniqueTagsWithCounts, totalTagsCount },
 	});
 }) satisfies GetStaticPaths;
 
@@ -24,10 +24,9 @@ interface Props {
 	page: Page<CollectionEntry<"post">>;
 	uniqueTagsWithCounts: [string, number][];
 	totalTagsCount: number;
-	totalPostsCount: number;
 }
 
-const { page, uniqueTagsWithCounts, totalTagsCount, totalPostsCount } = Astro.props;
+const { page, uniqueTagsWithCounts, totalTagsCount } = Astro.props;
 
 const meta = {
 	description: "Read my full archive of essays organized by year — in English and Chinese.",
@@ -49,48 +48,44 @@ for (const p of page.data) {
 ---
 
 <PageLayout meta={meta}>
-	<div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-		<div>
-			<h1 class="font-serif text-3xl font-bold text-black dark:text-white">
-				<span class="lang-en">Archive</span>
-				<span class="lang-zh">文章归档</span>
-			</h1>
-			<p class="mt-2 font-serif text-sm text-[var(--color-muted,#5f5a52)] dark:text-[var(--color-muted,#a3a3a3)]">
-				<span class="lang-en">{totalPostsCount} essays in English &amp; Chinese</span>
-				<span class="lang-zh">共 {totalPostsCount} 篇中英文文章</span>
-			</p>
-		</div>
+	<div class="mb-12 flex flex-wrap items-baseline justify-between gap-4">
+		<h1 class="font-serif text-3xl font-bold text-black dark:text-white">
+			<span class="lang-en">Archive</span>
+			<span class="lang-zh">文章归档</span>
+		</h1>
 
 		<div
 			role="group"
 			aria-label="Filter posts by language"
 			data-archive-filter
-			class="inline-flex w-fit items-center gap-1 rounded-md border border-[var(--color-border-subtle,rgba(0,0,0,0.1))] p-0.5 font-serif text-xs dark:border-white/12"
+			class="inline-flex items-center gap-2 font-serif text-sm"
 		>
 			<button
 				type="button"
 				data-filter="all"
 				aria-pressed="true"
-				class="archive-filter-btn is-active cursor-pointer rounded px-2.5 py-1 transition-colors"
+				class="archive-filter-btn is-active cursor-pointer bg-transparent p-0 transition-colors"
 			>
 				<span class="lang-en">All</span><span class="lang-zh">全部</span>
-				<span class="ml-1 opacity-60">{page.data.length}</span>
+				<span class="ml-0.5 text-xs opacity-60">{page.data.length}</span>
 			</button>
+			<span aria-hidden="true" class="text-gray-300 dark:text-zinc-600">·</span>
 			<button
 				type="button"
 				data-filter="en"
 				aria-pressed="false"
-				class="archive-filter-btn cursor-pointer rounded px-2.5 py-1 transition-colors"
+				class="archive-filter-btn cursor-pointer bg-transparent p-0 transition-colors"
 			>
-				EN <span class="ml-1 opacity-60">{enCount}</span>
+				EN <span class="ml-0.5 text-xs opacity-60">{enCount}</span>
 			</button>
+			<span aria-hidden="true" class="text-gray-300 dark:text-zinc-600">·</span>
 			<button
 				type="button"
 				data-filter="zh"
 				aria-pressed="false"
-				class="archive-filter-btn cursor-pointer rounded px-2.5 py-1 transition-colors"
+				class="archive-filter-btn cursor-pointer bg-transparent p-0 transition-colors"
 			>
-				中文 <span class="ml-1 opacity-60">{zhCount}</span>
+				中文 <span class="ml-0.5 text-xs opacity-60">{zhCount}</span>
 			</button>
 		</div>
 	</div>
@@ -129,24 +124,19 @@ for (const p of page.data) {
 											<div class="flex items-baseline justify-between gap-x-4">
 												<a
 													href={`/posts/${p.id}/`}
-													class="font-serif text-lg font-medium text-black decoration-[var(--color-brand,#8953d1)]/30 underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-[var(--color-brand,#8953d1)] sm:text-xl dark:text-white dark:decoration-zinc-500 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
+													class="font-serif text-xl font-medium text-black decoration-[var(--color-brand,#8953d1)]/30 underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-[var(--color-brand,#8953d1)] dark:text-white dark:decoration-zinc-500 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
 												>
 													{p.data.title}
 												</a>
-												<div class="flex shrink-0 items-baseline gap-2">
-													<span class="font-sans text-[10px] tracking-wide text-[var(--color-muted,#5f5a52)] uppercase opacity-65">
-														{postLang === "zh" ? "中" : "EN"}
-													</span>
-													<time
-														datetime={p.data.publishDate.toISOString()}
-														class="font-serif text-xs text-[var(--color-muted,#5f5a52)] dark:text-[var(--color-muted,#a3a3a3)]"
-													>
-														{p.data.publishDate.toLocaleDateString("en-US", {
-															month: "short",
-															day: "numeric",
-														})}
-													</time>
-												</div>
+												<time
+													datetime={p.data.publishDate.toISOString()}
+													class="shrink-0 font-serif text-sm text-gray-400 dark:text-zinc-500"
+												>
+													{p.data.publishDate.toLocaleDateString("en-US", {
+														month: "short",
+														day: "numeric",
+													})}
+												</time>
 											</div>
 										</li>
 									);
@@ -232,18 +222,17 @@ for (const p of page.data) {
 
 <style>
 	.archive-filter-btn {
-		color: var(--color-muted, #5f5a52);
+		color: var(--color-gray-400, #7a746c);
 	}
 	.archive-filter-btn:hover {
 		color: var(--color-brand, #8953d1);
 	}
 	.archive-filter-btn.is-active {
-		background: var(--color-brand, #8953d1);
-		color: #fff;
+		color: var(--color-brand, #8953d1);
+		font-weight: 500;
 	}
 	:global([data-theme="dark"]) .archive-filter-btn.is-active {
-		background: #a175e8;
-		color: #151515;
+		color: #a175e8;
 	}
 </style>
 
