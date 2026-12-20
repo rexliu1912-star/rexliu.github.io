@@ -2,6 +2,7 @@
 import ActivityGraph from "@/components/ActivityGraph.astro";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
+import { postTransitionName } from "@/utils/post";
 
 const allPosts = await getAllPosts();
 const sortedPosts = allPosts.sort(
@@ -65,17 +66,19 @@ function formatHomeDate(date: Date) {
 			</a>
 		</div>
 
-		<div class="space-y-12">
+		<div class="space-y-12" data-essay-list>
 			{
 				postsToDisplay.map((p, index) => (
 					<article
+						data-essay-item
 						class="glow-card fade-in-up flex flex-col"
 						style={`--delay: ${Math.min(300 + index * 80, 800)}ms`}
 					>
 						<div class="mb-3 flex items-baseline justify-between">
 							<a
 								href={`/posts/${p.id}/`}
-								class="group/title font-serif text-xl font-medium text-black transition-colors hover:text-[var(--color-brand,#8953d1)] dark:text-white dark:hover:text-[#a175e8]"
+								transition:name={postTransitionName(p.id)}
+								class="group/title inline-block font-serif text-xl font-medium text-black transition-[color,transform] duration-200 hover:translate-x-[2px] hover:text-[var(--color-brand,#8953d1)] motion-reduce:hover:translate-x-0 dark:text-white dark:hover:text-[#a175e8]"
 							>
 								{p.data.pinned && (
 									<span class="mr-2 text-base font-normal text-gray-400 transition-colors group-hover/title:text-[var(--color-brand,#8953d1)] dark:text-gray-500 dark:group-hover/title:text-[#a175e8]">

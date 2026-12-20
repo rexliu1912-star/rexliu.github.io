@@ -1,11 +1,14 @@
 /**
  * Editorial animation utilities for rexliu.io
- * Idempotent across Astro View Transitions, GPU-composited, reduced-motion safe.
+ * Ink-settle intro (once per session), idempotent across Astro View Transitions,
+ * GPU-composited, reduced-motion safe.
  */
 
 let scrollObserver: IntersectionObserver | null = null;
 let themeObserver: MutationObserver | null = null;
 let themeTimer: number | null = null;
+
+const INTRO_KEY = "rex-intro-played";
 
 function prefersReducedMotion(): boolean {
 	return (
@@ -14,119 +17,45 @@ function prefersReducedMotion(): boolean {
 	);
 }
 
-function containsCJK(text: string): boolean {
-	return /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(text);
+function hasPlayedIntro(): boolean {
+	try {
+		return sessionStorage.getItem(INTRO_KEY) === "1";
+	} catch {
+		return false;
+	}
 }
 
-function wrapCharsSafely(container: HTMLElement, startIndex: number): number {
-	const text = container.textContent ?? "";
-	const frag = document.createDocumentFragment();
-	let idx = startIndex;
-
-	for (const char of Array.from(text)) {
-		if (char === " " || char === "\n" || char === "\t") {
-			frag.appendChild(document.createTextNode(char));
-			continue;
-		}
-		const span = document.createElement("span");
-		span.className = "char-reveal";
-		span.style.setProperty("--char-index", String(idx++));
-		span.textContent = char;
-		frag.appendChild(span);
+function markIntroPlayed(): void {
+	try {
+		sessionStorage.setItem(INTRO_KEY, "1");
+	} catch {
+		// Ignore storage restrictions
 	}
-
-	container.replaceChildren(frag);
-	return idx;
-}
-
-function wrapWordsSafely(container: HTMLElement, startIndex: number): number {
-	const text = container.textContent ?? "";
-	if (!text.trim()) return startIndex;
-
-	// For CJK-heavy lines without spaces, reveal the line smoothly as one unit
-	if (containsCJK(text) && !text.includes(" ")) {
-		const span = document.createElement("span");
-		span.className = "word-reveal";
-		span.style.setProperty("--word-index", (startIndex * 0.03).toFixed(3));
-		span.textContent = text;
-		container.replaceChildren(span);
-		return startIndex + 1;
-	}
-
-	const frag = document.createDocumentFragment();
-	let idx = startIndex;
-	const parts = text.split(/(\s+)/);
-
-	for (const part of parts) {
-		if (!part) continue;
-		if (part.trim() === "") {
-			frag.appendChild(document.createTextNode(part));
-			continue;
-		}
-		const span = document.createElement("span");
-		span.className = "word-reveal";
-		span.style.setProperty("--word-index", (idx++ * 0.03).toFixed(3));
-		span.textContent = part;
-		frag.appendChild(span);
-	}
-
-	container.replaceChildren(frag);
-	return idx;
 }
 
 /**
- * 1. Hero text reveal animation (idempotent + bilingual safe + zero innerHTML injection)
+ * 1. Hero ink-settle entrance (first visit only; instant on repeat visits)
  */
 export function initTextReveal() {
-	const reduced = prefersReducedMotion();
 	const heroTitles = document.querySelectorAll<HTMLElement>(".hero-reveal-text");
 	const heroSubtitles = document.querySelectorAll<HTMLElement>(".hero-reveal-subtitle");
+	if (heroTitles.length === 0 && heroSubtitles.length === 0) return;
 
-	for (const heroTitle of heroTitles) {
-		if (heroTitle.dataset.revealBound === "true") continue;
-		heroTitle.dataset.revealBound = "true";
+	const reduced = prefersReducedMotion();
+	const repeatVisit = hasPlayedIntro();
 
-		if (reduced) {
-			heroTitle.classList.add("revealed");
-			continue;
-		}
-
-		const langSpans = heroTitle.querySelectorAll<HTMLElement>(".lang-en, .lang-zh");
-		if (langSpans.length > 0) {
-			for (const span of langSpans) {
-				wrapCharsSafely(span, 0);
-			}
-		} else {
-			wrapCharsSafely(heroTitle, 0);
-		}
-
-		requestAnimationFrame(() => {
-			heroTitle.classList.add("revealed");
-		});
+	if (reduced || repeatVisit) {
+		document.documentElement.classList.add("intro-done");
+		for (const el of heroTitles) el.classList.add("revealed");
+		for (const el of heroSubtitles) el.classList.add("revealed");
+		return;
 	}
 
-	for (const heroSubtitle of heroSubtitles) {
-		if (heroSubtitle.dataset.revealBound === "true") continue;
-		heroSubtitle.dataset.revealBound = "true";
-
-		if (reduced) {
-			heroSubtitle.classList.add("revealed");
-			continue;
-		}
-
-		const langSpans = heroSubtitle.querySelectorAll<HTMLElement>(".lang-en, .lang-zh");
-		if (langSpans.length > 0) {
-			for (const span of langSpans) {
-				wrapWordsSafely(span, 0);
-			}
-		} else {
-			wrapWordsSafely(heroSubtitle, 0);
-		}
-
-		requestAnimationFrame(() => {
-			heroSubtitle.classList.add("revealed");
-		});
-	}
+	requestAnimationFrame(() => {
+		for (const el of heroTitles) el.classList.add("revealed");
+		for (const el of heroSubtitles) el.classList.add("revealed");
+		markIntroPlayed();
+	});
 }
 
 /**

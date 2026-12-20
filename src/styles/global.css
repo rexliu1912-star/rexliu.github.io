@@ -2,11 +2,29 @@
 /* config for tailwindcss-typography plugin */
 @config "../../tailwind.config.ts";
 
+/* Self-hosted variable Newsreader serif (optical sizing 6..72, weight 400..700) */
+@font-face {
+	font-family: "Newsreader";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("/fonts/newsreader-latin.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Newsreader";
+	font-style: italic;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("/fonts/newsreader-italic-latin.woff2") format("woff2");
+}
+
 /* use a selector-based strategy for dark mode */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* Warm-paper editorial design tokens */
 @theme {
+	--font-serif: "Newsreader", "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, Cambria, "Times New Roman", serif;
 	--color-global-bg: #fff8eb;
 	--color-global-text: oklch(20% 0.008 235);
 	--color-link: #6b3fa0;
@@ -120,6 +138,38 @@
 
 	:target {
 		scroll-margin-block: 5ex;
+	}
+
+	body,
+	.font-serif,
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-optical-sizing: auto;
+		font-kerning: normal;
+		font-feature-settings: "kern" 1, "liga" 1;
+	}
+
+	/* Subtle cotton-paper SVG grain texture */
+	body::after {
+		content: "";
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: 9999;
+		opacity: 0.025;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+		background-repeat: repeat;
+		background-size: 220px 220px;
+	}
+
+	html[data-theme="dark"] body::after {
+		opacity: 0.032;
+	}
+
+	html[data-mood="rainy"] body::after {
+		opacity: 0.02;
 	}
 
 	:focus-visible {
@@ -279,50 +329,58 @@ html[data-mood="rainy"] {
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Text Reveal Animation (Hero Section)
+   1. Ink-Settle Hero Entrance (first visit only; instant on html.intro-done)
    -------------------------------------------------------------------------- */
 
-.char-reveal {
-	display: inline-block;
+.hero-reveal-text {
 	opacity: 0;
-	transform: translateY(14px);
-	animation: charReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-	animation-delay: calc(var(--char-index, 0) * 32ms);
+	filter: blur(4px);
+	transform: translateY(6px);
+	transition:
+		opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+		filter 380ms cubic-bezier(0.22, 1, 0.36, 1),
+		transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes charReveal {
-	from {
-		opacity: 0;
-		transform: translateY(14px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-.word-reveal {
-	display: inline-block;
+.hero-reveal-subtitle {
 	opacity: 0;
-	transform: translateY(10px);
-	animation: wordReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-	animation-delay: calc(var(--word-index, 0) * 1s);
+	transform: translateY(6px);
+	transition:
+		opacity 360ms cubic-bezier(0.22, 1, 0.36, 1) 70ms,
+		transform 360ms cubic-bezier(0.22, 1, 0.36, 1) 70ms;
 }
 
-@keyframes wordReveal {
-	from {
-		opacity: 0;
-		transform: translateY(10px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
+.hero-reveal-text.revealed,
+.hero-reveal-subtitle.revealed {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
 }
 
-.hero-reveal-text.revealed .char-reveal,
-.hero-reveal-subtitle.revealed .word-reveal {
-	animation-play-state: running;
+html.intro-done .hero-reveal-text,
+html.intro-done .hero-reveal-subtitle {
+	opacity: 1 !important;
+	filter: none !important;
+	transform: none !important;
+	transition: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   1b. Editorial Focus Dimming (desktop fine pointer)
+   -------------------------------------------------------------------------- */
+
+[data-essay-item] {
+	transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-essay-item].visible {
+	transition-delay: 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	[data-essay-list]:has([data-essay-item]:hover) [data-essay-item]:not(:hover) {
+		opacity: 0.46;
+	}
 }
 
 /* --------------------------------------------------------------------------
@@ -459,12 +517,15 @@ html.theme-transitioning * {
 		scroll-behavior: auto !important;
 	}
 
+	.hero-reveal-text,
+	.hero-reveal-subtitle,
 	.char-reveal,
 	.word-reveal,
 	.fade-in-up,
 	.fade-in,
 	.stagger-fade {
 		opacity: 1 !important;
+		filter: none !important;
 		transform: none !important;
 		animation: none !important;
 		transition: none !important;
@@ -494,6 +555,10 @@ html.theme-transitioning * {
 	.toc-details,
 	.activity-wrapper,
 	.related-posts {
+		display: none !important;
+	}
+
+	body::after {
 		display: none !important;
 	}
 
@@ -587,6 +652,12 @@ html[data-lang="zh"] .lang-en {
    View Transitions (Astro ClientRouter)
    ========================================================================== */
 
+/* Shared-element View Transitions physics */
+::view-transition-group(*) {
+	animation-duration: 320ms;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Suppress full-page root crossfade during normal nav; ThemeToggle overrides via WAAPI */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -603,7 +674,7 @@ html[data-lang="zh"] .lang-en {
 @keyframes page-fade-in {
 	from {
 		opacity: 0;
-		transform: translateY(8px);
+		transform: translateY(6px);
 	}
 	to {
 		opacity: 1;
@@ -618,16 +689,16 @@ html[data-lang="zh"] .lang-en {
 	}
 	to {
 		opacity: 0;
-		transform: translateY(-6px);
+		transform: translateY(-4px);
 	}
 }
 
 ::view-transition-old(main-content) {
-	animation: page-fade-out 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation: page-fade-out 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-new(main-content) {
-	animation: page-fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation: page-fade-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ==========================================================================

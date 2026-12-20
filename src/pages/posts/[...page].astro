@@ -5,6 +5,7 @@ import { getAllPosts, getUniqueTagsWithCount, groupPostsByYear } from "@/data/po
 import { detectPostLang } from "@/i18n/utils";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
+import { postTransitionName } from "@/utils/post";
 
 export const getStaticPaths = (async ({ paginate }) => {
 	const MAX_POSTS_PER_PAGE = 99;
@@ -91,7 +92,7 @@ for (const p of page.data) {
 	</div>
 
 	<div class="grid sm:grid-cols-[3fr_1fr] sm:gap-x-12 sm:gap-y-16">
-		<div data-archive-list>
+		<div data-archive-list data-essay-list>
 			{
 				descYearKeys.map((yearKey) => {
 					const yearPosts = groupedByYear[yearKey] ?? [];
@@ -118,12 +119,14 @@ for (const p of page.data) {
 									return (
 										<li
 											data-post-lang={postLang}
+											data-essay-item
 											class="fade-in-up flex flex-col"
 											style={`--delay: ${Math.min(descYearKeys.indexOf(yearKey) * 80 + (i + 1) * 30, 500)}ms`}
 										>
 											<div class="flex items-baseline justify-between gap-x-4">
 												<a
 													href={`/posts/${p.id}/`}
+													transition:name={postTransitionName(p.id)}
 													class="font-serif text-xl font-medium text-black decoration-[var(--color-brand,#8953d1)]/30 underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-[var(--color-brand,#8953d1)] dark:text-white dark:decoration-zinc-500 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
 												>
 													{p.data.title}
