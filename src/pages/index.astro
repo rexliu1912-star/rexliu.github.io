@@ -1,7 +1,6 @@
 ---
 import ActivityGraph from "@/components/ActivityGraph.astro";
 import { getAllPosts } from "@/data/post";
-import { detectPostLang } from "@/i18n/utils";
 import PageLayout from "@/layouts/Base.astro";
 
 const allPosts = await getAllPosts();
@@ -18,44 +17,6 @@ const otherPosts = sortedPosts
 	.slice(0, MAX_POSTS - pinnedPosts.length);
 
 const postsToDisplay = [...pinnedPosts, ...otherPosts];
-
-const exploreLinks = [
-	{
-		href: "/portfolio/",
-		titleEn: "Chartbook",
-		titleZh: "配置框架",
-		descEn: "Equities, BTC, gold & cash",
-		descZh: "美股、BTC、黄金与现金",
-	},
-	{
-		href: "/posts/",
-		titleEn: "Wealth Ladder",
-		titleZh: "财富阶梯",
-		descEn: "Essays & research memos",
-		descZh: "长文、研报与复盘",
-	},
-	{
-		href: "/library/",
-		titleEn: "Library",
-		titleZh: "书影音",
-		descEn: "Books & thinkers studied",
-		descZh: "经典书目与笔记",
-	},
-	{
-		href: "/os/",
-		titleEn: "Life OS",
-		titleZh: "操作系统",
-		descEn: "Frameworks & stack",
-		descZh: "决策规则与工具栈",
-	},
-	{
-		href: "/lab/",
-		titleEn: "Lab",
-		titleZh: "Lab",
-		descEn: "Tools & build log",
-		descZh: "小工具与造物日志",
-	},
-];
 
 const meta = {
 	description:
@@ -75,123 +36,70 @@ function formatHomeDate(date: Date) {
 ---
 
 <PageLayout meta={meta}>
-	<section class="mb-8">
-		<p class="mb-3 font-serif text-xs font-bold tracking-[0.2em] text-[var(--color-brand,#8953d1)] uppercase dark:text-[#a175e8]">
-			<span class="lang-en">Investing · Wealth · Life OS</span>
-			<span class="lang-zh">投资 · 财富 · 人生操作系统</span>
-		</p>
-		<h1 class="hero-reveal-text mb-4 font-serif text-4xl font-bold tracking-tight dark:text-white">
+	<section class="mb-6">
+		<h1 class="hero-reveal-text mb-4 font-serif text-4xl font-bold dark:text-white">
 			Rex Liu
 		</h1>
-		<p class="hero-reveal-subtitle lang-en max-w-2xl font-serif text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-			Investing across cycles since 2017. Data charts and frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold &amp; cash. Also tracking @snek.
+		<p class="hero-reveal-subtitle lang-en max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+			Investing across cycles since 2017. Data charts and frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold &amp; cash.
 		</p>
-		<p class="hero-reveal-subtitle lang-zh max-w-2xl font-serif text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-			2017 年起穿越周期的投资者。用历史数据图表与框架，记录财富阶梯、资产配置与留在牌桌上的方法——美股、BTC、黄金与现金。也持续跟踪 @snek。
+		<p class="hero-reveal-subtitle lang-zh max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+			2017 年起穿越周期的投资者。用数据图表与框架，记录财富、资产配置与长期留在牌桌上的方法——美股、BTC、黄金与现金。
 		</p>
 	</section>
 
-	<nav
-		aria-label="Explore sections"
-		class="fade-in-up mb-10 border-y border-[var(--color-border-subtle,rgba(0,0,0,0.08))] py-4 dark:border-white/10"
-		style="--delay: 80ms"
-	>
-		<div class="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-5">
-			{
-				exploreLinks.map((item) => (
-					<a
-						href={item.href}
-						class="group flex flex-col font-serif transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)]"
-					>
-						<span class="text-sm font-medium text-black group-hover:text-[var(--color-brand,#8953d1)] dark:text-white dark:group-hover:text-[#a175e8]">
-							<span class="lang-en">{item.titleEn}</span>
-							<span class="lang-zh">{item.titleZh}</span>
-							<span class="ml-1 text-xs opacity-40 transition-transform group-hover:translate-x-0.5 group-hover:opacity-90">
-								→
-							</span>
-						</span>
-						<span class="text-xs text-[var(--color-muted,#5f5a52)] dark:text-[var(--color-muted,#a3a3a3)]">
-							<span class="lang-en">{item.descEn}</span>
-							<span class="lang-zh">{item.descZh}</span>
-						</span>
-					</a>
-				))
-			}
-		</div>
-	</nav>
-
 	<ActivityGraph />
 
-	<section aria-label="Blog post list" class="fade-in-up mt-12" style="--delay: 120ms">
-		<div class="mb-8 flex items-baseline justify-between gap-4">
-			<h2 class="font-serif text-xs font-bold tracking-widest text-[var(--color-muted,#5f5a52)] uppercase dark:text-[var(--color-muted,#a3a3a3)]">
+	<section aria-label="Blog post list" class="fade-in-up" style="--delay: 100ms">
+		<div class="fade-in-up mb-8 flex items-baseline justify-between gap-4" style="--delay: 200ms">
+			<h2 class="font-serif text-xs font-bold tracking-widest text-gray-400 uppercase dark:text-gray-500">
 				<span class="lang-en">Essays</span>
-				<span class="lang-zh">最新文章</span>
+				<span class="lang-zh">文章</span>
 			</h2>
 			<a
 				href="/posts/"
-				class="font-serif text-xs text-[var(--color-muted,#5f5a52)] transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:text-[var(--color-muted,#a3a3a3)] dark:hover:text-[#a175e8]"
+				class="font-serif text-xs text-gray-400 transition-colors hover:text-[var(--color-brand,#8953d1)] dark:text-gray-500 dark:hover:text-[#a175e8]"
 			>
 				<span class="lang-en">All {allPosts.length} →</span>
 				<span class="lang-zh">全部 {allPosts.length} 篇 →</span>
 			</a>
 		</div>
 
-		<div class="space-y-10">
+		<div class="space-y-12">
 			{
-				postsToDisplay.map((p, index) => {
-					const postLang = detectPostLang(p.data.title, p.body);
-					return (
-						<article
-							class="glow-card fade-in-up flex flex-col"
-							style={`--delay: ${Math.min(180 + index * 60, 660)}ms`}
-						>
-							<div class="mb-2 flex items-baseline justify-between gap-4">
-								<a
-									href={`/posts/${p.id}/`}
-									class="group/title font-serif text-xl font-medium text-black transition-colors hover:text-[var(--color-brand,#8953d1)] dark:text-white dark:hover:text-[#a175e8]"
-								>
-									{p.data.pinned && (
-										<span class="mr-2 text-sm font-normal text-[var(--color-muted,#5f5a52)] transition-colors group-hover/title:text-[var(--color-brand,#8953d1)] dark:group-hover/title:text-[#a175e8]">
-											[Pinned]
-										</span>
-									)}
-									{p.data.title}
-								</a>
-								<div class="flex shrink-0 items-baseline gap-2">
-									{postLang === "zh" && (
-										<span class="font-sans text-[10px] tracking-wide text-[var(--color-muted,#5f5a52)] uppercase opacity-75">
-											中
-										</span>
-									)}
-									<time
-										datetime={p.data.publishDate.toISOString()}
-										class="font-serif text-xs text-[var(--color-muted,#5f5a52)] dark:text-[var(--color-muted,#a3a3a3)]"
-									>
-										{formatHomeDate(p.data.publishDate)}
-									</time>
-								</div>
-							</div>
+				postsToDisplay.map((p, index) => (
+					<article
+						class="glow-card fade-in-up flex flex-col"
+						style={`--delay: ${Math.min(300 + index * 80, 800)}ms`}
+					>
+						<div class="mb-3 flex items-baseline justify-between">
+							<a
+								href={`/posts/${p.id}/`}
+								class="group/title font-serif text-xl font-medium text-black transition-colors hover:text-[var(--color-brand,#8953d1)] dark:text-white dark:hover:text-[#a175e8]"
+							>
+								{p.data.pinned && (
+									<span class="mr-2 text-base font-normal text-gray-400 transition-colors group-hover/title:text-[var(--color-brand,#8953d1)] dark:text-gray-500 dark:group-hover/title:text-[#a175e8]">
+										[Pinned]
+									</span>
+								)}
+								{p.data.title}
+							</a>
+							<time
+								datetime={p.data.publishDate.toISOString()}
+								class="ml-4 shrink-0 font-serif text-sm text-gray-400/80"
+							>
+								{formatHomeDate(p.data.publishDate)}
+							</time>
+						</div>
 
-							{p.data.description && (
-								<p class="line-clamp-2 max-w-3xl overflow-hidden font-serif text-base leading-relaxed text-gray-600 dark:text-gray-400">
-									{p.data.description}
-								</p>
-							)}
-						</article>
-					);
-				})
+						{p.data.description && (
+							<p class="line-clamp-2 max-w-3xl overflow-hidden font-serif text-base leading-relaxed text-gray-600 dark:text-gray-400">
+								{p.data.description}
+							</p>
+						)}
+					</article>
+				))
 			}
-		</div>
-
-		<div class="mt-12 border-t border-[var(--color-border-subtle,rgba(0,0,0,0.08))] pt-6 dark:border-white/10">
-			<a
-				href="/posts/"
-				class="inline-flex items-center gap-1.5 font-serif text-sm font-medium text-black transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:text-white dark:hover:text-[#a175e8]"
-			>
-				<span class="lang-en">Browse all {allPosts.length} essays →</span>
-				<span class="lang-zh">浏览全部 {allPosts.length} 篇文章 →</span>
-			</a>
 		</div>
 	</section>
 </PageLayout>

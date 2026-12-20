@@ -12,7 +12,7 @@ const {
 
 <li class={depth > 2 ? "ms-2.5" : ""}>
 	<a
-		class={`toc-link line-clamp-2 block border-s-2 border-transparent ps-2 font-serif leading-snug transition-colors hover:text-[var(--color-brand)] ${depth <= 2 ? "mt-2 text-xs text-[var(--color-global-text)]" : "mt-1.5 text-[11px] text-[var(--color-muted)]"}`}
+		class={`toc-link line-clamp-2 block border-s-[1.5px] border-transparent ps-2 font-serif text-[13px] leading-relaxed text-gray-400 transition-colors hover:text-[var(--color-brand)] ${depth <= 2 ? "mt-2" : "mt-1"}`}
 		href={`#${slug}`}
 	>
 		{text}
@@ -32,6 +32,5 @@ const {
 	.toc-link.is-active {
 		border-inline-start-color: var(--color-brand);
 		color: var(--color-brand);
-		font-weight: 600;
 	}
 </style>
