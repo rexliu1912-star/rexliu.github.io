@@ -16,13 +16,13 @@ function isActive(linkPath: string): boolean {
 ---
 
 <header
-	class="sticky top-0 z-50 mb-14 flex items-center justify-between gap-2 pt-2 pb-2 transition-colors duration-200 sm:mb-16"
+	class="sticky top-0 z-50 mb-16 flex items-center justify-between pt-2 pb-2 transition-colors duration-200"
 	id="main-header"
 	style="background: var(--color-global-bg);"
 >
 	<nav
 		aria-label="Primary"
-		class="flex min-w-0 items-center gap-4 font-serif text-sm text-black sm:gap-6 dark:text-white"
+		class="flex min-w-0 items-center gap-5 font-serif text-sm text-black sm:gap-6 dark:text-white"
 	>
 		{
 			!isHome && (
@@ -45,7 +45,7 @@ function isActive(linkPath: string): boolean {
 						aria-current={active ? "page" : undefined}
 						class:list={[
 							"shrink-0 transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-[var(--color-brand,#8953d1)] hover:decoration-1 hover:underline-offset-4 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]",
-							active && "font-semibold text-[var(--color-brand,#8953d1)] underline decoration-[var(--color-brand,#8953d1)]/60 underline-offset-4 dark:text-[#a175e8] dark:decoration-[#a175e8]/60",
+							active && "text-[var(--color-brand,#8953d1)] dark:text-[#a175e8]",
 						]}
 					>
 						<span class="lang-en">{link.title}</span>
@@ -68,7 +68,7 @@ function isActive(linkPath: string): boolean {
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2"
+				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
 				fill="currentColor"
 				viewBox="0 0 24 24"
 				xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +77,7 @@ function isActive(linkPath: string): boolean {
 			</svg>
 		</a>
 
-		<!-- GitHub (desktop only to prevent 390px overflow; also linked in Footer) -->
+		<!-- GitHub (desktop only to prevent 390px overflow) -->
 		<a
 			href={socialLinks.github}
 			target="_blank"
@@ -88,7 +88,7 @@ function isActive(linkPath: string): boolean {
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2"
+				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
 				fill="currentColor"
 				viewBox="0 0 24 24"
 				xmlns="http://www.w3.org/2000/svg"
@@ -97,7 +97,7 @@ function isActive(linkPath: string): boolean {
 			</svg>
 		</a>
 
-		<!-- Telegram (desktop only to prevent 390px overflow; also linked in Footer) -->
+		<!-- Telegram (desktop only to prevent 390px overflow) -->
 		<a
 			href={socialLinks.telegram}
 			target="_blank"
@@ -108,7 +108,7 @@ function isActive(linkPath: string): boolean {
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2"
+				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
 				fill="none"
 				stroke="currentColor"
 				stroke-width="1.5"
@@ -122,7 +122,7 @@ function isActive(linkPath: string): boolean {
 			</svg>
 		</a>
 
-		<!-- RSS (desktop only to prevent 390px overflow; also linked in Footer) -->
+		<!-- RSS (desktop only to prevent 390px overflow) -->
 		<a
 			href={socialLinks.rss}
 			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] sm:block dark:hover:text-[#a175e8]"
@@ -131,7 +131,7 @@ function isActive(linkPath: string): boolean {
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2"
+				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
 				fill="none"
 				stroke="currentColor"
 				stroke-width="1.5"

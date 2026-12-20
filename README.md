@@ -6,7 +6,7 @@
 
 <div align="center">
   <p><strong>Stay Invested in the Game · Investing · Wealth · Life OS</strong></p>
-  <p>Investing across cycles since 2017. Data charts &amp; frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold &amp; cash. Also tracking @snek.</p>
+  <p>Investing across cycles since 2017. Data charts &amp; frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold &amp; cash.</p>
 </div>
 
 ---
@@ -136,7 +136,7 @@ Credentials resolve at runtime outside this repository. Reference uploaded asset
 
 ## About Rex
 
-- **@rexliu** on X — Investing across cycles since 2017; equities, BTC, gold &amp; cash; also tracking `@snek`
+- **@rexliu** on X — Investing across cycles since 2017; equities, BTC, gold &amp; cash
 - Ex-PM (10+ years), sovereign individual, building and writing in public
 - Digital nomad with family
 

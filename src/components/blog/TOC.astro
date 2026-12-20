@@ -9,18 +9,17 @@ interface Props {
 
 const { headings } = Astro.props;
 const toc = generateToc(headings);
-const sectionCount = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length;
 ---
 
 {
 	toc.length > 0 && (
 		<details
-			class="toc-details mb-6 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-4 py-3 xl:fixed xl:top-28 xl:left-[calc(50%+27.5rem)] xl:z-20 xl:mb-0 xl:max-h-[calc(100vh-9rem)] xl:w-44 xl:overflow-y-auto xl:border-0 xl:bg-transparent xl:p-0 2xl:left-[calc(50%+28.5rem)] 2xl:w-52"
+			class="toc-details mb-6 border-b border-[var(--color-border-subtle)] pb-3 xl:fixed xl:top-28 xl:left-[calc(50%+27.5rem)] xl:z-20 xl:mb-0 xl:max-h-[calc(100vh-9rem)] xl:w-44 xl:overflow-y-auto xl:border-0 xl:pb-0 2xl:left-[calc(50%+28.5rem)] 2xl:w-52"
 			data-toc-details
 		>
-			<summary class="toc-summary cursor-pointer font-serif text-xs font-semibold tracking-wider text-[var(--color-muted)] uppercase select-none hover:text-[var(--color-brand)] xl:cursor-default xl:list-none">
-				<span class="lang-en">Contents · {sectionCount} sections</span>
-				<span class="lang-zh">目录 · {sectionCount} 节</span>
+			<summary class="toc-summary cursor-pointer font-serif text-xs tracking-widest text-gray-400 uppercase select-none transition-colors hover:text-[var(--color-brand)] xl:cursor-default xl:list-none">
+				<span class="lang-en">Contents</span>
+				<span class="lang-zh">目录</span>
 			</summary>
 			<nav aria-label="Table of contents" class="mt-3">
 				<ol class="space-y-1">
