@@ -1,6 +1,15 @@
 ---
 import { getCollection } from "astro:content";
 import { env } from "@/env";
+import travelData from "../../public/data/travel.json";
+
+const travelMeta = travelData as {
+	meta?: { currentCity?: string };
+	cities?: Array<{ id: string; name: string; nameCN: string }>;
+	priorCities?: Array<{ id: string; name: string; nameCN: string }>;
+};
+const allCities = [...(travelMeta.cities ?? []), ...(travelMeta.priorCities ?? [])];
+const currentCityObj = allCities.find((c) => c.id === travelMeta.meta?.currentCity);
 
 // 获取 GitHub 用户名（合并两个账号的贡献）
 const GITHUB_USERNAMES = ["rexliu1912-star", "samantha-ai-agent"];
@@ -149,14 +158,17 @@ const totalGithubCommits = Object.values(githubContributions).reduce((sum, c) =>
 		<div class="graph-scroll">
 			<div class="contribution-grid">
 				{
-					weeks.map((week) => (
+					weeks.map((week, weekIdx) => (
 						<div class="week">
-							{week.map((day) => (
+							{week.map((day, dayIdx) => (
 								<div
-									class={`day level-${day.level}`}
+									class={`day activity-cell level-${day.level}`}
+									data-col={weekIdx}
+									data-row={dayIdx}
 									data-date={day.date}
 									data-count={day.count}
 									data-tip={`${day.count} contribution${day.count !== 1 ? "s" : ""} on ${day.date}`}
+									style={`--col-idx: ${weekIdx}`}
 								/>
 							))}
 						</div>
@@ -173,6 +185,13 @@ const totalGithubCommits = Object.values(githubContributions).reduce((sum, c) =>
 				<span class="nudge-stat nudge-loading" data-nudge-stat role="button" tabindex="0" aria-label="Nudge Rex to ship" title="Nudge Rex / 点一下催 Rex 干活">
 					<span class="count" data-nudge-count>0</span> <span class="lang-en">nudges</span><span class="lang-zh">次催更</span>
 				</span>
+				{currentCityObj && (
+					<a href="/travel/" class="presence-link" title="Current location">
+						<span class="presence-dot" aria-hidden="true"></span>
+						<span class="lang-en">{currentCityObj.name}</span>
+						<span class="lang-zh">{currentCityObj.nameCN}</span>
+					</a>
+				)}
 			</div>
 
 			<div class="nudge-quote-bubble font-serif" data-nudge-quote></div>
@@ -252,14 +271,119 @@ const totalGithubCommits = Object.values(githubContributions).reduce((sum, c) =>
 	.day {
 		width: 10px;
 		height: 10px;
-		/* 使用像素值确保在不同屏幕下对齐更精准 */
 		border-radius: 2px;
-		transition: transform 0.1s ease;
+		transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	.day:hover {
-		transform: scale(1.2);
+	.contribution-grid.activity-wave .activity-cell {
+		opacity: 0;
+		transform: scale(0.7);
+		animation: cellWaveIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+		animation-delay: calc(var(--col-idx, 0) * 10ms);
+	}
+
+	@keyframes cellWaveIn {
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	.activity-cell:hover {
 		cursor: pointer;
+	}
+
+	.activity-cell.is-hovered {
+		transform: scale(1.38);
+		position: relative;
+		z-index: 2;
+	}
+
+	.activity-cell.is-neighbor {
+		transform: scale(1.14);
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Quiet Live Presence indicator inline inside footer stats */
+	.presence-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		color: inherit;
+		text-decoration: none;
+		transition: color 0.2s ease;
+	}
+
+	.presence-link::before {
+		content: "·";
+		margin-right: 4px;
+		opacity: 0.45;
+	}
+
+	.presence-link:hover {
+		color: var(--color-brand);
+	}
+
+	.presence-dot {
+		width: 5px;
+		height: 5px;
+		border-radius: 999px;
+		background: var(--color-brand);
+		opacity: 0.85;
+		animation: presenceBreathe 3.2s ease-in-out infinite;
+	}
+
+	@keyframes presenceBreathe {
+		0%, 100% {
+			opacity: 0.45;
+			transform: scale(0.92);
+		}
+		50% {
+			opacity: 1;
+			transform: scale(1.18);
+		}
+	}
+
+	/* Nudge click expanding ripple ring */
+	.nudge-stat.is-rippling::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 14px;
+		height: 14px;
+		border-radius: 999px;
+		border: 1.5px solid var(--color-brand);
+		pointer-events: none;
+		animation: nudgeRipple 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	}
+
+	@keyframes nudgeRipple {
+		from {
+			transform: translate(-50%, -50%) scale(0.6);
+			opacity: 0.75;
+		}
+		to {
+			transform: translate(-50%, -50%) scale(3.2);
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.contribution-grid.activity-wave .activity-cell {
+			opacity: 1 !important;
+			transform: none !important;
+			animation: none !important;
+		}
+		.presence-dot,
+		.nudge-stat.is-rippling::after {
+			animation: none !important;
+		}
+		.activity-cell.is-hovered,
+		.activity-cell.is-neighbor {
+			transform: none;
+		}
 	}
 
 	/* 暗色主题颜色 - 紫色系 */
@@ -501,10 +625,10 @@ function initNudge() {
   }
 
   function wiggle() {
-    stat.classList.remove('is-clicked');
+    stat.classList.remove('is-clicked', 'is-rippling');
     void stat.offsetWidth;
-    stat.classList.add('is-clicked');
-    setTimeout(() => stat.classList.remove('is-clicked'), 400);
+    stat.classList.add('is-clicked', 'is-rippling');
+    setTimeout(() => stat.classList.remove('is-clicked', 'is-rippling'), 560);
   }
 
   async function convexRetry(path, args, retries = 3) {
@@ -577,6 +701,8 @@ function initActivityTooltip() {
     tip.id = 'activity-tooltip';
     Object.assign(tip.style, {
       position: 'absolute',
+      top: '0',
+      left: '0',
       zIndex: '100',
       padding: '4px 8px',
       borderRadius: '4px',
@@ -585,7 +711,8 @@ function initActivityTooltip() {
       whiteSpace: 'nowrap',
       pointerEvents: 'none',
       opacity: '0',
-      transition: 'opacity 0.15s ease',
+      transform: 'translate3d(0, 0, 0)',
+      transition: 'transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease',
       background: '#2d2d2d',
       color: '#e0e0e0',
       boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
@@ -618,7 +745,45 @@ function initActivityTooltip() {
   let hideTimer;
   const containerRect = () => container.getBoundingClientRect();
 
-  function showTip(el, e) {
+  // Delegate events on the contribution grid
+  const grid = container.querySelector('.contribution-grid');
+  if (!grid) return;
+
+  // Trigger diagonal wave entrance strictly on first session visit (not reduced motion)
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let introPlayed = false;
+  try { introPlayed = sessionStorage.getItem('rex-intro-played') === '1'; } catch {}
+  if (!reduced && !introPlayed) {
+    grid.classList.add('activity-wave');
+  }
+
+  // Orthogonal neighbor ripple tracking (desktop fine pointer)
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  let rippledCells = [];
+  function clearRipple() {
+    for (const c of rippledCells) {
+      c.classList.remove('is-hovered', 'is-neighbor');
+    }
+    rippledCells = [];
+  }
+  function applyRipple(cell) {
+    clearRipple();
+    if (!isFinePointer || reduced || !cell) return;
+    cell.classList.add('is-hovered');
+    rippledCells.push(cell);
+    const col = Number(cell.dataset.col);
+    const row = Number(cell.dataset.row);
+    const offsets = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (const [dc, dr] of offsets) {
+      const nb = grid.querySelector(`.activity-cell[data-col="${col + dc}"][data-row="${row + dr}"]`);
+      if (nb) {
+        nb.classList.add('is-neighbor');
+        rippledCells.push(nb);
+      }
+    }
+  }
+
+  function showTip(el) {
     const text = el.dataset.tip;
     if (!text) return;
     tip.textContent = text;
@@ -631,36 +796,32 @@ function initActivityTooltip() {
     const er = el.getBoundingClientRect();
     const tw = tip.offsetWidth;
     const th = tip.offsetHeight;
-    // Center tooltip above the cell
-    let left = (er.left + er.width / 2) - cr.left - tw / 2;
-    let top = er.top - cr.top - th - 6;
-    // Clamp horizontal
-    if (left < 0) left = 0;
-    if (left + tw > cr.width) left = cr.width - tw;
-    // If above overflows, show below
-    if (top < 0) top = er.bottom - cr.top + 6;
-    tip.style.left = left + 'px';
-    tip.style.top = top + 'px';
+    let x = (er.left + er.width / 2) - cr.left - tw / 2;
+    let y = er.top - cr.top - th - 6;
+    if (x < 0) x = 0;
+    if (x + tw > cr.width) x = cr.width - tw;
+    if (y < 0) y = er.bottom - cr.top + 6;
+    tip.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
   }
 
   function hideTip() {
     tip.style.opacity = '0';
   }
 
-  // Delegate events on the contribution grid
-  const grid = container.querySelector('.contribution-grid');
-  if (!grid) return;
-
-  let activeCell = null;
   grid.addEventListener('mouseover', (e) => {
     const cell = e.target.closest('[data-tip]');
     clearTimeout(hideTimer);
-    if (cell) { activeCell = cell; showTip(cell, e); }
-    else { activeCell = null; hideTip(); }
+    if (cell) {
+      applyRipple(cell);
+      showTip(cell);
+    } else {
+      clearRipple();
+      hideTip();
+    }
   });
 
   grid.addEventListener('mouseleave', () => {
-    activeCell = null;
+    clearRipple();
     hideTimer = setTimeout(hideTip, 100);
   });
 }
