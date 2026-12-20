@@ -4,7 +4,7 @@ description: "Anthropic cut off ties with OpenClaw, so I rebuilt my workflows ar
 publishDate: "2026-04-07"
 tags: ["AI", "Build in Public", "Tools", "Productivity"]
 coverImage:
-  src: "/images/posts/2026-04-07-losing-claude-on-openclaw-cover.png"
+  src: "/images/posts/2026-04-07-losing-claude-on-openclaw-cover.webp"
   alt: "A diversified AI workflow across multiple devices and model routes"
 ---
 

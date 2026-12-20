@@ -39,7 +39,6 @@
 		const mood = MOOD_TO_ATTR[newTheme] || "";
 		const root = document.documentElement;
 
-		// Normalize legacy values
 		if (newTheme === "light") newTheme = "day";
 		if (newTheme === "dark") newTheme = "night";
 
@@ -62,34 +61,45 @@
 	// initial setup
 	setTheme(getUserPref());
 
-	// Control bamboo video playback based on mood
+	// Control bamboo video playback based on mood (safe for preload="none" / lazy src)
 	function syncBambooVideo() {
-		const video = document.querySelector('.bamboo-video');
+		const video = document.querySelector(".bamboo-video");
 		if (!video) return;
-		const mood = document.documentElement.getAttribute('data-mood');
-		if (mood === 'sunny') {
+		const mood = document.documentElement.getAttribute("data-mood");
+		if (mood === "sunny") {
+			const lazySrc = video.getAttribute("data-src");
+			if (lazySrc && !video.getAttribute("src")) {
+				video.setAttribute("src", lazySrc);
+			}
 			video.play().catch(() => {});
 		} else {
 			video.pause();
 		}
 	}
 
-	// Run after initial theme + on every swap
 	syncBambooVideo();
 
-	// View Transitions hook to restore theme
 	document.addEventListener("astro:after-swap", () => {
 		setTheme(getUserPref());
 		syncBambooVideo();
 	});
 
-	// listen for theme-change custom event, fired in ThemeToggle.astro
 	document.addEventListener("theme-change", (e) => {
-		setTheme(e.detail.theme);
-		syncBambooVideo();
+		if (e.detail && e.detail.theme) {
+			setTheme(e.detail.theme);
+			syncBambooVideo();
+		}
 	});
 
-	// listen for prefers-color-scheme change → reset to day/night
+	// OS color-scheme changes only update day/night — never clobber explicit sunny/rainy moods
 	const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
-	lightModePref.addEventListener("change", (e) => setTheme(e.matches ? "day" : "night"));
+	lightModePref.addEventListener("change", (e) => {
+		let stored = null;
+		try {
+			stored = localStorage.getItem("theme");
+		} catch {}
+		if (stored === "sunny" || stored === "rainy") return;
+		setTheme(e.matches ? "day" : "night");
+		syncBambooVideo();
+	});
 </script>

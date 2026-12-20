@@ -1,31 +1,82 @@
 ---
+import { footerLinks, socialLinks } from "@/site.config";
+
 const year = new Date().getFullYear();
 ---
 
 <footer
-	class="mt-auto flex w-full flex-col items-center justify-center gap-y-2 pt-20 pb-8 text-center align-middle font-serif text-sm text-gray-500 dark:text-gray-400"
+	class="mt-auto flex w-full flex-col items-center justify-center gap-y-4 border-t border-[var(--color-border-subtle,rgba(0,0,0,0.08))] pt-10 pb-10 text-center font-serif text-sm text-[var(--color-muted,#5f5a52)] dark:border-white/10 dark:text-[var(--color-muted,#a3a3a3)]"
 >
+	<nav
+		aria-label="Footer"
+		class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 text-xs"
+	>
+		{
+			footerLinks.map((link) => (
+				<a
+					href={link.path}
+					class="transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:hover:text-[#a175e8]"
+				>
+					<span class="lang-en">{link.title}</span>
+					<span class="lang-zh">{link.titleZh}</span>
+				</a>
+			))
+		}
+		<a
+			href={socialLinks.rss}
+			class="transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:hover:text-[#a175e8]"
+		>
+			RSS
+		</a>
+		<a
+			href={socialLinks.twitter}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:hover:text-[#a175e8]"
+		>
+			X
+		</a>
+		<a
+			href={socialLinks.github}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:hover:text-[#a175e8]"
+		>
+			GitHub
+		</a>
+		<a
+			href={socialLinks.telegram}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:hover:text-[#a175e8]"
+		>
+			Telegram
+		</a>
+	</nav>
+
 	<div class="rex-quote" data-rex-quote>
 		<span class="quote-text font-serif" data-quote-text></span>
-		<button type="button" class="quote-refresh" data-quote-refresh title="换一条" aria-label="Refresh quote">↻</button>
+		<button
+			type="button"
+			class="quote-refresh"
+			data-quote-refresh
+			title="Refresh quote / 换一条"
+			aria-label="Refresh quote"
+		>
+			↻
+		</button>
 	</div>
 
-	<div class="mb-1">
-		&copy; {year}
-		<span class="font-medium text-[var(--color-quote)]">Rex Liu</span>
-	</div>
-
-	<div class="flex items-center gap-x-3 text-xs opacity-80">
+	<div class="flex flex-wrap items-center justify-center gap-x-2 text-xs">
+		<span>&copy; {year}</span>
 		<a
 			href="/"
-			class="transition-colors hover:text-[var(--color-quote)] hover:underline hover:underline-offset-4"
+			class="font-medium text-[var(--color-brand,#8953d1)] transition-colors hover:underline hover:underline-offset-4 dark:text-[#a175e8]"
 		>
-			rexliu.io
+			Rex Liu
 		</a>
-
-		<span class="text-gray-300 dark:text-gray-600">|</span>
-
-		<span class="tracking-wider">Sovereign Individual</span>
+		<span class="opacity-40">·</span>
+		<span class="tracking-wide">Sovereign Individual</span>
 	</div>
 </footer>
 
@@ -34,18 +85,18 @@ const year = new Date().getFullYear();
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.35rem;
+		gap: 0.4rem;
 		max-width: 34rem;
 		padding: 0 1rem;
 	}
 
 	.quote-text {
-		font-size: 0.75rem;
+		font-size: 0.8rem;
 		line-height: 1.5;
-		color: rgb(156 163 175);
+		color: var(--color-muted, #5f5a52);
 		font-style: italic;
 		opacity: 0;
-		transition: opacity 0.3s ease;
+		transition: opacity 0.25s ease;
 	}
 
 	.quote-text.is-visible {
@@ -53,111 +104,118 @@ const year = new Date().getFullYear();
 	}
 
 	.quote-refresh {
-		margin-left: 0.5rem;
-		font-size: 0.75rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		font-size: 0.85rem;
 		line-height: 1;
-		color: rgb(209 213 219);
+		color: var(--color-muted, #5f5a52);
 		background: transparent;
 		border: 0;
 		padding: 0;
+		border-radius: 4px;
 		cursor: pointer;
 		transition: color 0.2s ease, transform 0.2s ease;
 	}
 
 	.quote-refresh:hover,
 	.quote-refresh:focus-visible {
-		color: var(--color-quote);
-		transform: rotate(20deg);
+		color: var(--color-brand, #8953d1);
+		transform: rotate(25deg);
 	}
 
 	.quote-refresh:focus-visible {
-		outline: 2px solid var(--color-quote);
-		outline-offset: 3px;
-		border-radius: 4px;
-	}
-
-	:global([data-theme="dark"]) .quote-refresh {
-		color: rgb(156 163 175);
+		outline: 2px solid var(--color-brand, #8953d1);
+		outline-offset: 2px;
 	}
 </style>
 
 <script is:inline>
-function initRexQuote() {
-  const root = document.querySelector('[data-rex-quote]');
-  if (!root) return;
+(function () {
+	var quotesZh = [
+		"买预期，卖事实",
+		"研究对手盘——知道赚的是谁的钱",
+		"复杂问题简单化，简单事情重复做",
+		"信心就是黄金",
+		"含苞待放，始终留有底牌",
+		"死要面子活受罪，想明白后心里舒坦",
+		"矛盾源于期待，失望才会改变",
+		"做好自己的事是本分，其他都是福分",
+		"学会晚表态，在可以打明牌时再出手",
+		"盈亏同源，追求大赚小赔",
+		"手心微出汗，晚上睡得香",
+		"人生关系的交集是时间段的重合",
+		"珍惜当下每一天",
+		"老婆第一位，沟通交流满足都不可少",
+		"凡事要对着干是最难改的脾气",
+	];
+	var quotesEn = [
+		"Stay invested in the game",
+		"Be the sovereign individual",
+		"Patience is the real alpha",
+		"Buy expectations, sell facts",
+		"Confidence is gold",
+		"Ship first, perfect later",
+		"Simple systems beat complex ones",
+		"The game rewards those who stay",
+		"Know whose money you are making",
+		"Show your hand only when you can play it openly",
+		"Win big, lose small — that is the framework",
+		"Every relationship is an intersection of timelines",
+		"Build in public, learn in private",
+		"Palms slightly sweaty, sleep soundly at night",
+		"Do your part — everything else is a bonus",
+	];
+	var lastIndex = -1;
 
-  const textEl = root.querySelector('[data-quote-text]');
-  const refreshBtn = root.querySelector('[data-quote-refresh]');
-  if (!textEl || !refreshBtn) return;
+	function getLang() {
+		return document.documentElement.getAttribute("data-lang") === "zh" ? "zh" : "en";
+	}
 
-  const rexQuotes = [
-    // 中文
-    '买预期，卖事实',
-    '研究对手盘——知道赚的是谁的钱',
-    '复杂问题简单化，简单事情重复做',
-    '信心就是黄金',
-    '含苞待放，始终留有底牌',
-    '死要面子活受罪，想明白后心里舒坦',
-    '矛盾源于期待，失望才会改变',
-    '做好自己的事是本分，其他都是福分',
-    '学会晚表态，在可以打明牌时再出手',
-    '盈亏同源，追求大赚小赔',
-    '手心微出汗，晚上睡得香',
-    '人生关系的交集是时间段的重合',
-    '珍惜当下每一天',
-    '老婆第一位，沟通交流满足都不可少',
-    '凡事要对着干是最难改的脾气',
-    // 英文
-    'Stay Invested in the Game',
-    'Be the sovereign individual',
-    'Patience is the real alpha',
-    'Buy expectations, sell facts',
-    'Confidence is gold',
-    'Ship first, perfect later',
-    'Simple systems beat complex ones',
-    'The game rewards those who stay',
-    'Know whose money you are making',
-    'Show your hand only when you can play it openly',
-    'Win big, lose small — that is the framework',
-    'Every relationship is an intersection of timelines',
-    'Build in public, learn in private',
-    'Palms slightly sweaty, sleep soundly at night',
-    'Do your part — everything else is a bonus',
-  ];
+	function renderQuote(forceLang) {
+		var textEl = document.querySelector("[data-rex-quote] [data-quote-text]");
+		if (!textEl) return;
+		var list = (forceLang || getLang()) === "zh" ? quotesZh : quotesEn;
+		var idx = Math.floor(Math.random() * list.length);
+		if (list.length > 1) {
+			while (idx === lastIndex) {
+				idx = Math.floor(Math.random() * list.length);
+			}
+		}
+		lastIndex = idx;
+		textEl.classList.remove("is-visible");
+		window.setTimeout(function () {
+			textEl.textContent = list[idx];
+			textEl.classList.add("is-visible");
+		}, 40);
+	}
 
-  let lastIndex = -1;
+	function initRexQuote() {
+		var refreshBtn = document.querySelector("[data-rex-quote] [data-quote-refresh]");
+		if (!refreshBtn) return;
+		if (refreshBtn.dataset.bound !== "true") {
+			refreshBtn.dataset.bound = "true";
+			refreshBtn.addEventListener("click", function () {
+				renderQuote();
+			});
+		}
+		renderQuote();
+	}
 
-  function pickQuote() {
-    if (rexQuotes.length === 1) return 0;
-    let index = Math.floor(Math.random() * rexQuotes.length);
-    while (index === lastIndex) {
-      index = Math.floor(Math.random() * rexQuotes.length);
-    }
-    return index;
-  }
-
-  function renderQuote() {
-    const nextIndex = pickQuote();
-    lastIndex = nextIndex;
-    textEl.classList.remove('is-visible');
-    window.setTimeout(() => {
-      textEl.textContent = rexQuotes[nextIndex];
-      textEl.classList.add('is-visible');
-    }, 40);
-  }
-
-  if (refreshBtn.dataset.bound !== 'true') {
-    refreshBtn.dataset.bound = 'true';
-    refreshBtn.addEventListener('click', renderQuote);
-  }
-
-  renderQuote();
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initRexQuote);
-} else {
-  initRexQuote();
-}
-document.addEventListener('astro:page-load', initRexQuote);
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", initRexQuote);
+	} else {
+		initRexQuote();
+	}
+	if (!window.__rexQuoteBound) {
+		window.__rexQuoteBound = true;
+		document.addEventListener("astro:page-load", initRexQuote);
+		window.addEventListener("rex-lang-change", function (e) {
+			lastIndex = -1;
+			renderQuote(e && e.detail ? e.detail.lang : undefined);
+		});
+	}
+})();
 </script>

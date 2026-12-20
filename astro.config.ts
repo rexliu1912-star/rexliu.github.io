@@ -31,8 +31,9 @@ export default defineConfig({
 		expressiveCode(expressiveCodeOptions),
 		icon(),
 		sitemap({
-			// Spelling alias is a meta-refresh page. Keep the typo slug as the indexed URL.
-			filter: (page) => !page.includes("/posts/sovereign-individual"),
+			// Spelling alias is a meta-refresh page (keep typo slug indexed). Exclude family /lucky page.
+			filter: (page) =>
+				!page.includes("/posts/sovereign-individual") && !page.includes("/lucky"),
 		}),
 		mdx(),
 		react(),
@@ -62,8 +63,8 @@ export default defineConfig({
 				},
 			],
 			start_url: "/",
-			background_color: "#1d1f21",
-			theme_color: "#2bbc8a",
+			background_color: "#fff8eb",
+			theme_color: "#8953d1",
 			display: "standalone",
 			config: {
 				insertFaviconLinks: false,

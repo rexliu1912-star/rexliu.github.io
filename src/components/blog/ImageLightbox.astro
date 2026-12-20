@@ -1,0 +1,447 @@
+---
+// Zero-dependency warm-paper/dark/rainy editorial image lightbox for [data-article-prose]
+---
+
+<dialog
+	id="article-lightbox"
+	class="article-lightbox"
+	role="dialog"
+	aria-modal="true"
+	aria-label="Image preview"
+>
+	<div class="lightbox-frame">
+		<div class="lightbox-toolbar">
+			<span class="lightbox-counter tabular-nums" data-lightbox-counter hidden>1 / 1</span>
+			<button
+				type="button"
+				class="lightbox-close"
+				data-lightbox-close
+				aria-label="Close image preview"
+				title="Close (Esc)"
+			>
+				<svg
+					aria-hidden="true"
+					xmlns="http://www.w3.org/2000/svg"
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M18 6 6 18"></path>
+					<path d="m6 6 12 12"></path>
+				</svg>
+			</button>
+		</div>
+
+		<div class="lightbox-stage">
+			<button
+				type="button"
+				class="lightbox-nav lightbox-prev"
+				data-lightbox-prev
+				aria-label="Previous image"
+				hidden
+			>
+				<svg
+					aria-hidden="true"
+					xmlns="http://www.w3.org/2000/svg"
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<polyline points="15 18 9 12 15 6"></polyline>
+				</svg>
+			</button>
+
+			<img
+				class="lightbox-img"
+				data-lightbox-img
+				src=""
+				alt=""
+				data-no-lightbox
+			/>
+
+			<button
+				type="button"
+				class="lightbox-nav lightbox-next"
+				data-lightbox-next
+				aria-label="Next image"
+				hidden
+			>
+				<svg
+					aria-hidden="true"
+					xmlns="http://www.w3.org/2000/svg"
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<polyline points="9 18 15 12 9 6"></polyline>
+				</svg>
+			</button>
+		</div>
+
+		<p class="lightbox-caption" data-lightbox-caption hidden></p>
+	</div>
+</dialog>
+
+<style>
+	.article-lightbox {
+		width: 100vw;
+		max-width: 100vw;
+		height: 100dvh;
+		max-height: 100dvh;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--color-global-text);
+		overflow: hidden;
+	}
+
+	.article-lightbox::backdrop {
+		background: color-mix(in srgb, var(--color-global-bg) 90%, transparent);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+	}
+
+	:global([data-theme="dark"]) .article-lightbox::backdrop {
+		background: rgba(12, 12, 12, 0.9);
+	}
+
+	.article-lightbox[open] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.lightbox-frame {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		width: 100%;
+		height: 100%;
+		padding: 1.25rem;
+		box-sizing: border-box;
+	}
+
+	.lightbox-toolbar {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		left: 1rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		pointer-events: none;
+		z-index: 2;
+	}
+
+	.lightbox-counter {
+		pointer-events: auto;
+		padding: 0.25rem 0.6rem;
+		border-radius: 999px;
+		border: 1px solid var(--color-border-subtle);
+		background: var(--color-surface-elevated);
+		color: var(--color-muted);
+		font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+		font-size: 0.75rem;
+		line-height: 1.2;
+	}
+
+	.lightbox-close {
+		pointer-events: auto;
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 999px;
+		border: 1px solid var(--color-border-subtle);
+		background: var(--color-surface-elevated);
+		color: var(--color-global-text);
+		cursor: pointer;
+		transition:
+			border-color 0.2s ease,
+			color 0.2s ease,
+			transform 0.2s ease;
+	}
+
+	.lightbox-close:hover,
+	.lightbox-close:focus-visible {
+		border-color: var(--color-brand);
+		color: var(--color-brand);
+	}
+
+	.lightbox-stage {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		width: 100%;
+		max-width: 96vw;
+		max-height: 84vh;
+	}
+
+	.lightbox-img {
+		display: block;
+		max-width: 92vw;
+		max-height: 82vh;
+		width: auto;
+		height: auto;
+		object-fit: contain;
+		border-radius: 0.5rem;
+		border: 1px solid var(--color-border-subtle);
+		background: var(--color-surface);
+		box-shadow: 0 20px 50px color-mix(in srgb, var(--color-global-text) 14%, transparent);
+		animation: lightbox-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@keyframes lightbox-in {
+		from {
+			opacity: 0;
+			transform: scale(0.985);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	.lightbox-nav {
+		flex-shrink: 0;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 999px;
+		border: 1px solid var(--color-border-subtle);
+		background: var(--color-surface-elevated);
+		color: var(--color-global-text);
+		cursor: pointer;
+		transition:
+			border-color 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.lightbox-nav:hover,
+	.lightbox-nav:focus-visible {
+		border-color: var(--color-brand);
+		color: var(--color-brand);
+	}
+
+	.lightbox-caption {
+		max-width: 44rem;
+		margin: 0;
+		text-align: center;
+		font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+		font-size: 0.8125rem;
+		line-height: 1.55;
+		color: var(--color-muted);
+	}
+
+	@media (max-width: 640px) {
+		.lightbox-nav {
+			position: absolute;
+			bottom: 1rem;
+			z-index: 2;
+		}
+		.lightbox-prev {
+			left: 1rem;
+		}
+		.lightbox-next {
+			right: 1rem;
+		}
+		.lightbox-img {
+			max-height: 76vh;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.lightbox-img {
+			animation: none;
+		}
+		.lightbox-close,
+		.lightbox-nav {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	let lightboxController: AbortController | null = null;
+
+	function teardownLightbox() {
+		if (lightboxController) {
+			lightboxController.abort();
+			lightboxController = null;
+		}
+	}
+
+	function getImageCaption(img: HTMLImageElement): string {
+		const figure = img.closest("figure");
+		const figcaption = figure?.querySelector("figcaption");
+		const capText = figcaption?.textContent?.trim();
+		if (capText) return capText;
+		return img.getAttribute("alt")?.trim() ?? "";
+	}
+
+	function isEligibleImage(img: HTMLImageElement): boolean {
+		if (img.hasAttribute("data-no-lightbox")) return false;
+		if (img.closest("a")) return false;
+		// Check explicit tiny HTML dimensions first
+		const attrW = Number(img.getAttribute("width") || 0);
+		const attrH = Number(img.getAttribute("height") || 0);
+		if (attrW > 0 && attrW < 64) return false;
+		if (attrH > 0 && attrH < 64) return false;
+		// Only measure natural dimensions when loaded (unloaded lazy imgs with 1px borders report rect.width === 2)
+		if (img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+			if (img.naturalWidth < 64 && img.naturalHeight < 64) return false;
+		}
+		return Boolean(img.currentSrc || img.getAttribute("src"));
+	}
+
+	function initLightbox() {
+		teardownLightbox();
+
+		const dialog = document.getElementById("article-lightbox") as HTMLDialogElement | null;
+		const proseRoot = document.querySelector<HTMLElement>("[data-article-prose]");
+		if (!dialog || !proseRoot) return;
+
+		const imgEl = dialog.querySelector<HTMLImageElement>("[data-lightbox-img]");
+		const captionEl = dialog.querySelector<HTMLElement>("[data-lightbox-caption]");
+		const counterEl = dialog.querySelector<HTMLElement>("[data-lightbox-counter]");
+		const closeBtn = dialog.querySelector<HTMLButtonElement>("[data-lightbox-close]");
+		const prevBtn = dialog.querySelector<HTMLButtonElement>("[data-lightbox-prev]");
+		const nextBtn = dialog.querySelector<HTMLButtonElement>("[data-lightbox-next]");
+		if (!imgEl || !captionEl || !counterEl || !closeBtn || !prevBtn || !nextBtn) return;
+
+		const images = Array.from(proseRoot.querySelectorAll<HTMLImageElement>("img")).filter(
+			isEligibleImage,
+		);
+		if (images.length === 0) return;
+
+		lightboxController = new AbortController();
+		const { signal } = lightboxController;
+
+		let currentIndex = 0;
+		let lastFocused: HTMLElement | null = null;
+
+		const showIndex = (idx: number) => {
+			if (images.length === 0) return;
+			currentIndex = ((idx % images.length) + images.length) % images.length;
+			const target = images[currentIndex];
+			if (!target) return;
+
+			imgEl.src = target.currentSrc || target.src;
+			imgEl.alt = target.alt || "";
+
+			const caption = getImageCaption(target);
+			if (caption) {
+				captionEl.textContent = caption;
+				captionEl.hidden = false;
+			} else {
+				captionEl.textContent = "";
+				captionEl.hidden = true;
+			}
+
+			const multi = images.length > 1;
+			counterEl.hidden = !multi;
+			prevBtn.hidden = !multi;
+			nextBtn.hidden = !multi;
+			if (multi) {
+				counterEl.textContent = `${currentIndex + 1} / ${images.length}`;
+			}
+		};
+
+		const openAt = (idx: number, trigger: HTMLElement) => {
+			lastFocused = trigger;
+			showIndex(idx);
+			if (!dialog.open) dialog.showModal();
+			closeBtn.focus();
+		};
+
+		images.forEach((img, idx) => {
+			img.classList.add("is-lightboxable");
+			img.setAttribute("tabindex", "0");
+			img.setAttribute("role", "button");
+			const alt = img.getAttribute("alt")?.trim();
+			img.setAttribute("aria-label", alt ? `Zoom image: ${alt}` : "Zoom image");
+
+			img.addEventListener("click", () => openAt(idx, img), { signal });
+			img.addEventListener(
+				"keydown",
+				(e: KeyboardEvent) => {
+					if (e.key === "Enter" || e.key === " ") {
+						e.preventDefault();
+						openAt(idx, img);
+					}
+				},
+				{ signal },
+			);
+		});
+
+		closeBtn.addEventListener("click", () => dialog.close(), { signal });
+		prevBtn.addEventListener("click", () => showIndex(currentIndex - 1), { signal });
+		nextBtn.addEventListener("click", () => showIndex(currentIndex + 1), { signal });
+
+		// Close when clicking the backdrop / outside the image/controls
+		dialog.addEventListener(
+			"click",
+			(e: MouseEvent) => {
+				const target = e.target as HTMLElement | null;
+				if (target === dialog || target?.classList.contains("lightbox-frame")) {
+					dialog.close();
+				}
+			},
+			{ signal },
+		);
+
+		dialog.addEventListener(
+			"keydown",
+			(e: KeyboardEvent) => {
+				if (images.length > 1 && e.key === "ArrowLeft") {
+					e.preventDefault();
+					showIndex(currentIndex - 1);
+				} else if (images.length > 1 && e.key === "ArrowRight") {
+					e.preventDefault();
+					showIndex(currentIndex + 1);
+				}
+			},
+			{ signal },
+		);
+
+		dialog.addEventListener(
+			"close",
+			() => {
+				imgEl.removeAttribute("src");
+				if (lastFocused && document.contains(lastFocused)) {
+					lastFocused.focus();
+				}
+				lastFocused = null;
+			},
+			{ signal },
+		);
+	}
+
+	initLightbox();
+	document.addEventListener("astro:before-preparation", teardownLightbox);
+	document.addEventListener("astro:page-load", initLightbox);
+</script>

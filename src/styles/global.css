@@ -5,38 +5,63 @@
 /* use a selector-based strategy for dark mode */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* you could refactor below to use light-dark(), depending on your target audience */
+/* Warm-paper editorial design tokens */
 @theme {
 	--color-global-bg: #fff8eb;
 	--color-global-text: oklch(20% 0.008 235);
-	--color-link: oklch(45% 0.06 185);
-	--color-accent: oklch(50% 0.195 19.06);
+	--color-link: #6b3fa0;
+	--color-accent: #8953d1;
 	--color-accent-2: oklch(15% 0 0);
 	--color-quote: #8953d1;
+	--color-brand: #8953d1;
+	--color-brand-hover: #6b3fa0;
+	--color-surface: #fffaef;
+	--color-surface-elevated: #fffdf8;
+	--color-border-subtle: rgba(137, 83, 209, 0.14);
+	--color-muted: #5c5750;
 }
 
 @layer base {
 	html {
 		color-scheme: light dark;
-		accent-color: var(--color-accent);
+		accent-color: var(--color-brand);
+		background-color: var(--color-global-bg);
 		scrollbar-gutter: stable;
 
 		&[data-theme="light"] {
 			color-scheme: light;
-			/* Boost contrast for secondary text */
-			--color-gray-400: #888;
-			--color-gray-500: #666;
-			--color-gray-600: #444;
+			--color-brand: #8953d1;
+			--color-brand-hover: #6b3fa0;
+			--color-link: #6b3fa0;
+			--color-accent: #8953d1;
+			--color-quote: #8953d1;
+			--color-surface: #fffaef;
+			--color-surface-elevated: #fffdf8;
+			--color-border-subtle: rgba(137, 83, 209, 0.14);
+			--color-muted: #5c5750;
+			/* Boost contrast for secondary text on warm paper (#fff8eb) */
+			--color-gray-400: #6e6860;
+			--color-gray-500: #59544e;
+			--color-gray-600: #3f3b36;
 		}
 
 		&[data-theme="dark"] {
 			color-scheme: dark;
 			--color-global-bg: #151515;
-			--color-global-text: oklch(83.54% 0 264);
-			--color-link: oklch(70.44% 0.1133 349);
-			--color-accent: oklch(70.91% 0.1415 163.7);
+			--color-global-text: oklch(88% 0 264);
+			--color-link: #b794e8;
+			--color-accent: #a175e8;
 			--color-accent-2: oklch(94.66% 0 0);
-			--color-quote: #e7ddf6;
+			--color-quote: #a175e8;
+			--color-brand: #a175e8;
+			--color-brand-hover: #b794e8;
+			--color-surface: #181818;
+			--color-surface-elevated: #202020;
+			--color-border-subtle: rgba(161, 117, 232, 0.22);
+			--color-muted: #a3a3a3;
+			--color-gray-400: #a1a1aa;
+			--color-gray-500: #b4b4bc;
+			--color-gray-600: #d4d4d8;
 		}
 
 		&[data-theme="dark"] body::before {
@@ -46,8 +71,8 @@
 			z-index: -1;
 			pointer-events: none;
 			background:
-				radial-gradient(circle at top left, rgba(137, 83, 209, 0.14), transparent 26%),
-				radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.09), transparent 24%);
+				radial-gradient(circle at top left, rgba(137, 83, 209, 0.14), transparent 28%),
+				radial-gradient(circle at 80% 10%, rgba(161, 117, 232, 0.08), transparent 24%);
 		}
 
 		/* Day mood (light, no mood attribute): clean warm background, no overlay */
@@ -60,23 +85,29 @@
 			background: none;
 		}
 
-		/* Sunny mood: hide dappled-light canvas, use bamboo overlay instead */
+		/* Sunny mood: bamboo video overlay */
 		&[data-mood="sunny"] body::before {
 			background: none;
 		}
 
-		/* Rainy mood: cold gray-blue palette + fog background */
+		/* Rainy mood: cool slate-blue palette with AA-passing contrast */
 		&[data-mood="rainy"] {
 			color-scheme: light;
 			--color-global-bg: #dde4ed;
-			--color-global-text: #2d3748;
-			--color-link: #3b5275;
-			--color-accent: #5a7399;
-			--color-accent-2: #1e2d42;
-			--color-quote: #5a7399;
-			--color-gray-400: #8899aa;
-			--color-gray-500: #667788;
-			--color-gray-600: #4a5d6e;
+			--color-global-text: #222d3b;
+			--color-link: #344c6e;
+			--color-accent: #445f85;
+			--color-accent-2: #1a2636;
+			--color-quote: #445f85;
+			--color-brand: #445f85;
+			--color-brand-hover: #2f4666;
+			--color-surface: #d8dfe8;
+			--color-surface-elevated: #e8eef4;
+			--color-border-subtle: rgba(68, 95, 133, 0.22);
+			--color-muted: #4a5b6e;
+			--color-gray-400: #556679;
+			--color-gray-500: #435466;
+			--color-gray-600: #2f3e4f;
 		}
 		&[data-mood="rainy"] body::before {
 			background:
@@ -91,11 +122,16 @@
 		scroll-margin-block: 5ex;
 	}
 
+	:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
 	@view-transition {
 		navigation: auto;
 	}
 
-	/* Astro image responsive styles, modified from -> https://docs.astro.build/en/guides/images/#responsive-image-styles */
+	/* Astro image responsive styles */
 	:where([data-astro-image]) {
 		object-fit: var(--fit);
 		object-position: var(--pos);
@@ -124,35 +160,43 @@
 /* ═══════════════════════════════════════════════════════════════
    Rainy Mood — Override common Tailwind utilities
    Rainy = data-theme="light" + data-mood="rainy"
-   Cold gray-blue palette instead of warm cream
    ═══════════════════════════════════════════════════════════════ */
 html[data-mood="rainy"] {
-	/* Text colors — warm grays → cold blue-grays */
 	.text-black,
 	[class*="text-black"] {
-		color: #2d3748 !important;
+		color: #222d3b !important;
 	}
 	.text-gray-400 {
-		color: #8899aa !important;
+		color: #556679 !important;
 	}
 	.text-gray-500 {
-		color: #667788 !important;
+		color: #435466 !important;
 	}
 	.text-gray-600 {
-		color: #4a5d6e !important;
+		color: #2f3e4f !important;
 	}
 
 	/* Background colors */
 	.bg-white {
-		background-color: #e2e8ef !important;
+		background-color: #e8eef4 !important;
 	}
-	.bg-white\/50,
-	.bg-white\/60,
-	.bg-white\/70,
-	.bg-white\/80,
-	.bg-white\/90,
+	.bg-white\/50 {
+		background-color: rgba(232, 238, 244, 0.5) !important;
+	}
+	.bg-white\/60 {
+		background-color: rgba(232, 238, 244, 0.6) !important;
+	}
+	.bg-white\/70 {
+		background-color: rgba(232, 238, 244, 0.7) !important;
+	}
+	.bg-white\/80 {
+		background-color: rgba(232, 238, 244, 0.8) !important;
+	}
+	.bg-white\/90 {
+		background-color: rgba(232, 238, 244, 0.9) !important;
+	}
 	.bg-white\/95 {
-		background-color: rgba(226, 232, 239, var(--tw-bg-opacity, 0.7)) !important;
+		background-color: rgba(232, 238, 244, 0.95) !important;
 	}
 
 	/* Gray backgrounds */
@@ -171,51 +215,51 @@ html[data-mood="rainy"] {
 
 	/* Border colors */
 	.border-gray-200 {
-		border-color: rgba(100, 120, 155, 0.25) !important;
+		border-color: rgba(68, 95, 133, 0.25) !important;
 	}
 	.border-gray-300 {
-		border-color: rgba(100, 120, 155, 0.35) !important;
+		border-color: rgba(68, 95, 133, 0.35) !important;
 	}
 	.border-gray-800 {
 		border-color: rgba(45, 55, 72, 0.35) !important;
 	}
 
-	/* Warm cream → cold gray-blue card */
+	/* Warm cream → cool slate card */
 	.bg-\[\#fff8eb\],
 	.bg-\[\#fffaef\] {
-		background-color: #e2e8ef !important;
+		background-color: #d8dfe8 !important;
 	}
 
 	/* x-growth: inner card backgrounds */
 	.bg-black\/\[0\.02\] {
-		background-color: rgba(45, 55, 72, 0.04) !important;
+		background-color: rgba(34, 45, 59, 0.04) !important;
 	}
 	.bg-black\/\[0\.03\] {
-		background-color: rgba(45, 55, 72, 0.05) !important;
+		background-color: rgba(34, 45, 59, 0.05) !important;
 	}
 	.bg-white\/\[0\.04\] {
-		background-color: rgba(45, 55, 72, 0.04) !important;
+		background-color: rgba(34, 45, 59, 0.04) !important;
 	}
 	.bg-white\/\[0\.03\] {
-		background-color: rgba(45, 55, 72, 0.03) !important;
+		background-color: rgba(34, 45, 59, 0.03) !important;
 	}
 
 	/* x-growth: border opacity */
 	.border-black\/8,
 	.border-black\/6 {
-		border-color: rgba(100, 120, 155, 0.15) !important;
+		border-color: rgba(68, 95, 133, 0.16) !important;
 	}
 	.border-black\/\[0\.06\] {
-		border-color: rgba(100, 120, 155, 0.12) !important;
+		border-color: rgba(68, 95, 133, 0.14) !important;
 	}
 	.border-white\/10,
 	.border-white\/8 {
-		border-color: rgba(100, 120, 155, 0.18) !important;
+		border-color: rgba(68, 95, 133, 0.2) !important;
 	}
 
 	/* Prose overrides */
-	--tw-prose-hr: 0.5px dashed rgba(100, 120, 155, 0.4);
-	--tw-prose-th-borders: rgba(100, 120, 155, 0.5);
+	--tw-prose-hr: 0.5px dashed rgba(68, 95, 133, 0.4);
+	--tw-prose-th-borders: rgba(68, 95, 133, 0.5);
 }
 
 @utility prose {
@@ -224,73 +268,65 @@ html[data-mood="rainy"] {
 	--tw-prose-bullets: var(--color-global-text);
 	--tw-prose-code: var(--color-global-text);
 	--tw-prose-headings: var(--color-accent-2);
-	--tw-prose-hr: 0.5px dashed #666;
+	--tw-prose-hr: 0.5px dashed var(--color-border-subtle);
 	--tw-prose-links: var(--color-global-text);
 	--tw-prose-quotes: var(--color-quote);
-	--tw-prose-th-borders: #666;
+	--tw-prose-th-borders: var(--color-muted);
 }
 
 /* ==========================================================================
-   5 Animation Effects for Rex Liu's Website
-   These styles are outside @layer to ensure they're always included
+   Editorial Motion System
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. Text Reveal Animation (Hero Section)
    -------------------------------------------------------------------------- */
 
-/* Character-level reveal for main title */
 .char-reveal {
 	display: inline-block;
 	opacity: 0;
-	transform: translateY(20px);
-	animation: charReveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-	animation-delay: calc(var(--char-index) * 40ms);
+	transform: translateY(14px);
+	animation: charReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation-delay: calc(var(--char-index, 0) * 32ms);
 }
 
 @keyframes charReveal {
-	0% {
+	from {
 		opacity: 0;
-		transform: translateY(20px);
+		transform: translateY(14px);
 	}
-	100% {
+	to {
 		opacity: 1;
 		transform: translateY(0);
 	}
 }
 
-/* Word-level reveal for subtitle */
 .word-reveal {
 	display: inline-block;
 	opacity: 0;
-	transform: translateY(12px);
-	animation: wordReveal 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-	animation-delay: calc(var(--word-index) * 1s);
+	transform: translateY(10px);
+	animation: wordReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation-delay: calc(var(--word-index, 0) * 1s);
 }
 
 @keyframes wordReveal {
-	0% {
+	from {
 		opacity: 0;
-		transform: translateY(12px);
+		transform: translateY(10px);
 	}
-	100% {
+	to {
 		opacity: 1;
 		transform: translateY(0);
 	}
 }
 
-/* Trigger class for JS control */
 .hero-reveal-text.revealed .char-reveal,
 .hero-reveal-subtitle.revealed .word-reveal {
 	animation-play-state: running;
 }
 
 /* --------------------------------------------------------------------------
-   2. Post Card Base (hover lift removed per Rex's request)
-   -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
-   3. Scroll-Triggered Fade-in Animations
+   2. Scroll-Triggered Fade-in Animations
    -------------------------------------------------------------------------- */
 
 .fade-in-up,
@@ -298,17 +334,17 @@ html[data-mood="rainy"] {
 .stagger-fade {
 	opacity: 0;
 	transition:
-		opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
-		transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+		opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+		transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 	transition-delay: var(--delay, 0ms);
 }
 
 .fade-in-up {
-	transform: translateY(16px);
+	transform: translateY(14px);
 }
 
 .stagger-fade {
-	transform: translateY(20px);
+	transform: translateY(18px);
 }
 
 .fade-in {
@@ -323,88 +359,68 @@ html[data-mood="rainy"] {
 }
 
 /* --------------------------------------------------------------------------
-   4. Animated Link Underline (Purple underline from left)
+   3. Animated Link Underline (multi-line safe, uses brand token)
    -------------------------------------------------------------------------- */
 
 .animated-link,
 .prose a:not(.no-underline),
 article a:not(.no-underline) {
-	position: relative;
 	text-decoration: none;
+	background-image: linear-gradient(var(--color-brand), var(--color-brand));
+	background-position: 0% 100%;
+	background-repeat: no-repeat;
+	background-size: 0% 1.5px;
+	padding-bottom: 1px;
+	transition:
+		background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+		color 0.2s ease;
 }
 
-.animated-link::after,
-.prose a:not(.no-underline)::after,
-article a:not(.no-underline)::after {
-	content: "";
-	position: absolute;
-	left: 0;
-	bottom: -2px;
-	width: 100%;
-	height: 1.5px;
-	background-color: #8953d1;
-	transform: scaleX(0);
-	transform-origin: right;
-	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.animated-link:hover,
+.animated-link:focus-visible,
+.prose a:not(.no-underline):hover,
+.prose a:not(.no-underline):focus-visible,
+article a:not(.no-underline):hover,
+article a:not(.no-underline):focus-visible {
+	background-size: 100% 1.5px;
 }
 
-.animated-link:hover::after,
-.prose a:not(.no-underline):hover::after,
-article a:not(.no-underline):hover::after {
-	transform: scaleX(1);
-	transform-origin: left;
-}
-
-/* Dark mode underline color */
-[data-theme="dark"] .animated-link::after,
-[data-theme="dark"] .prose a:not(.no-underline)::after,
-[data-theme="dark"] article a:not(.no-underline)::after {
-	background-color: #a175e8;
-}
-
-/* For links that already have explicit underline styling, respect it */
-a.cactus-link::after,
-header a::after,
-footer a::after,
-nav a::after {
-	display: none;
+/* Respect links with explicit underline or nav/chrome styling */
+a.cactus-link,
+header a,
+footer a,
+nav a {
+	background-image: none;
+	padding-bottom: 0;
 }
 
 /* --------------------------------------------------------------------------
-   5. Smooth Dark Mode Transition
+   4. Theme Transitions (first-paint gated, never kills steady-state transitions)
    -------------------------------------------------------------------------- */
 
-html,
-html * {
-	transition:
-		background-color 0.4s ease,
-		color 0.4s ease,
-		border-color 0.4s ease,
-		box-shadow 0.4s ease;
-}
-
-/* Prevent transition on initial load */
-html:not(.theme-loaded) *,
-html:not(.theme-loaded) {
+/* Suppress transitions strictly before initial theme-loaded class is applied */
+html:not(.theme-loaded),
+html:not(.theme-loaded) * {
 	transition: none !important;
 }
 
-/* During theme transition - enhance smoothness */
+/* Smooth cross-fade only while actively switching theme/mood */
 html.theme-transitioning,
 html.theme-transitioning * {
 	transition:
-		background-color 0.5s ease,
-		color 0.5s ease,
-		border-color 0.5s ease,
-		box-shadow 0.5s ease !important;
+		background-color 0.35s ease,
+		color 0.35s ease,
+		border-color 0.35s ease,
+		box-shadow 0.35s ease !important;
 }
 
 /* ==========================================================================
-   Mouse Glow Effect (Enhanced)
+   Mouse Glow Effect (subtle desktop spotlight, isolated stacking context)
    ========================================================================== */
 
 .glow-card {
 	position: relative;
+	isolation: isolate;
 	--mouse-x: -999px;
 	--mouse-y: -999px;
 }
@@ -415,12 +431,12 @@ html.theme-transitioning * {
 	inset: 0;
 	border-radius: 8px;
 	background: radial-gradient(
-		400px circle at var(--mouse-x) var(--mouse-y),
-		rgba(137, 83, 209, 0.08),
-		transparent 40%
+		360px circle at var(--mouse-x) var(--mouse-y),
+		color-mix(in srgb, var(--color-brand) 7%, transparent),
+		transparent 45%
 	);
 	opacity: 0;
-	transition: opacity 0.3s ease;
+	transition: opacity 0.28s ease;
 	pointer-events: none;
 	z-index: -1;
 }
@@ -429,32 +445,37 @@ html.theme-transitioning * {
 	opacity: 1;
 }
 
-[data-theme="dark"] .glow-card::before {
-	background: radial-gradient(
-		400px circle at var(--mouse-x) var(--mouse-y),
-		rgba(161, 117, 232, 0.1),
-		transparent 40%
-	);
-}
-
 /* ==========================================================================
-   Reduced Motion Support
+   Reduced Motion Support (surgical — never reveals intentionally hidden UI)
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
 	.char-reveal,
 	.word-reveal,
 	.fade-in-up,
 	.fade-in,
-	.stagger-fade,
-	.post-card-hover,
-	.glow-card,
-	html,
-	html * {
+	.stagger-fade {
 		opacity: 1 !important;
 		transform: none !important;
 		animation: none !important;
 		transition: none !important;
+	}
+
+	::view-transition-group(*),
+	::view-transition-image-pair(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+		animation-duration: 0s !important;
 	}
 }
 
@@ -463,32 +484,31 @@ html.theme-transitioning * {
    ========================================================================== */
 
 @media print {
-	/* Hide non-essential elements */
 	header,
 	footer,
 	#minimal-player,
 	#back-to-top,
 	#reading-progress,
+	#highlight-quote-popover,
+	#article-lightbox,
+	.toc-details,
 	.activity-wrapper,
 	.related-posts {
 		display: none !important;
 	}
 
-	/* Reset background colors and shadows */
 	* {
 		background: white !important;
 		box-shadow: none !important;
 		text-shadow: none !important;
 	}
 
-	/* Use black text for better print quality */
 	body {
 		color: #000 !important;
 		font-size: 12pt;
 		line-height: 1.5;
 	}
 
-	/* Optimize page breaks */
 	h1,
 	h2,
 	h3,
@@ -511,20 +531,17 @@ html.theme-transitioning * {
 		max-width: 100% !important;
 	}
 
-	/* Show link URLs after links */
 	a[href^="http"]::after {
 		content: " (" attr(href) ")";
 		font-size: 0.8em;
 		color: #666;
 	}
 
-	/* Don't show URLs for internal links or anchors */
 	a[href^="#"]::after,
 	a[href^="/"]::after {
 		content: "";
 	}
 
-	/* Code blocks */
 	pre {
 		border: 1px solid #ddd !important;
 		page-break-inside: avoid;
@@ -532,7 +549,6 @@ html.theme-transitioning * {
 		word-wrap: break-word;
 	}
 
-	/* Tables */
 	table {
 		border-collapse: collapse !important;
 	}
@@ -543,12 +559,10 @@ html.theme-transitioning * {
 		padding: 8px !important;
 	}
 
-	/* Remove unnecessary margins */
 	@page {
 		margin: 2cm;
 	}
 
-	/* Ensure main content takes full width */
 	main {
 		max-width: 100% !important;
 		padding: 0 !important;
@@ -573,7 +587,7 @@ html[data-lang="zh"] .lang-en {
    View Transitions (Astro ClientRouter)
    ========================================================================== */
 
-/* Suppress the full-page root crossfade — only <main> animates */
+/* Suppress full-page root crossfade during normal nav; ThemeToggle overrides via WAAPI */
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 0s;
@@ -586,7 +600,6 @@ html[data-lang="zh"] .lang-en {
 	mix-blend-mode: normal;
 }
 
-/* Page enter: main content fades up from slight offset */
 @keyframes page-fade-in {
 	from {
 		opacity: 0;
@@ -598,7 +611,6 @@ html[data-lang="zh"] .lang-en {
 	}
 }
 
-/* Page exit: main content fades up and out */
 @keyframes page-fade-out {
 	from {
 		opacity: 1;
@@ -606,49 +618,94 @@ html[data-lang="zh"] .lang-en {
 	}
 	to {
 		opacity: 0;
-		transform: translateY(-8px);
+		transform: translateY(-6px);
 	}
 }
 
-/* Override Astro's default fade keyframes with our directional ones */
 ::view-transition-old(main-content) {
-	animation: page-fade-out 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+	animation: page-fade-out 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-new(main-content) {
-	animation: page-fade-in 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+	animation: page-fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Reduced motion: kill all view transitions */
-@media (prefers-reduced-motion: reduce) {
-	::view-transition-group(*),
-	::view-transition-image-pair(*),
-	::view-transition-old(*),
-	::view-transition-new(*) {
-		animation: none !important;
-		animation-duration: 0s !important;
-	}
+/* ==========================================================================
+   Reading Craft — Selection, Numerals, Figures, Blockquotes & Headings
+   ========================================================================== */
+
+::selection {
+	background: rgba(137, 83, 209, 0.16);
+	color: inherit;
 }
 
-/* Editorial inline figures & captions in prose articles */
+[data-theme="dark"] ::selection {
+	background: rgba(161, 117, 232, 0.28);
+}
+
+/* Crisp aligned numerals in tables, timestamps, and metrics */
+.prose table,
+time,
+.tabular-nums {
+	font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Anchor scroll clearance beneath sticky header */
+[data-article-prose] :is(h2, h3, h4) {
+	scroll-margin-top: 5.5rem;
+}
+
+/* Editorial blockquote rule & rhythm */
+[data-article-prose] blockquote {
+	border-inline-start: 2.5px solid var(--color-brand);
+	padding-inline-start: 1.15rem;
+	margin-block: 1.75rem;
+	color: var(--color-muted);
+	font-style: italic;
+}
+
+/* Museum-grade inline figures & zoomable images */
 .prose figure {
 	margin-top: 2rem;
 	margin-bottom: 2rem;
 }
 
+.prose figure img,
+[data-article-prose] img {
+	border: 1px solid var(--color-border-subtle);
+	border-radius: 0.625rem;
+	transition: border-color 0.2s ease;
+}
+
 .prose figure img {
 	margin-top: 0;
 	margin-bottom: 0;
-	border-radius: 0.5rem;
+}
+
+[data-article-prose] img.is-lightboxable {
+	cursor: zoom-in;
+}
+
+[data-article-prose] img.is-lightboxable:hover,
+[data-article-prose] img.is-lightboxable:focus-visible {
+	border-color: var(--color-brand);
 }
 
 .prose figcaption {
 	margin-top: 0.65rem;
 	font-size: 0.8125rem;
 	line-height: 1.55;
-	color: #6b7280;
+	color: var(--color-muted);
 }
 
-[data-theme="dark"] .prose figcaption {
-	color: #9ca3af;
+/* Hide TOC cleanly when Magazine mode is active */
+[data-view-root][data-view="magazine"] .toc-details {
+	display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prose figure img,
+	[data-article-prose] img {
+		transition: none;
+	}
 }

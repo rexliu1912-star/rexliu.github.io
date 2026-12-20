@@ -1,212 +1,331 @@
 ---
 interface Props {
-  tags: string[];
+	tags: string[];
 }
 
 const { tags } = Astro.props;
 
 type AnimationType = "crypto" | "ai" | "investment" | "travel" | "philosophy" | "none";
 
-function detectType(tags: string[]): AnimationType {
-  const t = tags.map((s) => s.toLowerCase()).join(" ");
-  if (/crypto|bitcoin|btc|snek|cardano|ada|defi|web3|nft/.test(t)) return "crypto";
-  if (/ai|artificial|machine.learning|vibe.coding|vibe-coding|agent|llm|gpt|claude|coding/.test(t)) return "ai";
-  if (/invest|gold|etf|stock|wealth|finance|portfolio|market|trading/.test(t)) return "investment";
-  if (/philosophy|growth|life|books|mindset|freedom/.test(t)) return "philosophy";
-  if (/travel|nomad|lifestyle|family|city/.test(t)) return "travel";
-  return "none";
+function detectType(list: string[]): AnimationType {
+	const t = list.map((s) => s.toLowerCase()).join(" ");
+	if (
+		/crypto|bitcoin|btc|snek|cardano|ada|defi|web3|nft|加密|比特币|以太坊|链上|币圈/.test(t)
+	)
+		return "crypto";
+	if (
+		/ai|artificial|machine.learning|vibe.coding|vibe-coding|agent|llm|gpt|claude|coding|人工智能|大模型|编程|智能体/.test(
+			t,
+		)
+	)
+		return "ai";
+	if (
+		/invest|gold|etf|stock|wealth|finance|portfolio|market|trading|macro|s&p|drawdown|投资|宏观|黄金|股票|美股|基金|资产|财富|复利|交易/.test(
+			t,
+		)
+	)
+		return "investment";
+	if (
+		/philosophy|growth|life|books|mindset|freedom|reflection|mental|哲学|成长|人生|心理|认知|思考|读书|随笔/.test(
+			t,
+		)
+	)
+		return "philosophy";
+	if (/travel|nomad|lifestyle|family|city|旅行|旅居|数字游民|生活|家庭|城市/.test(t))
+		return "travel";
+	return "none";
+}
+
+function hashString(input: string): string {
+	let h = 2166136261;
+	for (let i = 0; i < input.length; i++) {
+		h ^= input.charCodeAt(i);
+		h = Math.imul(h, 16777619);
+	}
+	return (h >>> 0).toString(36).slice(0, 6);
 }
 
 const type = detectType(tags);
-const PURPLE = "#8953d1";
-const PURPLE_LIGHT = "#a175e8";
+const uid = hashString(`${type}:${tags.join("|")}`);
+const gCrypto = `g-crypto-${uid}`;
+const pCrypto = `crypto-path-${uid}`;
+const gInv = `g-inv-${uid}`;
+const gTravel = `g-travel-${uid}`;
 
-// Pre-compute the sine wave path on server side
 function buildSnakePath(): string {
-  let d = "M 10 30";
-  for (let x = 10; x <= 570; x += 4) {
-    const y = 30 + Math.sin((x / 570) * Math.PI * 3) * 13;
-    d += ` L ${x} ${y.toFixed(1)}`;
-  }
-  return d;
+	let d = "M 10 24";
+	for (let x = 10; x <= 570; x += 6) {
+		const y = 24 + Math.sin((x / 570) * Math.PI * 3) * 10;
+		d += ` L ${x} ${y.toFixed(1)}`;
+	}
+	return d;
 }
 
 const snakePath = type === "crypto" ? buildSnakePath() : "";
 ---
 
-{type !== "none" && (
-  <div class="tag-anim-wrap">
-    <div class="tag-anim-strip">
+{
+	type !== "none" && (
+		<div class="tag-anim-wrap" aria-hidden="true">
+			<div class="tag-anim-strip">
+				{type === "crypto" && (
+					<svg class="tag-anim-svg" viewBox="0 0 600 48" preserveAspectRatio="xMidYMid meet">
+						<defs>
+							<linearGradient id={gCrypto} x1="0%" y1="0%" x2="100%" y2="0%">
+								<stop offset="0%" stop-color="currentColor" stop-opacity="0" />
+								<stop offset="35%" stop-color="currentColor" stop-opacity="0.85" />
+								<stop offset="100%" stop-color="currentColor" stop-opacity="0.3" />
+							</linearGradient>
+						</defs>
+						<path
+							d={snakePath}
+							fill="none"
+							stroke={`url(#${gCrypto})`}
+							stroke-width="2"
+							stroke-linecap="round"
+							id={pCrypto}
+						/>
+						<circle r="4" fill="currentColor" class="tag-anim-dot">
+							<animateMotion dur="4s" repeatCount="indefinite">
+								<mpath href={`#${pCrypto}`} />
+							</animateMotion>
+						</circle>
+						<text x="572" y="30" fill="currentColor" font-size="18" font-weight="bold" opacity="0.75">
+							₿
+						</text>
+					</svg>
+				)}
 
-      {type === "crypto" && (
-        <svg class="tag-anim-svg" viewBox="0 0 600 60" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="g-crypto" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color={PURPLE} stop-opacity="0"/>
-              <stop offset="35%" stop-color={PURPLE} stop-opacity="1"/>
-              <stop offset="100%" stop-color={PURPLE_LIGHT} stop-opacity="0.4"/>
-            </linearGradient>
-          </defs>
-          <path d={snakePath} fill="none" stroke={`url(#g-crypto)`} stroke-width="2.5" stroke-linecap="round" id="crypto-path"/>
-          <circle r="5" fill={PURPLE}>
-            <animateMotion dur="3.5s" repeatCount="indefinite">
-              <mpath href="#crypto-path"/>
-            </animateMotion>
-          </circle>
-          <circle r="3" fill={PURPLE_LIGHT} opacity="0.6">
-            <animateMotion dur="3.5s" begin="0.35s" repeatCount="indefinite">
-              <mpath href="#crypto-path"/>
-            </animateMotion>
-          </circle>
-          <text x="572" y="38" fill={PURPLE} font-size="22" font-weight="bold" opacity="0.85">₿</text>
-        </svg>
-      )}
+				{type === "ai" && (
+					<svg class="tag-anim-svg" viewBox="0 0 600 48" preserveAspectRatio="xMidYMid meet">
+						{[
+							[20, 24],
+							[100, 12],
+							[100, 36],
+							[200, 24],
+							[300, 12],
+							[300, 36],
+							[400, 24],
+							[490, 12],
+							[490, 36],
+							[570, 24],
+						].map(([cx, cy], i) => (
+							<circle cx={cx} cy={cy} r="3" fill="currentColor" opacity="0.75">
+								<animate
+									attributeName="opacity"
+									values="0.85;0.25;0.85"
+									dur="2.4s"
+									begin={`${i * 0.18}s`}
+									repeatCount="indefinite"
+								/>
+							</circle>
+						))}
+						<polyline
+							points="20,24 100,12 200,24 300,12 400,24 490,12 570,24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1"
+							opacity="0.28"
+						/>
+						<polyline
+							points="100,36 200,24 300,36 400,24 490,36 570,24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1"
+							opacity="0.28"
+						/>
+						<circle r="3" fill="currentColor" class="tag-anim-dot">
+							<animateMotion
+								dur="3s"
+								repeatCount="indefinite"
+								path="M20,24 L100,12 L200,24 L300,12 L400,24 L490,12 L570,24"
+							/>
+						</circle>
+					</svg>
+				)}
 
-      {type === "ai" && (
-        <svg class="tag-anim-svg" viewBox="0 0 600 60" preserveAspectRatio="xMidYMid meet">
-          {[
-            [20,30],[90,14],[90,46],[170,30],[250,14],[250,46],
-            [330,30],[410,14],[410,46],[490,30],[570,30]
-          ].map(([cx, cy], i) => (
-            <circle cx={cx} cy={cy} r="3.5" fill={PURPLE}>
-              <animate attributeName="opacity" values="1;0.25;1" dur="2s"
-                begin={`${i * 0.17}s`} repeatCount="indefinite"/>
-            </circle>
-          ))}
-          <polyline points="20,30 90,14 170,30 250,14 330,30 410,14 490,30 570,30"
-            fill="none" stroke={PURPLE} stroke-width="1" opacity="0.3"/>
-          <polyline points="90,46 170,30 250,46 330,30 410,46 490,30"
-            fill="none" stroke={PURPLE} stroke-width="1" opacity="0.3"/>
-          <circle r="3.5" fill={PURPLE}>
-            <animateMotion dur="2.2s" repeatCount="indefinite"
-              path="M20,30 L90,14 L170,30 L250,14 L330,30 L410,14 L490,30 L570,30"/>
-          </circle>
-          <circle r="2.5" fill={PURPLE_LIGHT} opacity="0.7">
-            <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"
-              path="M90,46 L170,30 L250,46 L330,30 L410,46 L490,30"/>
-          </circle>
-        </svg>
-      )}
+				{type === "investment" && (
+					<svg class="tag-anim-svg" viewBox="0 0 600 48" preserveAspectRatio="xMidYMid meet">
+						<defs>
+							<linearGradient id={gInv} x1="0%" y1="100%" x2="0%" y2="0%">
+								<stop offset="0%" stop-color="currentColor" stop-opacity="0.02" />
+								<stop offset="100%" stop-color="currentColor" stop-opacity="0.22" />
+							</linearGradient>
+						</defs>
+						<polygon
+							points="10,42 80,38 150,32 210,35 280,24 350,18 420,12 490,8 560,5 560,44 10,44"
+							fill={`url(#${gInv})`}
+							opacity="0.85"
+						/>
+						<polyline
+							points="10,42 80,38 150,32 210,35 280,24 350,18 420,12 490,8 560,5"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							opacity="0.85"
+						/>
+						<circle cx="560" cy="5" r="4" fill="currentColor" class="tag-anim-dot">
+							<animate attributeName="r" values="3.5;5;3.5" dur="2.2s" repeatCount="indefinite" />
+						</circle>
+						<text x="572" y="15" fill="currentColor" font-size="15" opacity="0.75">
+							↗
+						</text>
+					</svg>
+				)}
 
-      {type === "investment" && (
-        <svg class="tag-anim-svg" viewBox="0 0 600 60" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="g-inv" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color={PURPLE} stop-opacity="0.05"/>
-              <stop offset="100%" stop-color={PURPLE} stop-opacity="0.35"/>
-            </linearGradient>
-          </defs>
-          <!-- Area fill -->
-          <polygon
-            points="10,54 80,48 150,40 210,44 280,30 350,22 420,14 490,9 560,5 560,57 10,57"
-            fill="url(#g-inv)">
-            <animate attributeName="opacity" values="0;0.9;0.9;0;0" dur="4s" repeatCount="indefinite"
-              calcMode="spline" keyTimes="0;0.3;0.7;1;1" keySplines="0.4 0 0.2 1;0 0 0 0;0.4 0 0.2 1;0 0 0 0"/>
-          </polygon>
-          <!-- Chart line drawn via stroke-dashoffset -->
-          <polyline id="inv-line"
-            points="10,54 80,48 150,40 210,44 280,30 350,22 420,14 490,9 560,5"
-            fill="none" stroke={PURPLE} stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round"
-            stroke-dasharray="700" stroke-dashoffset="700">
-            <animate attributeName="stroke-dashoffset" values="700;0;0;700;700" dur="4s"
-              repeatCount="indefinite" calcMode="spline"
-              keyTimes="0;0.5;0.7;1;1"
-              keySplines="0.4 0 0.2 1;0 0 0 0;0.4 0 0.2 1;0 0 0 0"/>
-          </polyline>
-          <!-- Tip dot -->
-          <circle cx="560" cy="5" r="5" fill={PURPLE}>
-            <animate attributeName="opacity" values="0;0;1;1;0;0" dur="4s" repeatCount="indefinite"
-              keyTimes="0;0.45;0.5;0.7;0.85;1"/>
-            <animate attributeName="r" values="5;7;5" dur="1.2s" begin="2s" repeatCount="indefinite"/>
-          </circle>
-          <text x="572" y="16" fill={PURPLE} font-size="18" opacity="0.85">↗</text>
-        </svg>
-      )}
+				{type === "philosophy" && (
+					<svg class="tag-anim-svg" viewBox="0 0 600 48" preserveAspectRatio="xMidYMid meet">
+						<line
+							x1="10"
+							y1="24"
+							x2="548"
+							y2="24"
+							stroke="currentColor"
+							stroke-width="0.6"
+							opacity="0.25"
+						/>
+						{[
+							{ cx: 80, cy: 18, dur: "3.6s", r: 3 },
+							{ cx: 180, cy: 30, dur: "3.1s", r: 2.5 },
+							{ cx: 280, cy: 20, dur: "4.1s", r: 3.5 },
+							{ cx: 380, cy: 28, dur: "2.9s", r: 2.5 },
+							{ cx: 480, cy: 22, dur: "3.8s", r: 3 },
+						].map((dot) => (
+							<circle cx={dot.cx} cy={dot.cy} r={dot.r} fill="currentColor" opacity="0.75">
+								<animate
+									attributeName="opacity"
+									values="0.85;0.35;0.85"
+									dur={dot.dur}
+									repeatCount="indefinite"
+								/>
+							</circle>
+						))}
+						<polyline
+							points="80,18 180,30 280,20 380,28 480,22"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1"
+							stroke-dasharray="4,4"
+							opacity="0.3"
+						/>
+						<text x="556" y="30" fill="currentColor" font-size="18" opacity="0.7">
+							∞
+						</text>
+					</svg>
+				)}
 
-      {type === "philosophy" && (
-        <svg class="tag-anim-svg" viewBox="0 0 600 60" preserveAspectRatio="xMidYMid meet">
-          {/* Center reference line */}
-          <line x1="10" y1="30" x2="560" y2="30" stroke={PURPLE} stroke-width="0.5" opacity="0.25"/>
-          {/* 5 dots doing random walks converging toward y=30 */}
-          {([
-            { cx: 80, dur: "3.2s", r: 3.5, opacity: 0.9 },
-            { cx: 170, dur: "2.7s", r: 3, opacity: 0.75 },
-            { cx: 280, dur: "3.8s", r: 4, opacity: 0.85 },
-            { cx: 390, dur: "2.4s", r: 3, opacity: 0.7 },
-            { cx: 480, dur: "3.5s", r: 3.5, opacity: 0.8 },
-          ] as const).map((dot, i) => (
-            <circle cx={dot.cx} cy="30" r={dot.r} fill={i % 2 === 0 ? PURPLE : PURPLE_LIGHT} opacity={dot.opacity}>
-              <animate attributeName="cy"
-                values={`${14 + i * 3};${38 - i * 2};${24 + i};30;${36 - i};${22 + i * 2};30`}
-                dur={dot.dur} repeatCount="indefinite" calcMode="spline"
-                keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
-            </circle>
-          ))}
-          {/* Connecting dashed polyline */}
-          <polyline fill="none" stroke={PURPLE} stroke-width="1" stroke-dasharray="4,4" opacity="0.3">
-            <animate attributeName="points"
-              values="80,14 170,38 280,24 390,36 480,22;80,38 170,24 280,30 390,22 480,36;80,27 170,33 280,30 390,28 480,30;80,38 170,24 280,30 390,22 480,36;80,14 170,38 280,24 390,36 480,22"
-              dur="3.5s" repeatCount="indefinite" calcMode="spline"
-              keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
-          </polyline>
-          {/* Infinity symbol */}
-          <text x="556" y="36" fill={PURPLE} font-size="20" opacity="0.7">∞</text>
-        </svg>
-      )}
-
-      {type === "travel" && (
-        <svg class="tag-anim-svg" viewBox="0 0 600 60" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="g-travel" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color={PURPLE} stop-opacity="0"/>
-              <stop offset="20%" stop-color={PURPLE} stop-opacity="0.9"/>
-              <stop offset="100%" stop-color={PURPLE_LIGHT} stop-opacity="0.3"/>
-            </linearGradient>
-          </defs>
-          <circle cx="35" cy="30" r="22" fill="none" stroke={PURPLE} stroke-width="1.5" opacity="0.5"/>
-          <circle cx="35" cy="30" r="2.5" fill={PURPLE}/>
-          <g>
-            <line x1="35" y1="30" x2="35" y2="11" stroke={PURPLE} stroke-width="3" stroke-linecap="round"/>
-            <line x1="35" y1="30" x2="35" y2="49" stroke={PURPLE} stroke-width="2" stroke-linecap="round" opacity="0.4"/>
-            <animateTransform attributeName="transform" type="rotate"
-              values="0 35 30; 7 35 30; -2 35 30; 5 35 30; 0 35 30"
-              dur="4s" repeatCount="indefinite"/>
-          </g>
-          <text x="31" y="10" fill={PURPLE} font-size="8" font-family="system-ui">N</text>
-          <path d="M 65 30 Q 160 10 280 28 Q 380 45 480 18 Q 525 8 570 22"
-            fill="none" stroke={`url(#g-travel)`} stroke-width="1.5" stroke-dasharray="5,5">
-            <animate attributeName="stroke-dashoffset" from="200" to="0" dur="4s" repeatCount="indefinite"/>
-          </path>
-          {([[130,18],[280,28],[420,22],[560,21]] as [number,number][]).map(([cx,cy], i) => (
-            <circle cx={cx} cy={cy} r="3.5" fill={PURPLE}>
-              <animate attributeName="opacity" values="0.2;1;0.2" dur="2.5s"
-                begin={`${i * 0.6}s`} repeatCount="indefinite"/>
-            </circle>
-          ))}
-        </svg>
-      )}
-
-    </div>
-  </div>
-)}
+				{type === "travel" && (
+					<svg class="tag-anim-svg" viewBox="0 0 600 48" preserveAspectRatio="xMidYMid meet">
+						<defs>
+							<linearGradient id={gTravel} x1="0%" y1="0%" x2="100%" y2="0%">
+								<stop offset="0%" stop-color="currentColor" stop-opacity="0" />
+								<stop offset="25%" stop-color="currentColor" stop-opacity="0.8" />
+								<stop offset="100%" stop-color="currentColor" stop-opacity="0.28" />
+							</linearGradient>
+						</defs>
+						<circle
+							cx="32"
+							cy="24"
+							r="16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25"
+							opacity="0.45"
+						/>
+						<circle cx="32" cy="24" r="2" fill="currentColor" />
+						<g>
+							<line
+								x1="32"
+								y1="24"
+								x2="32"
+								y2="11"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+							/>
+							<line
+								x1="32"
+								y1="24"
+								x2="32"
+								y2="37"
+								stroke="currentColor"
+								stroke-width="1.5"
+								stroke-linecap="round"
+								opacity="0.35"
+							/>
+							<animateTransform
+								attributeName="transform"
+								type="rotate"
+								values="0 32 24; 6 32 24; -3 32 24; 4 32 24; 0 32 24"
+								dur="5s"
+								repeatCount="indefinite"
+							/>
+						</g>
+						<path
+							d="M 60 24 Q 160 8 280 24 Q 380 38 480 16 Q 525 8 570 20"
+							fill="none"
+							stroke={`url(#${gTravel})`}
+							stroke-width="1.5"
+							stroke-dasharray="5,5"
+						/>
+						{(
+							[
+								[130, 16],
+								[280, 24],
+								[420, 20],
+								[560, 18],
+							] as [number, number][]
+						).map(([cx, cy], i) => (
+							<circle cx={cx} cy={cy} r="3" fill="currentColor" opacity="0.75">
+								<animate
+									attributeName="opacity"
+									values="0.25;0.9;0.25"
+									dur="2.8s"
+									begin={`${i * 0.6}s`}
+									repeatCount="indefinite"
+								/>
+							</circle>
+						))}
+					</svg>
+				)}
+			</div>
+		</div>
+	)
+}
 
 <style>
-  .tag-anim-wrap {
-    width: 100%;
-    overflow: hidden;
-  }
-  .tag-anim-strip {
-    width: 100%;
-    animation: anim-fadeout 1s ease-out 8s forwards;
-  }
-  .tag-anim-svg {
-    width: 100%;
-    height: 64px;
-    display: block;
-  }
-  @keyframes anim-fadeout {
-    from { opacity: 1; max-height: 80px; }
-    to   { opacity: 0; max-height: 0; margin-bottom: -8px; }
-  }
+	.tag-anim-wrap {
+		width: 100%;
+		height: 44px;
+		overflow: hidden;
+		color: var(--color-brand);
+		opacity: 0.72;
+		pointer-events: none;
+	}
+
+	.tag-anim-strip {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+	}
+
+	.tag-anim-svg {
+		width: 100%;
+		height: 44px;
+		display: block;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tag-anim-svg :global(animate),
+		.tag-anim-svg :global(animateMotion),
+		.tag-anim-svg :global(animateTransform) {
+			display: none;
+		}
+		.tag-anim-dot {
+			display: none;
+		}
+	}
 </style>

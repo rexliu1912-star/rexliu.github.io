@@ -4,7 +4,7 @@ description: "Ten years across four lived rungs of the Wealth Ladder—from a -9
 publishDate: "2026-12-16"
 tags: ["Asset Allocation", "Wealth", "Crypto", "Evergreen"]
 coverImage:
-  src: "/images/posts/wealth-ladder-l1-l4-cover.png"
+  src: "/images/posts/wealth-ladder-l1-l4-cover.webp"
   alt: "Albert Bierstadt, The Rocky Mountains, Lander's Peak (1863), oil on canvas, The Metropolitan Museum of Art (Public Domain / CC0), cropped 5:2 editorial cover"
   caption: "Cover artwork: Albert Bierstadt, The Rocky Mountains, Lander's Peak (1863), oil on canvas. The Metropolitan Museum of Art, Rogers Fund, 1907 (Public Domain / CC0)."
   creditUrl: "https://www.metmuseum.org/art/collection/search/10154"
@@ -49,7 +49,7 @@ Take a $3,000 starting balance over five years:
 - Using leverage to force speed can wipe out years of saving in one weekend.
 
 <figure>
-  <img src="/images/posts/wealth-ladder-01-level1-e1.png" alt="Level 1 (< $10K): Income Beats Cleverness — 5-year compounding paths from $3,000 start" loading="lazy" />
+  <img src="/images/posts/wealth-ladder-01-level1-e1.webp" alt="Level 1 (< $10K): Income Beats Cleverness — 5-year compounding paths from $3,000 start" loading="lazy" />
   <figcaption><strong>Figure 1</strong> — Five-year compounding paths from a $3,000 starting balance: adding $500/month at 8% ($41.2K) vs. chasing 20% annual returns with no new deposits ($7.5K) vs. forced leverage wipeout. Illustrative compounding model by Rex Liu.</figcaption>
 </figure>
 
@@ -74,7 +74,7 @@ Two unglamorous things kept me alive through 2018–2020:
 On the baseline model from $20K to $100K ($600/month at 10% nominal over ~6.3 years), **65% of the ending $100K comes from your initial base plus monthly deposits**, with 35% from market return.
 
 <figure>
-  <img src="/images/posts/wealth-ladder-02-level2-gallery.png" alt="Level 2 ($10K–$100K): Textbook Math vs. Lived Survival — $20K to $100K attribution and 2018–2021 survival loop" loading="lazy" />
+  <img src="/images/posts/wealth-ladder-02-level2-gallery.webp" alt="Level 2 ($10K–$100K): Textbook Math vs. Lived Survival — $20K to $100K attribution and 2018–2021 survival loop" loading="lazy" />
   <figcaption><strong>Figure 2</strong> — Left: baseline attribution from $20K to $100K ($600/month at 10% nominal over ~6.3 years; 65% starting base plus deposits vs. 35% market return). Right: lived 2018–2021 survival loop funded by off-chain business cash flow. Model and personal record by Rex Liu.</figcaption>
 </figure>
 
@@ -94,7 +94,7 @@ First, I learned how fast six figures evaporate. In 2021, my crypto stack ran fr
 The drawdown math explains why one bad cycle costs years: **-28.7%** needs **+40%** to break even, **-50%** needs **+100%**, and **-83%** needs **+488%**.
 
 <figure>
-  <img src="/images/posts/wealth-ladder-03-level3-asymmetry-e1.png" alt="Level 3 ($100K–$1M): Where Paper Gains Turn Lethal — Exact Loss vs. Recovery Asymmetry Curve" loading="lazy" />
+  <img src="/images/posts/wealth-ladder-03-level3-asymmetry-e1.webp" alt="Level 3 ($100K–$1M): Where Paper Gains Turn Lethal — Exact Loss vs. Recovery Asymmetry Curve" loading="lazy" />
   <figcaption><strong>Figure 3</strong> — Exact drawdown-to-breakeven curve (Recovery = Loss / (1 - Loss)), anchored to three checkpoints: the 4-Asset Mix max drawdown (-28.7% → +40%), a 50% wipeout (+100%), and Bitcoin's 2018 trough (-83% → +488%). Chart by Rex Liu.</figcaption>
 </figure>
 
@@ -119,7 +119,7 @@ Look at the scoreboard as of December 15th, 2026: Bitcoin sits down **-49.4% YTD
 In my [10-year cross-asset study](/posts/cross-asset-drawdown-2017-2026/) ([X Article edition](https://x.com/rexliu/status/2130293593009205298), updated here through December 15th, 2026), a quarterly rebalanced 4-Asset Mix (`40% SPY / 25% Gold / 20% BTC / 15% T-Bills`) held a **-28.7%** max weekly drawdown versus **-31.8%** for `SPY` and **-83.0%** for Bitcoin. Most of its 10x+ total return came from Bitcoin's historic decade—the repeatable edge is uncorrelated ballast that prevents forced selling.
 
 <figure>
-  <img src="/images/posts/wealth-ladder-04-level4-live-e1.png" alt="Level 4 ($1M+): Protect the Base First — Live Dec 15, 2026 Scoreboard and 520-Week Drawdown Chart" loading="lazy" />
+  <img src="/images/posts/wealth-ladder-04-level4-live-e1.webp" alt="Level 4 ($1M+): Protect the Base First — Live Dec 15, 2026 Scoreboard and 520-Week Drawdown Chart" loading="lazy" />
   <figcaption><strong>Figure 4</strong> — Live 2026 YTD scoreboard and 520-week drawdown comparison (Jan 2, 2017 – Dec 15, 2026) for a quarterly rebalanced 4-Asset Mix (40% SPY / 25% Gold / 20% BTC / 15% BIL) vs. SPY, GLD, and BTC. Data: Yahoo Finance weekly adjusted closes (2017–Dec 4, 2026), Nasdaq official ETF closes, and Kraken BTC-USD daily closes through Dec 15, 2026 (pre-tax, pre-fee).</figcaption>
 </figure>
 
@@ -138,7 +138,7 @@ At Level 4, willpower loses to old habits. Only hard walls hold:
 Borrowing a billionaire's bond mix stalls $20K. Keeping your Level 3 "click everything" reflex at $1M bleeds your peace of mind.
 
 <figure>
-  <img src="/images/posts/wealth-ladder-05-shift-map-gallery.png" alt="The Lived Wealth Ladder (L1–L4): Match Your Real Rung — Playbook Crossover with Levels 5–6 Unlived" loading="lazy" />
+  <img src="/images/posts/wealth-ladder-05-shift-map-gallery.webp" alt="The Lived Wealth Ladder (L1–L4): Match Your Real Rung — Playbook Crossover with Levels 5–6 Unlived" loading="lazy" />
   <figcaption><strong>Figure 5</strong> — The Lived Wealth Ladder (Levels 1–4): how dominant wealth drivers shift from income velocity and bounded asymmetry to cross-asset defense across 10x rungs, with unlived Levels 5–6 deliberately left blank. Adapted from Nick Maggiulli's six-level <a href="https://ofdollarsanddata.com/the-wealth-ladder/" target="_blank" rel="noopener noreferrer">Wealth Ladder</a> framework (<em>Of Dollars And Data</em>, 2025).</figcaption>
 </figure>
 

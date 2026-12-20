@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import type { GetStaticPaths, Page } from "astro";
-import { getAllPosts, groupPostsByYear } from "@/data/post";
+import { getAllPosts, getUniqueTagsWithCount, groupPostsByYear } from "@/data/post";
+import { detectPostLang } from "@/i18n/utils";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
@@ -9,100 +10,215 @@ export const getStaticPaths = (async ({ paginate }) => {
 	const MAX_POSTS_PER_PAGE = 99;
 	const allPosts = await getAllPosts();
 	const allPostsByDate = allPosts.sort(collectionDateSort);
-
-	const tagCounts = allPosts.reduce<{ [key: string]: number }>((acc, post) => {
-		post.data.tags?.forEach((tag) => {
-			acc[tag] = (acc[tag] || 0) + 1;
-		});
-		return acc;
-	}, {});
-
-	const uniqueTagsWithCounts = Object.entries(tagCounts)
-		.sort((a, b) => b[1] - a[1])
-		.slice(0, 15);
+	const allTagsWithCounts = getUniqueTagsWithCount(allPosts);
+	const uniqueTagsWithCounts = allTagsWithCounts.slice(0, 15);
+	const totalTagsCount = allTagsWithCounts.length;
 
 	return paginate(allPostsByDate, {
 		pageSize: MAX_POSTS_PER_PAGE,
-		props: { uniqueTagsWithCounts },
+		props: { uniqueTagsWithCounts, totalTagsCount, totalPostsCount: allPosts.length },
 	});
 }) satisfies GetStaticPaths;
 
 interface Props {
 	page: Page<CollectionEntry<"post">>;
 	uniqueTagsWithCounts: [string, number][];
+	totalTagsCount: number;
+	totalPostsCount: number;
 }
 
-const { page, uniqueTagsWithCounts } = Astro.props;
+const { page, uniqueTagsWithCounts, totalTagsCount, totalPostsCount } = Astro.props;
 
 const meta = {
-	description: "Read my full archive of posts organized by year.",
+	description: "Read my full archive of essays organized by year — in English and Chinese.",
 	title: "Archive",
 };
 
 const groupedByYear = groupPostsByYear(page.data);
 const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
+
+const langMap = new Map<string, "en" | "zh">();
+let enCount = 0;
+let zhCount = 0;
+for (const p of page.data) {
+	const l = detectPostLang(p.data.title, p.body);
+	langMap.set(p.id, l);
+	if (l === "zh") zhCount++;
+	else enCount++;
+}
 ---
 
 <PageLayout meta={meta}>
-	<div class="mb-12">
-		<h1 class="font-serif text-3xl font-bold text-black dark:text-white">Archive</h1>
+	<div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+		<div>
+			<h1 class="font-serif text-3xl font-bold text-black dark:text-white">
+				<span class="lang-en">Archive</span>
+				<span class="lang-zh">文章归档</span>
+			</h1>
+			<p class="mt-2 font-serif text-sm text-[var(--color-muted,#5f5a52)] dark:text-[var(--color-muted,#a3a3a3)]">
+				<span class="lang-en">{totalPostsCount} essays in English &amp; Chinese</span>
+				<span class="lang-zh">共 {totalPostsCount} 篇中英文文章</span>
+			</p>
+		</div>
+
+		<div
+			role="group"
+			aria-label="Filter posts by language"
+			data-archive-filter
+			class="inline-flex w-fit items-center gap-1 rounded-md border border-[var(--color-border-subtle,rgba(0,0,0,0.1))] p-0.5 font-serif text-xs dark:border-white/12"
+		>
+			<button
+				type="button"
+				data-filter="all"
+				aria-pressed="true"
+				class="archive-filter-btn is-active cursor-pointer rounded px-2.5 py-1 transition-colors"
+			>
+				<span class="lang-en">All</span><span class="lang-zh">全部</span>
+				<span class="ml-1 opacity-60">{page.data.length}</span>
+			</button>
+			<button
+				type="button"
+				data-filter="en"
+				aria-pressed="false"
+				class="archive-filter-btn cursor-pointer rounded px-2.5 py-1 transition-colors"
+			>
+				EN <span class="ml-1 opacity-60">{enCount}</span>
+			</button>
+			<button
+				type="button"
+				data-filter="zh"
+				aria-pressed="false"
+				class="archive-filter-btn cursor-pointer rounded px-2.5 py-1 transition-colors"
+			>
+				中文 <span class="ml-1 opacity-60">{zhCount}</span>
+			</button>
+		</div>
 	</div>
 
 	<div class="grid sm:grid-cols-[3fr_1fr] sm:gap-x-12 sm:gap-y-16">
-		<div>
+		<div data-archive-list>
 			{
-				descYearKeys.map((yearKey) => (
-					<section class="mb-12 fade-in-up" style={`--delay: ${descYearKeys.indexOf(yearKey) * 100}ms`}>
-						<h2 class="mb-6 border-b border-dashed border-gray-200 pb-2 font-serif text-sm font-bold tracking-widest text-gray-400 uppercase dark:border-zinc-700">
-							{yearKey} <span class="ml-2 font-normal normal-case tracking-normal text-gray-300 dark:text-zinc-600">· {groupedByYear[yearKey]?.length} 篇</span>
-						</h2>
+				descYearKeys.map((yearKey) => {
+					const yearPosts = groupedByYear[yearKey] ?? [];
+					return (
+						<section
+							data-year-section
+							class="fade-in-up mb-12"
+							style={`--delay: ${Math.min(descYearKeys.indexOf(yearKey) * 80, 400)}ms`}
+						>
+							<h2 class="mb-6 border-b border-dashed border-[var(--color-border-subtle,rgba(0,0,0,0.15))] pb-2 font-serif text-sm font-bold tracking-widest text-[var(--color-muted,#5f5a52)] uppercase dark:border-zinc-700 dark:text-[var(--color-muted,#a3a3a3)]">
+								{yearKey}
+								<span
+									data-year-count
+									class="ml-2 font-normal tracking-normal normal-case opacity-75"
+								>
+									· <span class="lang-en">{yearPosts.length} {yearPosts.length === 1 ? "essay" : "essays"}</span>
+									<span class="lang-zh">{yearPosts.length} 篇</span>
+								</span>
+							</h2>
 
-						<ul class="space-y-6 text-start">
-							{groupedByYear[yearKey]?.map((p, i) => (
-								<li class="fade-in-up flex flex-col" style={`--delay: ${descYearKeys.indexOf(yearKey) * 100 + (i + 1) * 40}ms`}>
-									<div class="flex items-baseline justify-between gap-x-4">
-										<a
-											href={`/posts/${p.id}/`}
-											class="font-serif text-xl font-medium text-black decoration-[#8953d1]/30 underline-offset-4 transition-colors hover:text-[#8953d1] hover:underline hover:decoration-[#8953d1] dark:text-white dark:decoration-zinc-500 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
+							<ul class="space-y-5 text-start">
+								{yearPosts.map((p, i) => {
+									const postLang = langMap.get(p.id) ?? "en";
+									return (
+										<li
+											data-post-lang={postLang}
+											class="fade-in-up flex flex-col"
+											style={`--delay: ${Math.min(descYearKeys.indexOf(yearKey) * 80 + (i + 1) * 30, 500)}ms`}
 										>
-											{p.data.title}
-										</a>
-										<time class="shrink-0 font-serif text-xs text-gray-400 dark:text-zinc-500">
-											{p.data.publishDate.toLocaleDateString("en-US", {
-												month: "short",
-												day: "numeric",
-											})}
-										</time>
-									</div>
-								</li>
-							))}
-						</ul>
-					</section>
-				))
+											<div class="flex items-baseline justify-between gap-x-4">
+												<a
+													href={`/posts/${p.id}/`}
+													class="font-serif text-lg font-medium text-black decoration-[var(--color-brand,#8953d1)]/30 underline-offset-4 transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:decoration-[var(--color-brand,#8953d1)] sm:text-xl dark:text-white dark:decoration-zinc-500 dark:hover:text-[#a175e8] dark:hover:decoration-[#a175e8]"
+												>
+													{p.data.title}
+												</a>
+												<div class="flex shrink-0 items-baseline gap-2">
+													<span class="font-sans text-[10px] tracking-wide text-[var(--color-muted,#5f5a52)] uppercase opacity-65">
+														{postLang === "zh" ? "中" : "EN"}
+													</span>
+													<time
+														datetime={p.data.publishDate.toISOString()}
+														class="font-serif text-xs text-[var(--color-muted,#5f5a52)] dark:text-[var(--color-muted,#a3a3a3)]"
+													>
+														{p.data.publishDate.toLocaleDateString("en-US", {
+															month: "short",
+															day: "numeric",
+														})}
+													</time>
+												</div>
+											</div>
+										</li>
+									);
+								})}
+							</ul>
+						</section>
+					);
+				})
+			}
+
+			{
+				(page.url.prev || page.url.next) && (
+					<nav
+						aria-label="Pagination"
+						class="mt-10 flex items-center justify-between border-t border-[var(--color-border-subtle,rgba(0,0,0,0.08))] pt-6 font-serif text-sm dark:border-white/10"
+					>
+						<div>
+							{page.url.prev && (
+								<a
+									href={page.url.prev}
+									class="transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:hover:text-[#a175e8]"
+								>
+									<span class="lang-en">← Previous</span>
+									<span class="lang-zh">← 上一页</span>
+								</a>
+							)}
+						</div>
+						<span class="text-xs text-[var(--color-muted,#5f5a52)]">
+							{page.currentPage} / {page.lastPage}
+						</span>
+						<div>
+							{page.url.next && (
+								<a
+									href={page.url.next}
+									class="transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:hover:text-[#a175e8]"
+								>
+									<span class="lang-en">Next →</span>
+									<span class="lang-zh">下一页 →</span>
+								</a>
+							)}
+						</div>
+					</nav>
+				)
 			}
 		</div>
 
-		<aside class="self-start sm:sticky sm:top-24">
-			<h2
-				class="mb-4 flex items-center gap-2 font-serif text-lg font-bold text-black dark:text-white"
-			>
-				Tags
-			</h2>
-			<ul class="flex flex-wrap gap-x-2 gap-y-3">
+		<aside class="mt-8 self-start sm:sticky sm:top-24 sm:mt-0">
+			<div class="mb-4 flex items-baseline justify-between gap-2">
+				<h2 class="font-serif text-lg font-bold text-black dark:text-white">
+					<span class="lang-en">Tags</span>
+					<span class="lang-zh">标签</span>
+				</h2>
+				<a
+					href="/tags/"
+					class="font-serif text-xs text-[var(--color-muted,#5f5a52)] transition-colors hover:text-[var(--color-brand,#8953d1)] hover:underline hover:underline-offset-4 dark:hover:text-[#a175e8]"
+				>
+					<span class="lang-en">All {totalTagsCount} →</span>
+					<span class="lang-zh">全部 {totalTagsCount} →</span>
+				</a>
+			</div>
+			<ul class="flex flex-wrap gap-x-2 gap-y-2.5">
 				{
 					uniqueTagsWithCounts.map(([tag, count]) => (
 						<li>
 							<a
-								class="group flex items-center gap-x-1.5 rounded-md px-2 py-1 transition-all hover:bg-[#8953d1]/10 dark:hover:bg-[#8953d1]/20"
+								class="group flex items-center gap-x-1.5 rounded-md px-2 py-1 transition-colors hover:bg-[var(--color-brand,#8953d1)]/10 dark:hover:bg-[var(--color-brand,#8953d1)]/20"
 								href={`/tags/${tag}/`}
 							>
-								{/* 标签名：初始灰色，Hover 时品牌紫 */}
-								<span class="font-serif text-xs font-medium text-gray-500 capitalize italic transition-colors group-hover:text-[#8953d1] dark:text-gray-400">
+								<span class="font-serif text-xs font-medium text-[var(--color-muted,#5f5a52)] capitalize italic transition-colors group-hover:text-[var(--color-brand,#8953d1)] dark:text-gray-300 dark:group-hover:text-[#a175e8]">
 									#{tag}
 								</span>
-
-								{/* 计数部分：初始更浅的灰色，Hover 时半透明白色背景 + 品牌紫文字 */}
-								<span class="rounded-full bg-transparent px-1.5 font-mono text-[10px] text-gray-400 transition-all group-hover:bg-white/80 group-hover:text-[#8953d1] dark:group-hover:bg-white/20">
+								<span class="rounded-full px-1 font-mono text-[10px] text-[var(--color-muted,#5f5a52)] opacity-75 transition-colors group-hover:text-[var(--color-brand,#8953d1)] dark:group-hover:text-[#a175e8]">
 									{count}
 								</span>
 							</a>
@@ -113,3 +229,74 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 		</aside>
 	</div>
 </PageLayout>
+
+<style>
+	.archive-filter-btn {
+		color: var(--color-muted, #5f5a52);
+	}
+	.archive-filter-btn:hover {
+		color: var(--color-brand, #8953d1);
+	}
+	.archive-filter-btn.is-active {
+		background: var(--color-brand, #8953d1);
+		color: #fff;
+	}
+	:global([data-theme="dark"]) .archive-filter-btn.is-active {
+		background: #a175e8;
+		color: #151515;
+	}
+</style>
+
+<script>
+	let archiveAbort: AbortController | null = null;
+
+	function initArchiveFilter() {
+		if (archiveAbort) archiveAbort.abort();
+		archiveAbort = new AbortController();
+		const { signal } = archiveAbort;
+
+		const bar = document.querySelector<HTMLElement>("[data-archive-filter]");
+		const list = document.querySelector<HTMLElement>("[data-archive-list]");
+		if (!bar || !list) return;
+
+		const buttons = bar.querySelectorAll<HTMLButtonElement>("[data-filter]");
+		const sections = list.querySelectorAll<HTMLElement>("[data-year-section]");
+
+		function applyFilter(filter: string) {
+			buttons.forEach((btn) => {
+				const active = btn.dataset.filter === filter;
+				btn.classList.toggle("is-active", active);
+				btn.setAttribute("aria-pressed", String(active));
+			});
+			sections.forEach((sec) => {
+				const items = sec.querySelectorAll<HTMLElement>("[data-post-lang]");
+				let visible = 0;
+				items.forEach((item) => {
+					const show = filter === "all" || item.dataset.postLang === filter;
+					item.style.display = show ? "" : "none";
+					if (show) visible++;
+				});
+				sec.style.display = visible > 0 ? "" : "none";
+				const countEl = sec.querySelector<HTMLElement>("[data-year-count]");
+				if (countEl) {
+					const enSpan = countEl.querySelector<HTMLElement>(".lang-en");
+					const zhSpan = countEl.querySelector<HTMLElement>(".lang-zh");
+					if (enSpan) enSpan.textContent = `${visible} ${visible === 1 ? "essay" : "essays"}`;
+					if (zhSpan) zhSpan.textContent = `${visible} 篇`;
+				}
+			});
+		}
+
+		buttons.forEach((btn) => {
+			btn.addEventListener(
+				"click",
+				() => {
+					applyFilter(btn.dataset.filter || "all");
+				},
+				{ signal },
+			);
+		});
+	}
+
+	document.addEventListener("astro:page-load", initArchiveFilter);
+</script>
