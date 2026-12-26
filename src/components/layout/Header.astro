@@ -16,26 +16,29 @@ function isActive(linkPath: string): boolean {
 ---
 
 <header
-	class="sticky top-0 z-50 mb-16 flex items-center justify-between pt-2 pb-2 transition-colors duration-200"
+	class="site-header sticky top-0 z-50 mb-10 flex h-16 items-center justify-between sm:mb-12 sm:h-[4.25rem]"
 	id="main-header"
-	style="background: var(--color-global-bg);"
+	data-scrolled="false"
+	data-hidden="false"
 >
+	<div class="header-glass" aria-hidden="true"></div>
+
 	<nav
 		aria-label="Primary"
 		data-primary-nav
-		class="relative flex min-w-0 items-center gap-5 font-serif text-sm text-black sm:gap-6 dark:text-white"
+		class="relative flex min-w-0 items-center gap-5 font-serif text-[15px] sm:gap-7"
 	>
 		<span
 			data-nav-pill
 			aria-hidden="true"
-			class="pointer-events-none absolute top-1/2 left-0 -z-10 h-7 rounded-md bg-black/[0.045] opacity-0 motion-reduce:hidden dark:bg-white/[0.07]"
-			style="transform: translate3d(0, -50%, 0); transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;"
+			class="pointer-events-none absolute top-1/2 left-0 -z-10 h-8 rounded-full bg-black/[0.04] opacity-0 motion-reduce:hidden dark:bg-white/[0.065]"
+			style="transform: translate3d(0, -50%, 0); transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), width 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;"
 		></span>
 		{
 			!isHome && (
 				<a
 					href="/"
-					class="relative shrink-0 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]"
+					class="relative shrink-0 py-1 text-[var(--color-muted)] transition-colors duration-150 hover:text-[var(--color-global-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-brand,#8953d1)]"
 				>
 					<span class="lang-en">Home</span>
 					<span class="lang-zh">首页</span>
@@ -51,12 +54,20 @@ function isActive(linkPath: string): boolean {
 						href={link.path}
 						aria-current={active ? "page" : undefined}
 						class:list={[
-							"relative shrink-0 transition-colors hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-brand,#8953d1)] dark:hover:text-[#a175e8]",
-							active && "text-[var(--color-brand,#8953d1)] dark:text-[#a175e8]",
+							"relative shrink-0 py-1 transition-colors duration-150 hover:text-[var(--color-global-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-brand,#8953d1)]",
+							active
+								? "font-medium text-[var(--color-global-text)]"
+								: "text-[var(--color-muted)]",
 						]}
 					>
 						<span class="lang-en">{link.title}</span>
 						<span class="lang-zh">{link.titleZh}</span>
+						{active && (
+							<span
+								aria-hidden="true"
+								class="pointer-events-none absolute -bottom-1 left-1/2 h-[3.5px] w-[3.5px] -translate-x-1/2 rounded-full bg-[var(--color-brand)]"
+							/>
+						)}
 					</a>
 				);
 			})
@@ -64,18 +75,18 @@ function isActive(linkPath: string): boolean {
 	</nav>
 
 	<div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
-		<!-- X (always visible) -->
+		<!-- Social links (optically balanced 14.5-16.5px icons in quiet muted tone) -->
 		<a
 			href={socialLinks.twitter}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="relative h-9 w-9 cursor-pointer rounded-md p-2 transition-[color,transform] duration-150 hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] dark:hover:text-[#a175e8]"
+			class="relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--color-muted)] transition-[color,background-color,transform] duration-150 hover:bg-black/[0.045] hover:text-[var(--color-global-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] dark:hover:bg-white/[0.07]"
 			title="X (@rexliu)"
 			aria-label="X (@rexliu)"
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+				class="h-[14.5px] w-[14.5px]"
 				fill="currentColor"
 				viewBox="0 0 24 24"
 				xmlns="http://www.w3.org/2000/svg"
@@ -89,13 +100,13 @@ function isActive(linkPath: string): boolean {
 			href={socialLinks.github}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-[color,transform] duration-150 hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] sm:block dark:hover:text-[#a175e8]"
+			class="relative hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--color-muted)] transition-[color,background-color,transform] duration-150 hover:bg-black/[0.045] hover:text-[var(--color-global-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] sm:inline-flex dark:hover:bg-white/[0.07]"
 			title="GitHub"
 			aria-label="GitHub"
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+				class="h-4 w-4"
 				fill="currentColor"
 				viewBox="0 0 24 24"
 				xmlns="http://www.w3.org/2000/svg"
@@ -109,16 +120,16 @@ function isActive(linkPath: string): boolean {
 			href={socialLinks.telegram}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-[color,transform] duration-150 hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] sm:block dark:hover:text-[#a175e8]"
+			class="relative hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--color-muted)] transition-[color,background-color,transform] duration-150 hover:bg-black/[0.045] hover:text-[var(--color-global-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] sm:inline-flex dark:hover:bg-white/[0.07]"
 			title="Telegram"
 			aria-label="Telegram"
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+				class="h-[16.5px] w-[16.5px]"
 				fill="none"
 				stroke="currentColor"
-				stroke-width="1.5"
+				stroke-width="1.6"
 				stroke-linecap="round"
 				stroke-linejoin="round"
 				viewBox="0 0 24 24"
@@ -132,30 +143,81 @@ function isActive(linkPath: string): boolean {
 		<!-- RSS (desktop only to prevent 390px overflow) -->
 		<a
 			href={socialLinks.rss}
-			class="relative hidden h-9 w-9 cursor-pointer rounded-md p-2 transition-[color,transform] duration-150 hover:text-[var(--color-brand,#8953d1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] sm:block dark:hover:text-[#a175e8]"
+			class="relative hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--color-muted)] transition-[color,background-color,transform] duration-150 hover:bg-black/[0.045] hover:text-[var(--color-global-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand,#8953d1)] active:scale-[0.94] sm:inline-flex dark:hover:bg-white/[0.07]"
 			title="Subscribe to RSS Feed"
 			aria-label="Subscribe to RSS Feed"
 		>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2"
+				class="h-[16.5px] w-[16.5px]"
 				fill="none"
 				stroke="currentColor"
-				stroke-width="1.5"
+				stroke-width="1.6"
 				viewBox="0 0 24 24"
 				xmlns="http://www.w3.org/2000/svg"
 			>
 				<path d="M4 11a9 9 0 0 1 9 9" stroke-linecap="round" stroke-linejoin="round"></path>
 				<path d="M4 4a16 16 0 0 1 16 16" stroke-linecap="round" stroke-linejoin="round"></path>
-				<circle cx="5" cy="19" r="1"></circle>
+				<circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle>
 			</svg>
 		</a>
+
+		<!-- Subtle architectural hairline separating social links from utility controls -->
+		<span
+			aria-hidden="true"
+			class="mx-1 h-3.5 w-px bg-[var(--color-border-subtle)] sm:mx-1.5"
+		></span>
 
 		<Search />
 		<LanguageToggle />
 		<ThemeToggle />
 	</div>
 </header>
+
+<style>
+	.site-header {
+		transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.site-header[data-hidden="true"]:not(:focus-within):not(:has(dialog[open])) {
+		transform: translate3d(0, -100%, 0);
+	}
+
+	/* Full-bleed viewport-spanning frosted editorial veil (zero truncated box edges) */
+	.header-glass {
+		position: absolute;
+		inset-block: 0;
+		left: 50%;
+		width: 100vw;
+		transform: translateX(-50%);
+		z-index: -1;
+		pointer-events: none;
+		background-color: color-mix(in srgb, var(--color-global-bg) 80%, transparent);
+		backdrop-filter: blur(18px) saturate(165%);
+		-webkit-backdrop-filter: blur(18px) saturate(165%);
+		border-bottom: 1px solid var(--color-border-subtle);
+		opacity: 0;
+		transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	:global(html[data-theme="dark"]) .header-glass {
+		background-color: color-mix(in srgb, var(--color-global-bg) 74%, transparent);
+	}
+
+	.site-header[data-scrolled="true"] .header-glass {
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.site-header,
+		.header-glass {
+			transition: none;
+		}
+		.site-header[data-hidden="true"] {
+			transform: none;
+		}
+	}
+</style>
 
 <script>
 	let headerAbort: AbortController | null = null;
@@ -170,43 +232,78 @@ function isActive(linkPath: string): boolean {
 		const header = document.getElementById("main-header") as HTMLElement | null;
 		if (!header) return;
 
-		const gradDark =
-			"radial-gradient(ellipse 70% 100% at 15% 0%, rgba(161,117,232,0.12), transparent 45%)";
-		const gradLight =
-			"radial-gradient(ellipse 80% 100% at 20% 0%, rgba(245,188,71,0.10), transparent 50%), radial-gradient(ellipse 60% 80% at 80% 20%, rgba(255,240,200,0.08), transparent 40%)";
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		let lastY = Math.max(0, window.scrollY);
+		let directionDelta = 0;
+		let isScrolled = lastY > 20;
+		let isHidden = false;
+		let rafPending = false;
+
+		const syncState = () => {
+			header.dataset.scrolled = isScrolled ? "true" : "false";
+			header.dataset.hidden = isHidden ? "true" : "false";
+		};
+
+		const updateOnScroll = () => {
+			rafPending = false;
+			if (header.querySelector("dialog[open]")) {
+				isHidden = false;
+				syncState();
+				return;
+			}
+
+			const y = Math.max(0, window.scrollY);
+			const delta = y - lastY;
+			lastY = y;
+
+			// Hysteresis for frosted glass veil (prevents boundary flicker)
+			if (!isScrolled && y > 20) {
+				isScrolled = true;
+			} else if (isScrolled && y <= 12) {
+				isScrolled = false;
+			}
+
+			// Smart editorial headroom: tuck smoothly on sustained downward reading,
+			// glide back immediately on gentle upward scroll or near top/bottom.
+			if (reduceMotion || y < 120) {
+				isHidden = false;
+				directionDelta = 0;
+			} else {
+				const nearBottom =
+					y + window.innerHeight >= document.documentElement.scrollHeight - 40;
+				if (nearBottom) {
+					directionDelta = 0;
+				} else if ((delta > 0 && directionDelta < 0) || (delta < 0 && directionDelta > 0)) {
+					directionDelta = delta;
+				} else {
+					directionDelta += delta;
+				}
+
+				if (!isHidden && directionDelta > 18) {
+					isHidden = true;
+					directionDelta = 0;
+				} else if (isHidden && directionDelta < -10) {
+					isHidden = false;
+					directionDelta = 0;
+				}
+			}
+
+			syncState();
+		};
 
 		const onScroll = () => {
-			const isDark = document.documentElement.getAttribute("data-theme") !== "light";
-			const grad = isDark ? gradDark : gradLight;
-			if (window.scrollY > 8) {
-				header.style.backdropFilter = "blur(14px)";
-				(header.style as CSSStyleDeclaration & { webkitBackdropFilter: string }).webkitBackdropFilter =
-					"blur(14px)";
-				header.style.backgroundColor = "color-mix(in srgb, var(--color-global-bg) 93%, transparent)";
-				header.style.backgroundImage = grad;
-				header.style.borderBottom =
-					"1px solid var(--color-border-subtle, color-mix(in srgb, currentColor 8%, transparent))";
-				header.style.boxShadow = "0 1px 12px rgba(0,0,0,0.05)";
-			} else {
-				header.style.backdropFilter = "";
-				(header.style as CSSStyleDeclaration & { webkitBackdropFilter: string }).webkitBackdropFilter =
-					"";
-				header.style.backgroundColor = "";
-				header.style.backgroundImage = "";
-				header.style.borderBottom = "none";
-				header.style.boxShadow = "none";
-			}
+			if (rafPending) return;
+			rafPending = true;
+			requestAnimationFrame(updateOnScroll);
 		};
 
 		window.addEventListener("scroll", onScroll, { passive: true, signal });
-		document.addEventListener("theme-change", onScroll, { signal });
-		onScroll();
+		syncState();
 
 		// Sliding mercury hover pill inside primary nav (desktop fine-pointer only)
 		const nav = header.querySelector<HTMLElement>("[data-primary-nav]");
 		const pill = nav?.querySelector<HTMLElement>("[data-nav-pill]");
 		const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		if (nav && pill && canHover && !reduceMotion) {
 			const links = nav.querySelectorAll<HTMLAnchorElement>("a");
 			links.forEach((link) => {
@@ -215,8 +312,8 @@ function isActive(linkPath: string): boolean {
 					() => {
 						const navRect = nav.getBoundingClientRect();
 						const linkRect = link.getBoundingClientRect();
-						const x = linkRect.left - navRect.left - 8;
-						pill.style.width = `${linkRect.width + 16}px`;
+						const x = linkRect.left - navRect.left - 10;
+						pill.style.width = `${linkRect.width + 20}px`;
 						pill.style.transform = `translate3d(${x}px, -50%, 0)`;
 						pill.style.opacity = "1";
 					},
