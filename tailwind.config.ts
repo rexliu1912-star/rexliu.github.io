@@ -20,15 +20,17 @@ export default {
 					"Microsoft YaHei",
 					"sans-serif",
 				],
-			// 衬线字体 (Serif)：用于标题，模仿杂志/文学风格
+			// 衬线字体 (Serif)：与 global.css @theme 保持一致，Newsreader 优先
 			serif: [
+				"Newsreader",
+				"Newsreader Fallback",
+				"Songti SC",
+				"Noto Serif CJK SC",
+				"STSong",
 				"Georgia",
 				"Cambria",
 				"Times New Roman",
 				"Times",
-				"Songti SC",
-				"STSong",
-				"Noto Serif CJK SC",
 				"SimSun",
 				"serif",
 			],
@@ -50,9 +52,19 @@ export default {
 						blockquote: {
 							borderLeftWidth: "0",
 						},
-						code: {
-							border: "1px dotted #666",
-							borderRadius: "2px",
+						":not(pre) > code": {
+							fontSize: "0.84em",
+							fontWeight: "450",
+							padding: "0.14em 0.38em",
+							borderRadius: "4px",
+							backgroundColor: "color-mix(in srgb, var(--color-global-text) 6%, transparent)",
+							border: "1px solid var(--color-border-subtle)",
+						},
+						":not(pre) > code::before": {
+							content: "none",
+						},
+						":not(pre) > code::after": {
+							content: "none",
 						},
 						kbd: {
 							"&:where([data-theme='dark'], [data-theme='dark'] *)": {
@@ -60,7 +72,11 @@ export default {
 							},
 						},
 						hr: {
-							borderTopStyle: "dashed",
+							borderTopWidth: "1px",
+							borderTopStyle: "solid",
+							borderColor: "var(--color-border-subtle)",
+							marginTop: "2.75em",
+							marginBottom: "2.75em",
 						},
 						strong: {
 							fontWeight: "700",
@@ -83,16 +99,16 @@ export default {
 						},
 						/* Table */
 						"tbody tr": {
-							borderBottomWidth: "none",
+							borderBottom: "1px solid var(--color-border-subtle)",
 						},
 						tfoot: {
-							borderTop: "1px dashed #666",
+							borderTop: "1px solid var(--color-border-subtle)",
 						},
 						thead: {
 							borderBottomWidth: "none",
 						},
 						"thead th": {
-							borderBottom: "1px dashed #666",
+							borderBottom: "1px solid color-mix(in srgb, var(--color-global-text) 20%, transparent)",
 							fontWeight: "700",
 						},
 						'th[align="center"], td[align="center"]': {

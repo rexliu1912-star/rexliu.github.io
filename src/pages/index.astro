@@ -38,13 +38,13 @@ function formatHomeDate(date: Date) {
 
 <PageLayout meta={meta}>
 	<section class="mb-6">
-		<h1 class="hero-reveal-text mb-4 font-serif text-4xl font-bold dark:text-white">
+		<h1 class="hero-reveal-text mb-4 font-serif text-4xl leading-[1.08] font-bold tracking-[-0.025em] dark:text-white">
 			Rex Liu
 		</h1>
-		<p class="hero-reveal-subtitle lang-en max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+		<p class="hero-reveal-subtitle lang-en max-w-[60ch] font-serif text-lg leading-[1.6] text-gray-600 text-pretty dark:text-gray-300">
 			Investing across cycles since 2017. Data charts and frameworks on wealth, asset allocation, and staying invested — equities, BTC, gold &amp; cash.
 		</p>
-		<p class="hero-reveal-subtitle lang-zh max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+		<p class="hero-reveal-subtitle lang-zh max-w-[38em] font-serif text-lg leading-[1.78] tracking-[0.01em] text-gray-600 text-pretty dark:text-gray-300">
 			2017 年起穿越周期的投资者。用数据图表与框架，记录财富、资产配置与长期留在牌桌上的方法——美股、BTC、黄金与现金。
 		</p>
 	</section>
@@ -78,7 +78,7 @@ function formatHomeDate(date: Date) {
 							<a
 								href={`/posts/${p.id}/`}
 								transition:name={postTransitionName(p.id)}
-								class="group/title inline-block font-serif text-xl font-medium text-black transition-[color,transform] duration-200 hover:translate-x-[2px] hover:text-[var(--color-brand,#8953d1)] motion-reduce:hover:translate-x-0 dark:text-white dark:hover:text-[#a175e8]"
+								class="group/title inline-block font-serif text-xl leading-[1.3] font-medium tracking-[-0.01em] text-black text-balance transition-[color,transform] duration-200 hover:translate-x-[2px] hover:text-[var(--color-brand,#8953d1)] motion-reduce:hover:translate-x-0 dark:text-white dark:hover:text-[#a175e8]"
 							>
 								{p.data.pinned && (
 									<span class="mr-2 text-base font-normal text-gray-400 transition-colors group-hover/title:text-[var(--color-brand,#8953d1)] dark:text-gray-500 dark:group-hover/title:text-[#a175e8]">
@@ -96,7 +96,7 @@ function formatHomeDate(date: Date) {
 						</div>
 
 						{p.data.description && (
-							<p class="line-clamp-2 max-w-3xl overflow-hidden font-serif text-base leading-relaxed text-gray-600 dark:text-gray-400">
+							<p class="line-clamp-2 max-w-[62ch] overflow-hidden font-serif text-base leading-relaxed text-gray-600 text-pretty dark:text-gray-400">
 								{p.data.description}
 							</p>
 						)}
