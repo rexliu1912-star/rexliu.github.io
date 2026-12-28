@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import sharp from "sharp";
@@ -179,6 +179,29 @@ export async function loadOgSourceBuffer(
 		throw new Error(`Unsupported OG image source: ${source}`);
 	}
 
+	const cacheDir = path.resolve(process.cwd(), ".cache/og-remote");
+	const cacheFile = path.join(
+		cacheDir,
+		`${createHash("sha256").update(source).digest("hex")}.bin`,
+	);
+	if (existsSync(cacheFile)) {
+		try {
+			const cached = readFileSync(cacheFile);
+			if (cached.length > 0) return cached;
+		} catch {
+			// ignore corrupt cache read and re-fetch
+		}
+	}
+
+	const writeCache = (buf: Buffer) => {
+		try {
+			mkdirSync(cacheDir, { recursive: true });
+			writeFileSync(cacheFile, buf);
+		} catch {
+			// best-effort disk cache
+		}
+	};
+
 	let lastError: unknown;
 	try {
 		const res = await fetch(source, {
@@ -188,7 +211,9 @@ export async function loadOgSourceBuffer(
 		if (!res.ok) {
 			throw new Error(`HTTP ${res.status} fetching ${source}`);
 		}
-		return Buffer.from(await res.arrayBuffer());
+		const buf = Buffer.from(await res.arrayBuffer());
+		if (buf.length > 0) writeCache(buf);
+		return buf;
 	} catch (err) {
 		lastError = err;
 	}
@@ -200,7 +225,10 @@ export async function loadOgSourceBuffer(
 			["-fsSL", "--retry", "1", "--max-time", "60", "-A", "rexliu-website-og-builder/1.0", source],
 			{ encoding: "buffer", maxBuffer: 25 * 1024 * 1024 },
 		);
-		if (stdout.length > 0) return stdout;
+		if (stdout.length > 0) {
+			writeCache(stdout);
+			return stdout;
+		}
 	} catch (curlErr) {
 		lastError = curlErr;
 	}
