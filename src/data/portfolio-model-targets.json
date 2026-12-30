@@ -2,7 +2,7 @@
   "_meta": {
     "schema": "portfolio-allocation-model/v1",
     "version": "0.1.0",
-    "generated_at": "2026-12-29T22:53:07.856455+00:00",
+    "generated_at": "2026-12-30T22:54:06.257818+00:00",
     "smoothing": {
       "alpha": 0.35,
       "max_daily_move_pp": 2.0
@@ -19,42 +19,42 @@
     }
   },
   "regime": {
-    "name": "defensive",
-    "score": 41.0
+    "name": "neutral",
+    "score": 48.0
   },
-  "risk_free_rate_pct": 4.22,
+  "risk_free_rate_pct": 4.21,
   "categories": [
     {
       "id": "stablecoin",
-      "target_pct": 36.6,
-      "raw_target_pct": 36.5,
-      "current_pct": 41.6,
-      "drift_pp": 5.0,
-      "signal_score": 88.0,
+      "target_pct": 34.7,
+      "raw_target_pct": 31.1,
+      "current_pct": 41.5,
+      "drift_pp": 6.8,
+      "signal_score": 80.0,
       "expected_return_pct": 5.0,
       "annual_volatility_pct": 1.0,
       "action": "trim",
-      "rationale_en": "APR 5.0% and regime defensive keep liquidity floor high.",
-      "rationale_zh": "稳定币 APR 5.0%，当前 defensive 环境下维持流动性底座。"
+      "rationale_en": "APR 5.0% and regime neutral keep liquidity floor high.",
+      "rationale_zh": "稳定币 APR 5.0%，当前 neutral 环境下维持流动性底座。"
     },
     {
       "id": "funds",
-      "target_pct": 34.0,
-      "raw_target_pct": 34.2,
+      "target_pct": 33.1,
+      "raw_target_pct": 31.2,
       "current_pct": 34.3,
-      "drift_pp": 0.3,
-      "signal_score": 81.1,
+      "drift_pp": 1.2,
+      "signal_score": 81.0,
       "expected_return_pct": 3.8,
       "annual_volatility_pct": 3.0,
       "action": "hold",
-      "rationale_en": "SOFR 4.22% supports conservative cash/fund carry.",
-      "rationale_zh": "SOFR 4.22%，保守现金/基金仍有持有收益。"
+      "rationale_en": "SOFR 4.21% supports conservative cash/fund carry.",
+      "rationale_zh": "SOFR 4.21%，保守现金/基金仍有持有收益。"
     },
     {
       "id": "gold",
-      "target_pct": 4.7,
-      "raw_target_pct": 5.1,
-      "current_pct": 4.6,
+      "target_pct": 4.6,
+      "raw_target_pct": 4.1,
+      "current_pct": 4.5,
       "drift_pp": -0.1,
       "signal_score": 47.0,
       "expected_return_pct": 3.9,
@@ -65,29 +65,29 @@
     },
     {
       "id": "stocks",
-      "target_pct": 19.3,
-      "raw_target_pct": 19.2,
+      "target_pct": 21.3,
+      "raw_target_pct": 25.6,
       "current_pct": 15.2,
-      "drift_pp": -4.1,
-      "signal_score": 59.9,
-      "expected_return_pct": 8.1,
+      "drift_pp": -6.1,
+      "signal_score": 62.3,
+      "expected_return_pct": 8.4,
       "annual_volatility_pct": 16.6,
       "action": "add",
-      "rationale_en": "Portfolio health 3.5/5.0, equity beta 1.04, regime score 41.0.",
-      "rationale_zh": "组合健康度 3.5/5.0，股票 beta 1.04，宏观分数 41.0。"
+      "rationale_en": "Portfolio health 3.5/5.0, equity beta 1.04, regime score 48.0.",
+      "rationale_zh": "组合健康度 3.5/5.0，股票 beta 1.04，宏观分数 48.0。"
     },
     {
       "id": "crypto",
-      "target_pct": 5.4,
-      "raw_target_pct": 5.0,
-      "current_pct": 4.4,
-      "drift_pp": -1.0,
-      "signal_score": 26.7,
-      "expected_return_pct": 11.3,
-      "annual_volatility_pct": 45.6,
+      "target_pct": 6.3,
+      "raw_target_pct": 8.0,
+      "current_pct": 4.5,
+      "drift_pp": -1.8,
+      "signal_score": 33.5,
+      "expected_return_pct": 12.2,
+      "annual_volatility_pct": 45.9,
       "action": "hold",
-      "rationale_en": "Crypto composite 21.7, fear/greed 11; capped at 15%.",
-      "rationale_zh": "Crypto composite 21.7，恐惧贪婪 11；上限 15%。"
+      "rationale_en": "Crypto composite 28.5, fear/greed 11; capped at 15%.",
+      "rationale_zh": "Crypto composite 28.5，恐惧贪婪 11；上限 15%。"
     }
   ]
 }
