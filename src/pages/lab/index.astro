@@ -2,47 +2,20 @@
 import { getCollection } from "astro:content";
 import PageLayout from "@/layouts/Base.astro";
 
-// Fetch all collections for counts & previews
 const allBuilderLogs = await getCollection("builder-log");
 const allProjects = await getCollection("projects");
 
-// Counts for stat bar
 const builderLogCount = allBuilderLogs.length;
 
-// Sort helpers
-const sortByDate = <T extends { data: { date: Date } }>(arr: T[]) =>
-	arr.sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+const sortedProjects = [...allProjects].sort(
+	(a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
 
-// Latest items for previews
-const latestBuilderLog = sortByDate([...allBuilderLogs])[0];
-
-// Products: exclude Library (goes in Curated)
-const excludeFromProducts = ["library", "content-pipeline"];
-const otherProjects = allProjects
-	.filter(p => !excludeFromProducts.includes(p.id))
-	.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
-
-
-const statusColors: Record<string, string> = {
-	running: "text-green-500",
-	building: "text-yellow-500",
-	planning: "text-gray-400",
-};
-const statusDots: Record<string, string> = {
-	running: "bg-green-500",
-	building: "bg-yellow-500",
-	planning: "bg-gray-400",
-};
-const statusLabels: Record<string, { en: string; zh: string }> = {
-	running: { en: "running", zh: "运行中" },
-	building: { en: "building", zh: "开发中" },
-	planning: { en: "planning", zh: "规划中" },
-};
-
+const statGlyphs = ["体", "悟", "心", "剑", "声", "统"];
 
 const meta = {
 	title: "Lab",
-	description: "Lab — Experiments, live tools, and daily build logs shipped with AI.",
+	description: "Live dashboards, reading & travel logs, and ongoing personal systems.",
 };
 
 function normalizeProjectUrl(url: string): string {
@@ -55,26 +28,26 @@ function normalizeProjectUrl(url: string): string {
 
 <PageLayout meta={meta}>
 	<!-- ====== HERO ====== -->
-	<section class="mb-16">
+	<section class="mb-14">
 		<h1 class="hero-reveal-text mb-4 font-serif text-4xl font-bold dark:text-white">
 			Lab
 		</h1>
 		<p class="hero-reveal-subtitle lang-en max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-			Experiments, live tools, and daily build logs shipped with AI.
+			Live dashboards, reading &amp; travel logs, and ongoing personal systems.
 		</p>
 		<p class="hero-reveal-subtitle lang-zh max-w-2xl font-serif text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-			用 AI 折腾出来的小产品、实时工具与每日造物日志。
+			公开追踪的组合框架、增长数据、书影旅居与持续迭代日志。
 		</p>
 
 		<!-- Stat Bar -->
 		<div class="lab-stat-bar mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 font-serif text-sm">
 			<span class="lang-en">
-				<span class="lab-counter font-bold" style="color:var(--color-brand,#8953d1)" data-target={otherProjects.length}>0</span>
-				<span class="text-[var(--color-muted,#5f5a52)]"> projects</span>
+				<span class="lab-counter font-bold" style="color:var(--color-brand,#8953d1)" data-target={sortedProjects.length}>0</span>
+				<span class="text-[var(--color-muted,#5f5a52)]"> pages</span>
 			</span>
 			<span class="lang-zh">
-				<span class="lab-counter font-bold" style="color:var(--color-brand,#8953d1)" data-target={otherProjects.length}>0</span>
-				<span class="text-[var(--color-muted,#5f5a52)]"> 个项目</span>
+				<span class="lab-counter font-bold" style="color:var(--color-brand,#8953d1)" data-target={sortedProjects.length}>0</span>
+				<span class="text-[var(--color-muted,#5f5a52)]"> 个栏目</span>
 			</span>
 			<span class="text-gray-300 dark:text-gray-600">·</span>
 			<span class="lang-en">
@@ -86,146 +59,63 @@ function normalizeProjectUrl(url: string): string {
 				<span class="text-[var(--color-muted,#5f5a52)]"> 篇造物日志</span>
 			</span>
 		</div>
-		<!-- Player Stats — Hero identity card -->
-		<a href="/lab/player/" class="lab-player-card fade-in-up group mt-8 flex flex-col gap-3 rounded-xl border border-gray-200 p-5 transition-all hover:border-[#8953d1]/40 dark:border-gray-800 dark:hover:border-[#a175e8]/40 sm:flex-row sm:items-center sm:gap-6 sm:p-6" style="--delay: 200ms">
-			<div class="flex items-center gap-3">
-				<span class="text-xl">⚔️</span>
-				<div>
-					<h3 class="font-serif text-base font-bold text-black group-hover:text-[#8953d1] dark:text-white dark:group-hover:text-[#a175e8]">
-						<span class="lang-en">Player Stats</span>
-						<span class="lang-zh">江湖档案</span>
-					</h3>
-					<p class="font-serif text-xs text-gray-400">
-						<span class="lang-en">Open-world cultivation dashboard — real data.</span>
-						<span class="lang-zh">开放世界修行面板——真实数据驱动。</span>
-					</p>
-				</div>
-			</div>
-			<div class="flex items-center gap-1.5 sm:ml-auto">
-				{["体","悟","心","剑","声","统"].map(s => (
-					<span class="inline-flex h-7 w-7 items-center justify-center rounded border border-purple-500/30 bg-purple-500/10 font-serif text-xs text-purple-400">{s}</span>
-				))}
-				<span class="ml-1.5 font-serif text-sm text-purple-400 opacity-0 transition-opacity group-hover:opacity-100">→</span>
-			</div>
-		</a>
 	</section>
 
-	<!-- ====== SECTION 1: PRODUCTS ====== -->
-	<section class="mb-20">
-		<h2 class="fade-in-up mb-8 font-serif text-xs font-bold tracking-widest text-gray-400 uppercase dark:text-gray-500" style="--delay: 100ms">
-			<span class="lang-en">Products</span><span class="lang-zh">产品</span>
-		</h2>
-
-		<!-- Product Grid -->
+	<!-- ====== UNIFIED EQUAL-WEIGHT GRID ====== -->
+	<section class="mb-20" aria-label="Lab pages">
 		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-			{otherProjects.map((p, i) => {
-				const hasUrl = !!p.data.url;
-				const normalizedUrl = hasUrl ? normalizeProjectUrl(p.data.url!) : undefined;
-				const isExternal = !!normalizedUrl && normalizedUrl.startsWith("http");
-				const Tag = hasUrl ? "a" : "div";
-				const linkProps = hasUrl
-					? isExternal
-						? { href: normalizedUrl, target: "_blank", rel: "noopener noreferrer" }
-						: { href: normalizedUrl }
-					: {};
+			{sortedProjects.map((p, i) => {
+				const href = normalizeProjectUrl(p.data.url || "/");
+				const isExternal = href.startsWith("http");
+				const isBuilderLog = p.id === "builder-log";
+				const isPlayerStats = p.id === "player-stats";
 				return (
-					<Tag {...linkProps} class={`lab-product-card glow-card fade-in-up rounded-xl border p-5 transition-all ${hasUrl ? "group block cursor-pointer border-gray-200 hover:border-[#8953d1]/40 dark:border-gray-800 dark:hover:border-[#a175e8]/40" : "border-gray-200 dark:border-gray-800"}`} style={`--delay: ${200 + i * 80}ms`}>
-						<div class="mb-2 flex items-center gap-2">
+					<a
+						href={href}
+						{...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+						class="lab-card glow-card fade-in-up group flex min-h-[168px] cursor-pointer flex-col rounded-xl border border-gray-200 p-5 transition-all hover:border-[#8953d1]/40 dark:border-gray-800 dark:hover:border-[#a175e8]/40"
+						style={`--delay: ${120 + i * 60}ms`}
+					>
+						<div class="mb-2.5 flex items-center gap-2">
 							{p.data.icon && <span class="text-lg">{p.data.icon}</span>}
-							<h3 class={`font-serif text-base font-medium text-black dark:text-white ${hasUrl ? "group-hover:text-[#8953d1] dark:group-hover:text-[#a175e8]" : ""}`}>
-								<span class="lang-en">{p.data.title}</span><span class="lang-zh">{p.data.title_zh || p.data.title}</span>
-							</h3>
-							<span class={`ml-auto inline-flex items-center gap-1 font-serif text-xs ${statusColors[p.data.status] || "text-gray-400"}`}>
-								<span class={`inline-block h-1.5 w-1.5 rounded-full ${statusDots[p.data.status] || "bg-gray-400"}`}></span>
-								<span class="lang-en">{statusLabels[p.data.status]?.en || p.data.status}</span><span class="lang-zh">{statusLabels[p.data.status]?.zh || p.data.status}</span>
-							</span>
+							<h2 class="font-serif text-base font-medium text-black transition-colors group-hover:text-[#8953d1] dark:text-white dark:group-hover:text-[#a175e8]">
+								<span class="lang-en">{p.data.title}</span>
+								<span class="lang-zh">{p.data.title_zh || p.data.title}</span>
+							</h2>
 						</div>
+
 						<p class="lab-desc-clamp font-serif text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-							<span class="lang-en">{p.data.description}</span><span class="lang-zh">{p.data.description_zh || p.data.description}</span>
+							<span class="lang-en">{p.data.description}</span>
+							<span class="lang-zh">{p.data.description_zh || p.data.description}</span>
 						</p>
-						{hasUrl && (
-							<span class="mt-2 block font-serif text-xs text-purple-400 opacity-0 transition-opacity group-hover:opacity-100">
+
+						<div class="mt-auto flex items-center justify-between pt-4">
+							<div class="flex items-center gap-1">
+								{isBuilderLog && (
+									<span class="font-serif text-xs text-gray-400 dark:text-gray-500">
+										<span class="lang-en">{builderLogCount} logs</span>
+										<span class="lang-zh">{builderLogCount} 篇</span>
+									</span>
+								)}
+								{isPlayerStats &&
+									statGlyphs.map((glyph) => (
+										<span class="inline-flex h-5 w-5 items-center justify-center rounded border border-[#8953d1]/25 bg-[#8953d1]/8 font-serif text-[10px] text-[#8953d1] dark:border-[#a175e8]/30 dark:bg-[#a175e8]/10 dark:text-[#a175e8]">
+											{glyph}
+										</span>
+									))}
+							</div>
+							<span class="font-serif text-sm text-[#8953d1] opacity-0 transition-opacity group-hover:opacity-100 dark:text-[#a175e8]">
 								{isExternal ? "↗" : "→"}
 							</span>
-						)}
-					</Tag>
+						</div>
+					</a>
 				);
 			})}
 		</div>
 	</section>
-
-	<!-- ====== SECTION 2: CURATED ====== -->
-	<section class="mb-20">
-		<h2 class="fade-in-up mb-8 font-serif text-xs font-bold tracking-widest text-gray-400 uppercase dark:text-gray-500" style="--delay: 100ms">
-			<span class="lang-en">Curated</span><span class="lang-zh">精选</span>
-		</h2>
-
-		<div class="lab-curated-scroll flex gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-2 lg:overflow-visible lg:pb-0">
-			<!-- Library -->
-			<a href="/library/" class="lab-curated-card lab-slide-in fade-in-up group flex w-[280px] shrink-0 flex-col rounded-xl border border-gray-200 p-5 transition-all hover:border-[#8953d1]/40 dark:border-gray-800 dark:hover:border-[#a175e8]/40 lg:w-auto" style="--delay: 150ms">
-				<span class="mb-3 text-2xl">📚</span>
-				<h3 class="mb-1 font-serif text-base font-medium text-black group-hover:text-[#8953d1] dark:text-white dark:group-hover:text-[#a175e8]">
-					Library
-				</h3>
-				<p class="font-serif text-sm text-gray-400">
-					<span class="lang-en">Books, films & shows</span>
-					<span class="lang-zh">书影记录</span>
-				</p>
-				<p class="mt-2 font-serif text-xs text-gray-400 dark:text-gray-500">
-					<span class="lang-en">What shaped how I think</span>
-					<span class="lang-zh">塑造思维的书与片</span>
-				</p>
-				<span class="mt-auto pt-3 font-serif text-sm text-purple-400 opacity-0 transition-opacity group-hover:opacity-100">→</span>
-			</a>
-
-			<!-- Builder's Log -->
-			<a href="/lab/builder-log/" class="lab-curated-card lab-slide-in fade-in-up group flex w-[280px] shrink-0 flex-col rounded-xl border border-gray-200 p-5 transition-all hover:border-[#8953d1]/40 dark:border-gray-800 dark:hover:border-[#a175e8]/40 lg:w-auto" style="--delay: 390ms">
-				<span class="mb-3 text-2xl">🔨</span>
-				<h3 class="mb-1 font-serif text-base font-medium text-black group-hover:text-[#8953d1] dark:text-white dark:group-hover:text-[#a175e8]">
-					Builder's Log
-				</h3>
-				<p class="font-serif text-sm text-gray-400">
-					<span class="lang-en">{builderLogCount} build logs</span>
-					<span class="lang-zh">{builderLogCount} 篇造物日志</span>
-				</p>
-				{latestBuilderLog && (
-					<p class="mt-2 line-clamp-1 font-serif text-xs text-gray-400 dark:text-gray-500">
-						<span class="lang-en">Latest: {latestBuilderLog.data.title.slice(0, 40)}{latestBuilderLog.data.title.length > 40 ? "…" : ""}</span>
-						<span class="lang-zh">最新: {(latestBuilderLog.data.title_zh || latestBuilderLog.data.title).slice(0, 30)}{(latestBuilderLog.data.title_zh || latestBuilderLog.data.title).length > 30 ? "…" : ""}</span>
-					</p>
-				)}
-				<span class="mt-auto pt-3 font-serif text-sm text-purple-400 opacity-0 transition-opacity group-hover:opacity-100">→</span>
-			</a>
-		</div>
-	</section>
-
-
 </PageLayout>
 
 <style>
-	/* Player Stats card — keep exactly aligned with product cards */
-	.lab-player-card {
-		background: #fffaef;
-		box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
-		transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, background 0.4s ease;
-	}
-	.lab-player-card:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 4px 12px rgba(137, 83, 209, 0.15);
-	}
-	:global([data-theme="dark"]) .lab-player-card {
-		background: #181818;
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-	}
-	:global([data-theme="dark"]) .lab-player-card:hover {
-		box-shadow: 0 4px 16px rgba(161, 117, 232, 0.2);
-	}
-	:global([data-mood="rainy"]) .lab-player-card {
-		background: #d8dfe8;
-		box-shadow: 0 1px 6px rgba(45, 55, 72, 0.06);
-	}
-
-	/* Description 3-line clamp for uniform card height */
 	.lab-desc-clamp {
 		display: -webkit-box;
 		-webkit-line-clamp: 3;
@@ -233,84 +123,30 @@ function normalizeProjectUrl(url: string): string {
 		overflow: hidden;
 	}
 
-	/* Product card — card bg + shadow + hover glow (matches Related Posts) */
-	.lab-product-card {
+	.lab-card {
 		background: #fffaef;
 		box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
 		transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, background 0.4s ease;
 	}
-	.lab-product-card:hover {
+	.lab-card:hover {
 		transform: translateY(-2px);
 		box-shadow: 0 4px 12px rgba(137, 83, 209, 0.15);
 	}
-	:global([data-theme="dark"]) .lab-product-card {
+	:global([data-theme="dark"]) .lab-card {
 		background: #181818;
 		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 	}
-	:global([data-theme="dark"]) .lab-product-card:hover {
+	:global([data-theme="dark"]) .lab-card:hover {
 		box-shadow: 0 4px 16px rgba(161, 117, 232, 0.2);
 	}
-	:global([data-mood="rainy"]) .lab-product-card {
+	:global([data-mood="rainy"]) .lab-card {
 		background: #d8dfe8;
 		box-shadow: 0 1px 6px rgba(45, 55, 72, 0.06);
 	}
 
-	/* Curated horizontal scroll */
-	.lab-curated-scroll {
-		scroll-snap-type: x mandatory;
-		-webkit-overflow-scrolling: touch;
-		scrollbar-width: none;
-	}
-	.lab-curated-scroll::-webkit-scrollbar {
-		display: none;
-	}
-	.lab-curated-card {
-		scroll-snap-align: start;
-		min-height: 200px;
-		background: #fffaef;
-		box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
-		transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, background 0.4s ease;
-	}
-	.lab-curated-card:hover {
-		transform: scale(1.02);
-		box-shadow: 0 4px 12px rgba(137, 83, 209, 0.15);
-	}
-	:global([data-theme="dark"]) .lab-curated-card {
-		background: #181818;
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-	}
-	:global([data-theme="dark"]) .lab-curated-card:hover {
-		box-shadow: 0 4px 20px rgba(161, 117, 232, 0.2);
-	}
-	:global([data-mood="rainy"]) .lab-curated-card {
-		background: #d8dfe8;
-		box-shadow: 0 1px 6px rgba(45, 55, 72, 0.06);
-	}
-
-	/* Slide-in animation */
-	.lab-slide-in {
-		opacity: 0;
-		transform: translateX(40px) translateY(16px);
-		transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
-			transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
-		transition-delay: var(--delay, 0ms);
-	}
-	.lab-slide-in.visible {
-		opacity: 1;
-		transform: translateX(0) translateY(0);
-	}
-
-	/* Reduced motion */
 	@media (prefers-reduced-motion: reduce) {
-		.lab-player-card:hover,
-		.lab-product-card:hover,
-		.lab-curated-card:hover {
+		.lab-card:hover {
 			transform: none !important;
-		}
-		.lab-slide-in {
-			opacity: 1 !important;
-			transform: none !important;
-			transition: none !important;
 		}
 		.lab-counter {
 			animation: none !important;
@@ -319,11 +155,10 @@ function normalizeProjectUrl(url: string): string {
 </style>
 
 <script>
-	// Counter animation — easeOutExpo from 0 to target
 	function animateCounter(el: HTMLElement) {
 		const target = parseInt(el.dataset.target || "0", 10);
 		if (target === 0) return;
-		const duration = 1500;
+		const duration = 1200;
 		const startTime = performance.now();
 
 		function easeOutExpo(t: number): number {
@@ -342,9 +177,7 @@ function normalizeProjectUrl(url: string): string {
 		requestAnimationFrame(update);
 	}
 
-	// Observe counters (idempotent across View Transitions)
 	let counterObserver: IntersectionObserver | null = null;
-	let slideObserver: IntersectionObserver | null = null;
 
 	function initCounters() {
 		if (counterObserver) {
@@ -380,42 +213,7 @@ function normalizeProjectUrl(url: string): string {
 		els.forEach((el) => counterObserver?.observe(el));
 	}
 
-	// Observe slide-in elements (separate from global fade-in-up observer)
-	function initSlideIn() {
-		if (slideObserver) {
-			slideObserver.disconnect();
-			slideObserver = null;
-		}
-		const els = document.querySelectorAll<HTMLElement>(".lab-slide-in:not(.visible)");
-		if (els.length === 0) return;
-
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-			els.forEach((el) => el.classList.add("visible"));
-			return;
-		}
-
-		slideObserver = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						const el = entry.target as HTMLElement;
-						const delay = el.style.getPropertyValue("--delay") || "0ms";
-						setTimeout(() => {
-							el.classList.add("visible");
-						}, Number.parseInt(delay, 10) || 0);
-						slideObserver?.unobserve(el);
-					}
-				});
-			},
-			{ threshold: 0.15 },
-		);
-
-		els.forEach((el) => slideObserver?.observe(el));
-	}
-
-	// Init on load and Astro page transitions (single listener)
 	document.addEventListener("astro:page-load", () => {
 		initCounters();
-		initSlideIn();
 	});
 </script>
