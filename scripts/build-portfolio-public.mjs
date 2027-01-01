@@ -337,9 +337,9 @@ async function buildAllocationHistory(privatePortfolio = null) {
       }
 
       const dateMonth = file.replace(".json", "");
+      // Privacy: never publish absolute household net worth — ratios only.
       history.push({
         date: dateMonth,
-        total_net_worth_wan: data.totalNetWorthWan ?? Math.round(investable / 10000),
         buckets,
       });
     }
@@ -1346,16 +1346,10 @@ async function main() {
         const pct = Math.round((actualPcts[cat.id] / totalAssets) * 1000) / 10; // 1 decimal
         cat.current_pct = pct;
         cat.drift_pp = Math.round((pct - cat.target_pct) * 10) / 10;
-        // Gap: how much ¥ to add/reduce to reach target
-        const targetAmount = totalAssets * (cat.target_pct / 100);
-        cat.gap_amount = Math.round(targetAmount - actualPcts[cat.id]);
-        // Keep model_* fields for transparency / debugging
+        // Privacy: publish drift in percentage points only — no absolute ¥ gap.
       } else if (cat.model_current_pct !== undefined && cat.model_current_pct !== null) {
         cat.current_pct = cat.model_current_pct;
         cat.drift_pp = cat.model_drift_pp ?? Math.round((cat.current_pct - cat.target_pct) * 10) / 10;
-        const targetAmount = totalAssets * (cat.target_pct / 100);
-        const currentAmount = totalAssets * (cat.current_pct / 100);
-        cat.gap_amount = Math.round(targetAmount - currentAmount);
       }
 
       // Dynamic sub-generation for stocks: compute A-share / HK / US split
@@ -1476,7 +1470,7 @@ async function main() {
       target: Math.round(targetReturn * 10) / 10,
       current: Math.round(currentReturn * 10) / 10,
     };
-    computedAllocation.projected_annual_yield = Math.round(totalAssets * currentReturn / 100);
+    // Privacy: no absolute projected ¥ yield — keep weighted_return % only.
     // Portfolio risk (weighted volatility)
     const targetVol = computedAllocation.categories.reduce((s, c) => s + (c.target_pct / 100) * (c.annual_volatility_pct || 0), 0);
     const currentVol = computedAllocation.categories.reduce((s, c) => s + ((c.current_pct || 0) / 100) * (c.annual_volatility_pct || 0), 0);

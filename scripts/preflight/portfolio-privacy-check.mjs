@@ -24,6 +24,11 @@ const FORBIDDEN_KEYS = [
   "lastPrice", // individual prices leak position size when combined with other public data
   "source_values", // per-exchange balance breakdown
   "sources", // exchange name list (reveals distribution)
+  "total_net_worth_wan", // household net worth (万) — ratios only on the public site
+  "net_worth_wan",
+  "totalNetWorthWan",
+  "gap_amount", // absolute ¥ rebalance gap — drift_pp only
+  "projected_annual_yield", // absolute ¥ yield — weighted_return % only
 ];
 
 // Suspicious patterns (regex) — absolute currency amounts
