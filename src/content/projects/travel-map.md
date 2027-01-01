@@ -6,5 +6,5 @@ description_zh: "交互式数字游牧地图 — 2025年10月以来走过的每�
 status: "running"
 icon: "🗺️"
 url: "/travel/"
-order: 3
+order: 4
 ---
